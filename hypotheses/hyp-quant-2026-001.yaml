@@ -1,0 +1,49 @@
+hypothesis_id: HYP-QUANT-2026-001
+title: Outlier Smoothing Preserves Task Performance under Low-Bit AWQ Quantization
+domain: quantization
+tier: config_only
+claim: Applying outlier_smooth weight transformation prior to AWQ_W4A16 quantization
+  reduces KL divergence versus FP16 and improves canary pass rate compared to baseline
+  quantization without smoothing.
+null_hypothesis: Outlier smoothing prior to AWQ_W4A16 quantization has no significant
+  effect on KL divergence or canary pass rate compared to un-smoothed AWQ quantization.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: le
+  threshold: 0.3
+  description: Treatment KL divergence vs FP16 must not exceed 0.3.
+- metric: canary_pass_rate
+  comparator: treatment_better_by_at_least
+  threshold: 0.2
+  description: Treatment canary pass rate must exceed control by at least 0.2.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins: []
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.75
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Control arm without outlier smoothing.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - outlier_smooth
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.75
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Treatment arm utilizing outlier_smooth prior to quantization.
+required_families:
+- qwen2
+- llama
+tested_families: []
+status: PROPOSED
+experimental_plugin_name: null
+evidence_exp_ids: []
+verdict_summary: Pending empirical evaluation.
+created_at: '2026-12-20T21:57:29.176380+00:00'
+updated_at: '2026-12-20T21:57:29.176380+00:00'

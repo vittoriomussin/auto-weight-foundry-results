@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto-Weight-Foundry — Global Research Dashboard</title>
+  <style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --border: #334155;
+  --fg: #f1f5f9; --muted: #94a3b8;
+  --primary: #38bdf8; --ok: #4ade80; --warn: #fbbf24; --err: #f87171;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 48px; }
+h1, h2, h3 { margin: 0 0 10px; font-weight: 700; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 16px 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.kpi { font-size: 1.7rem; font-weight: 700; color: var(--primary); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); }
+.ok { color: var(--ok); border-color: var(--ok); }
+.warn { color: var(--warn); border-color: var(--warn); }
+.err { color: var(--err); border-color: var(--err); }
+.pri { color: var(--primary); border-color: var(--primary); }
+code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1220; padding: 2px 5px; border-radius: 4px; }
+.scroll-x { overflow-x: auto; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="muted" style="margin-bottom:8px;"><strong>Auto-Weight-Foundry — Public Research Index</strong> · <a href="https://github.com/vittoriomussin/auto-weight-foundry-results">GitHub Archive</a></p>
+    <h1>Auto-Weight-Foundry — Global Dashboard</h1>
+    <p class="muted">Snapshot UTC: <code>2026-12-20T22:28:15.067001+00:00</code> · Factory SHA: <code>af19ab4</code></p>
+
+    <div class="grid">
+      <div class="card"><div class="muted">Profiled Models</div><div class="kpi">1</div></div>
+      <div class="card"><div class="muted">Ledger Experiments</div><div class="kpi">0</div></div>
+      <div class="card"><div class="muted">Traced Intermediate Steps</div><div class="kpi">0</div></div>
+      <div class="card"><div class="muted">Hypotheses Tracked</div><div class="kpi">3</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Pareto Frontier (Peak VRAM vs KL Divergence)</h2>
+      <p class="muted">Green = P1 Single Quant · Blue = P2 Merge · Purple = P3 Merged Quant · Yellow = Hypothesis A/B Arm (click any dot for single-experiment deep dive)</p>
+      <div class="scroll-x"><svg viewBox="0 0 760 260" style="width:100%;max-width:760px;height:auto;display:block">
+      <rect x="58" y="96.8" width="645.7" height="121.2"
+            fill="#4ade80" fill-opacity="0.08" stroke="#4ade80" stroke-dasharray="4 3" />
+      <text x="64" y="110.8" fill="#4ade80" font-size="11">Target Zone (VRAM ≤ 16 GB, KL ≤ 0.08)</text>
+      <line x1="58" y1="218" x2="736" y2="218" stroke="#475569" />
+      <line x1="58" y1="18" x2="58" y2="218" stroke="#475569" />
+      <text x="397.0" y="252" text-anchor="middle" fill="#94a3b8" font-size="12">Peak VRAM (GB)</text>
+      <text x="16" y="118.0" text-anchor="middle" fill="#94a3b8" font-size="12" transform="rotate(-90 16 118.0)">KL vs FP16</text>
+      <text x="380.0" y="130.0" text-anchor="middle" fill="#94a3b8" font-size="13">No completed experiments in ledger yet — run a pipeline to populate the Pareto Frontier.</text>
+      
+    </svg></div>
+    </div>
+
+    <div class="card">
+      <h2>Latest Meta-Reviewer Synthesis</h2>
+      <p class="muted">Meta-Reviewer synthesis has not been generated yet.</p>
+    </div>
+
+    <div class="card">
+      <h2>Popperian Hypothesis Board</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>ID</th><th>Title</th><th>Domain</th><th>Status</th><th>Families (Tested / Req)</th><th>Verdict / Claim</th></tr></thead>
+          <tbody><tr><td><code>HYP-LIT-2612_21533</code></td><td>Replicate arXiv:2612.21533 — Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Q</td><td>quantization (experimental_plugin)</td><td><span class="badge warn">PROPOSED</span></td><td>none / qwen2, llama</td><td>Replicating Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Quantization (arXiv:2612.21533) as modu</td></tr>
+<tr><td><code>HYP-QUANT-2026-001</code></td><td>Outlier Smoothing Preserves Task Performance under Low-Bit AWQ Quantization</td><td>quantization (config_only)</td><td><span class="badge warn">PROPOSED</span></td><td>none / qwen2, llama</td><td>Pending empirical evaluation.</td></tr>
+<tr><td><code>HYP-QUANT-2026-002</code></td><td>Outlier Smoothing Mitigates Task Degradation under AWQ W4A16 Quantization</td><td>quantization (config_only)</td><td><span class="badge warn">PROPOSED</span></td><td>none / qwen2, llama</td><td>Awaiting initial experimental execution.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Model Profiling Registry</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Model ID</th><th>Family</th><th>Mean α</th><th>Super Weights</th><th>Top Skills</th><th>Baseline KL (P1)</th></tr></thead>
+          <tbody><tr><td><code>Qwen/Qwen2.5-0.5B-Instruct</code></td><td>qwen2</td><td>2.7403</td><td>0</td><td>N/A</td><td>pending</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Experiment Ledger (All Runs)</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Experiment</th><th>Kind</th><th>Family</th><th>Quant / Selector</th><th>KL</th><th>Canary</th><th>VRAM</th><th>Outcome</th><th>Factory SHA</th></tr></thead>
+          <tbody><tr><td colspan="9" class="muted">No experiments recorded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Active Modular Plugins</h3>
+      <p class="muted"><strong>skill_localizers:</strong> <code></code> | <strong>layer_selectors:</strong> <code>alpha_only, knapsack_skill_alpha, super_weight_only</code> | <strong>weight_transforms:</strong> <code></code> | <strong>merge_operators:</strong> <code></code></p>
+    </div>
+  </div>
+</body>
+</html>

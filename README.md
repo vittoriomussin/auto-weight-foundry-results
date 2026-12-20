@@ -39,12 +39,38 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Awaiting first synchronized experimental run from the private foundry.*
+*Last synchronized:* `2026-12-20T23:04:19.638503+00:00`
 
-Once the automated publisher syncs its first batch of verified experiments, this section will automatically display:
-- Promoted models & benchmark scores (`ifeval`, `gsm8k`, `mmlu`)
-- Best Pareto quantization recipes (lowest `kl_divergence_vs_fp16` within the `<= 16.0 GB` VRAM target)
-- Confirmed and refuted Popperian hypotheses
+| Metric | Count |
+|---|---:|
+| Validated Experiments | 4 |
+| Profiled Models (Spectral / Skill Atlas) | 1 |
+| Promoted Recipes | 0 |
+| Official Benchmark Model Cards | 0 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 3 / 0 / 0 |
+
+### Top Pareto Runs
+
+| Experiment | Model | Stage | Method | KL vs FP16 | Canary | JSON | Peak VRAM (GB) | Outcome |
+|---|---|---|---|---:|---:|---:|---:|---|
+| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 25.00% | 1.15 | `EVALUATED` |
+| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9396 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
+| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9400 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
+| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9400 | 0.00% | 0.00% | 0.41 | `ABORTED` |
+
+### Profiled Models (Spectral & Skill Atlas)
+
+| Model | Family | Mean WeightWatcher $\alpha$ | Baseline Promoted | Atlas |
+|---|---|---:|---|---|
+| `Qwen/Qwen2.5-0.5B-Instruct` | `qwen2` | 2.7403 | No | [`models/qwen__qwen2.5-0.5b-instruct/`](models/qwen__qwen2.5-0.5b-instruct/) |
+
+### Popperian Hypotheses
+
+| ID | Status | Claim |
+|---|---|---|
+| `HYP-LIT-2612_21533` | `PROPOSED` | Replicate arXiv:2612.21533 — Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Q |
+| `HYP-QUANT-2026-001` | `PROPOSED` | Outlier Smoothing Preserves Task Performance under Low-Bit AWQ Quantization |
+| `HYP-QUANT-2026-002` | `PROPOSED` | Outlier Smoothing Mitigates Task Degradation under AWQ W4A16 Quantization |
 <!-- LEADERBOARD_END -->
 
 ---

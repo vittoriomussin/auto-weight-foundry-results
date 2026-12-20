@@ -1,0 +1,24 @@
+arxiv_id: '2612.21533'
+title: 'Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Quantization'
+authors:
+- Yongkang Yang
+- Yi Liu
+- Yangrong Hu
+- Peijie Dong
+- Angqing Jiang
+- Zhiyuan Fan
+published_date: '2026-12-14'
+url: http://arxiv.org/abs/2612.21533v1
+domain: quantization
+target_plugin_type: weight_transform
+key_mechanism: Retains training-free Hadamard rotation and learns static per-channel
+  rounding offsets for the attention sink token by minimizing output KL divergence
+  without decode-time overhead.
+feasibility_24gb_vram: 0.95
+replication_priority: HIGH
+proposed_plugin_name: sink_round_transform
+replication_status: QUEUED
+linked_hypothesis_id: HYP-LIT-2612_21533
+summary: SinkRound reduces calibration compute and maintains low-bit model accuracy
+  by applying static per-channel rounding offsets specifically to the attention sink
+  token, avoiding dense learned orthogonal rotations.

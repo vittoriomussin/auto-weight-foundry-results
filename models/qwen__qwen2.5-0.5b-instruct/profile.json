@@ -1,0 +1,20 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "model_slug": "qwen__qwen2.5-0.5b-instruct",
+  "family": "qwen2",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "commit_sha": "unknown",
+  "param_count_b": 0.0,
+  "execution_mode": "cloud_test",
+  "selection_reason": "MANUAL",
+  "timestamp": "2026-12-20T22:57:50.643732+00:00",
+  "spectral_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/spectral.json",
+  "skill_map_path": null,
+  "mean_alpha": 2.7403,
+  "super_weight_layers": [],
+  "top_skills": [],
+  "baseline_quant_exp_id": "qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3",
+  "baseline_quant_promoted": false,
+  "baseline_kl": 4.94003,
+  "baseline_vram_gb": 0.4139
+}
