@@ -39,7 +39,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-20T23:04:19.638503+00:00`
+*Last synchronized:* `2026-12-20T23:10:05.821198+00:00`
 
 | Metric | Count |
 |---|---:|
@@ -47,7 +47,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | Profiled Models (Spectral / Skill Atlas) | 1 |
 | Promoted Recipes | 0 |
 | Official Benchmark Model Cards | 0 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 3 / 0 / 0 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 4 / 0 / 0 |
 
 ### Top Pareto Runs
 
@@ -71,6 +71,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `HYP-LIT-2612_21533` | `PROPOSED` | Replicate arXiv:2612.21533 — Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Q |
 | `HYP-QUANT-2026-001` | `PROPOSED` | Outlier Smoothing Preserves Task Performance under Low-Bit AWQ Quantization |
 | `HYP-QUANT-2026-002` | `PROPOSED` | Outlier Smoothing Mitigates Task Degradation under AWQ W4A16 Quantization |
+| `HYP-QUANT-2026-003` | `RUNNING` | Super-Weight-Only Layer Selection Prevents Catastrophic KL Divergence Spikes in AWQ W4A16 Quantization |
 <!-- LEADERBOARD_END -->
 
 ---
