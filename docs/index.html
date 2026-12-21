@@ -30,40 +30,255 @@ a:hover { text-decoration: underline; }
 .pri { color: var(--primary); border-color: var(--primary); }
 code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1220; padding: 2px 5px; border-radius: 4px; }
 .scroll-x { overflow-x: auto; }
+.chart-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 8px; }
+.chart-btn { background: #0f172a; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; }
+.chart-btn:hover { border-color: var(--primary); color: var(--primary); }
+.chart-btn.active { background: #0c4a6e; border-color: var(--primary); color: #e0f2fe; }
+.chart-wrap { position: relative; user-select: none; }
+.chart-tip { position: absolute; pointer-events: none; display: none; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--primary); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; max-width: 320px; z-index: 20; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.hm-table th, .hm-table td { padding: 4px 6px; font-size: 0.78rem; text-align: center; border: 1px solid #1e293b; }
+.hm-table th:first-child, .hm-table td:first-child { text-align: left; font-family: ui-monospace, monospace; background: #0f172a; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <p class="muted" style="margin-bottom:8px;"><strong>Auto-Weight-Foundry — Public Research Index</strong> · <a href="https://github.com/vittoriomussin/auto-weight-foundry-results">GitHub Archive</a></p>
+    <p class="muted" style="margin-bottom:8px;"><a href="index.html">Research Index</a> · <a href="interpretability.html">Interpretability Atlas</a> · <a href="https://github.com/vittoriomussin/auto-weight-foundry-results">GitHub Archive</a></p>
     <h1>Auto-Weight-Foundry — Global Dashboard</h1>
-    <p class="muted">Snapshot UTC: <code>2026-12-21T11:37:02.048973+00:00</code> · Factory SHA: <code>89d47c3</code></p>
+    <p class="muted">Snapshot UTC: <code>2026-12-21T12:24:43.296046+00:00</code> · Factory SHA: <code>6844de0</code></p>
 
     <div class="grid">
       <div class="card"><div class="muted">Profiled Models</div><div class="kpi">4</div></div>
-      <div class="card"><div class="muted">Ledger Experiments</div><div class="kpi">34</div></div>
-      <div class="card"><div class="muted">Traced Intermediate Steps</div><div class="kpi">123</div></div>
+      <div class="card"><div class="muted">Ledger Experiments</div><div class="kpi">40</div></div>
+      <div class="card"><div class="muted">Traced Intermediate Steps</div><div class="kpi">139</div></div>
       <div class="card"><div class="muted">Hypotheses Tracked</div><div class="kpi">5</div></div>
     </div>
 
     <div class="card">
       <h2>Pareto Frontier (Peak VRAM vs KL Divergence)</h2>
-      <p class="muted">Green = P1 Single Quant · Blue = P2 Merge · Purple = P3 Merged Quant · Yellow = Hypothesis A/B Arm (click any dot for single-experiment deep dive)</p>
-      <div class="scroll-x"><svg viewBox="0 0 760 260" style="width:100%;max-width:760px;height:auto;display:block">
-      <rect x="58" y="215.1" width="645.7" height="2.9"
-            fill="#4ade80" fill-opacity="0.08" stroke="#4ade80" stroke-dasharray="4 3" />
-      <text x="64" y="229.1" fill="#4ade80" font-size="11">Target Zone (VRAM ≤ 16 GB, KL ≤ 0.08)</text>
-      <line x1="58" y1="218" x2="736" y2="218" stroke="#475569" />
-      <line x1="58" y1="18" x2="58" y2="218" stroke="#475569" />
-      <text x="397.0" y="252" text-anchor="middle" fill="#94a3b8" font-size="12">Peak VRAM (GB)</text>
-      <text x="16" y="118.0" text-anchor="middle" fill="#94a3b8" font-size="12" transform="rotate(-90 16 118.0)">KL vs FP16</text>
-      
-      <a href="experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1.html"><circle cx="104.4" cy="218.0" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1 (single_quant_p1) | KL=0.0000 | VRAM=1.15GB | canary=0.33 | sha=93d573e</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2.html"><circle cx="74.7" cy="37.9" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2 (single_quant_p1) | KL=4.9396 | VRAM=0.41GB | canary=0.00 | sha=f425792</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3.html"><circle cx="74.7" cy="37.8" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3 (single_quant_p1) | KL=4.9400 | VRAM=0.41GB | canary=0.00 | sha=8db689b</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3.html"><circle cx="74.7" cy="37.8" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3 (single_quant_p1) | KL=4.9400 | VRAM=0.41GB | canary=0.00 | sha=48e905f</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter1.html"><circle cx="74.0" cy="40.7" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter1 (hypothesis_arm) | KL=4.8612 | VRAM=0.40GB | canary=0.00 | sha=4a44214</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter2.html"><circle cx="74.4" cy="36.2" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter2 (hypothesis_arm) | KL=4.9855 | VRAM=0.41GB | canary=0.00 | sha=f239886</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3.html"><circle cx="75.6" cy="37.8" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3 (hypothesis_arm) | KL=4.9418 | VRAM=0.44GB | canary=0.00 | sha=f4baf56</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3.html"><circle cx="75.6" cy="37.8" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3 (hypothesis_arm) | KL=4.9418 | VRAM=0.44GB | canary=0.00 | sha=c2ce228</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1.html"><circle cx="74.7" cy="40.9" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1 (hypothesis_arm) | KL=4.8549 | VRAM=0.41GB | canary=0.00 | sha=5ec2c77</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter2.html"><circle cx="74.7" cy="37.9" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter2 (hypothesis_arm) | KL=4.9397 | VRAM=0.41GB | canary=0.00 | sha=adc2370</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3.html"><circle cx="75.6" cy="37.8" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3 (hypothesis_arm) | KL=4.9418 | VRAM=0.44GB | canary=0.00 | sha=bcf2a8f</title></circle></a><a href="experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3.html"><circle cx="75.6" cy="37.8" r="5.5" fill="#fbbf24" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3 (hypothesis_arm) | KL=4.9418 | VRAM=0.44GB | canary=0.00 | sha=6055ba6</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b_20261221_081423_iter1.html"><circle cx="104.4" cy="218.0" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b_20261221_081423_iter1 (single_quant_p1) | KL=0.0000 | VRAM=1.15GB | canary=0.29 | sha=b50f469</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b_20261221_081423_iter2.html"><circle cx="80.7" cy="203.4" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b_20261221_081423_iter2 (single_quant_p1) | KL=0.3996 | VRAM=0.56GB | canary=0.00 | sha=cfc2942</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b_20261221_081423_iter3.html"><circle cx="80.7" cy="203.4" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b_20261221_081423_iter3 (single_quant_p1) | KL=0.4017 | VRAM=0.56GB | canary=0.14 | sha=1f04e83</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b_20261221_081423_iter3.html"><circle cx="80.7" cy="203.4" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b_20261221_081423_iter3 (single_quant_p1) | KL=0.4017 | VRAM=0.56GB | canary=0.14 | sha=ac52629</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b_p1quant_iter1.html"><circle cx="82.1" cy="205.5" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b_p1quant_iter1 (single_quant_p1) | KL=0.3417 | VRAM=0.60GB | canary=0.14 | sha=4866998</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b_p1quant_iter2.html"><circle cx="81.8" cy="207.1" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b_p1quant_iter2 (single_quant_p1) | KL=0.3000 | VRAM=0.59GB | canary=0.29 | sha=cdee3d0</title></circle></a><a href="experiments/qwen__qwen2.5-0.5b_p1quant_iter2.html"><circle cx="81.8" cy="207.1" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen2.5-0.5b_p1quant_iter2 (single_quant_p1) | KL=0.3000 | VRAM=0.59GB | canary=0.29 | sha=630c75f</title></circle></a><a href="experiments/p2merge_qwen2_20261221_083729_iter1.html"><circle cx="104.4" cy="211.0" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_083729_iter1 (skill_merge_p2) | KL=0.1908 | VRAM=1.15GB | canary=0.43 | sha=a4f48b3</title></circle></a><a href="experiments/p2merge_qwen2_20261221_083729_iter2.html"><circle cx="104.4" cy="212.5" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_083729_iter2 (skill_merge_p2) | KL=0.1513 | VRAM=1.15GB | canary=0.25 | sha=8614bcc</title></circle></a><a href="experiments/p2merge_qwen2_20261221_083729_iter3.html"><circle cx="104.4" cy="212.9" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_083729_iter3 (skill_merge_p2) | KL=0.1394 | VRAM=1.15GB | canary=0.33 | sha=6cbe76b</title></circle></a><a href="experiments/p2merge_qwen2_20261221_083729_quant1_iter4.html"><circle cx="80.7" cy="203.4" r="5.5" fill="#c084fc" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_083729_quant1_iter4 (merged_quant_p3) | KL=0.3996 | VRAM=0.56GB | canary=0.00 | sha=7dadaba</title></circle></a><a href="experiments/p2merge_qwen2_20261221_083729_quant1_iter4.html"><circle cx="80.7" cy="203.4" r="5.5" fill="#c084fc" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_083729_quant1_iter4 (merged_quant_p3) | KL=0.3996 | VRAM=0.56GB | canary=0.00 | sha=2d4705d</title></circle></a><a href="experiments/p2merge_qwen2_20261221_102025_iter1.html"><circle cx="104.4" cy="211.0" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_102025_iter1 (skill_merge_p2) | KL=0.1908 | VRAM=1.15GB | canary=0.33 | sha=f43c101</title></circle></a><a href="experiments/p2merge_qwen2_20261221_102025_iter2.html"><circle cx="104.4" cy="210.9" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_102025_iter2 (skill_merge_p2) | KL=0.1955 | VRAM=1.15GB | canary=0.20 | sha=28dc975</title></circle></a><a href="experiments/p2merge_qwen2_20261221_102025_iter3.html"><circle cx="104.4" cy="212.9" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_102025_iter3 (skill_merge_p2) | KL=0.1394 | VRAM=1.15GB | canary=0.27 | sha=58c7ff4</title></circle></a><a href="experiments/p2merge_qwen2_20261221_102025_iter4.html"><circle cx="104.4" cy="213.4" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_102025_iter4 (skill_merge_p2) | KL=0.1264 | VRAM=1.15GB | canary=0.25 | sha=373d1c7</title></circle></a><a href="experiments/p2merge_qwen2_20261221_102025_iter4.html"><circle cx="104.4" cy="213.4" r="5.5" fill="#38bdf8" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>p2merge_qwen2_20261221_102025_iter4 (skill_merge_p2) | KL=0.1264 | VRAM=1.15GB | canary=0.25 | sha=b93984a</title></circle></a><a href="experiments/qwen__qwen3-0.6b_20261221_110328_iter1.html"><circle cx="114.0" cy="218.0" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen3-0.6b_20261221_110328_iter1 (single_quant_p1) | KL=0.0000 | VRAM=1.39GB | canary=0.33 | sha=cc5cf19</title></circle></a><a href="experiments/qwen__qwen3-0.6b_20261221_110328_iter2.html"><circle cx="85.7" cy="202.7" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen3-0.6b_20261221_110328_iter2 (single_quant_p1) | KL=0.4207 | VRAM=0.69GB | canary=0.08 | sha=a4a35e0</title></circle></a><a href="experiments/qwen__qwen3-0.6b_20261221_110328_iter3.html"><circle cx="85.6" cy="202.0" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen3-0.6b_20261221_110328_iter3 (single_quant_p1) | KL=0.4395 | VRAM=0.68GB | canary=0.08 | sha=c0328dd</title></circle></a><a href="experiments/qwen__qwen3-0.6b_20261221_110328_iter3.html"><circle cx="85.6" cy="202.0" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen3-0.6b_20261221_110328_iter3 (single_quant_p1) | KL=0.4395 | VRAM=0.68GB | canary=0.08 | sha=8180c53</title></circle></a><a href="experiments/qwen__qwen3-0.6b_p1quant_iter1.html"><circle cx="86.6" cy="205.4" r="5.5" fill="#4ade80" fill-opacity="0.88" stroke="#0f172a" stroke-width="1.2"><title>qwen__qwen3-0.6b_p1quant_iter1 (single_quant_p1) | KL=0.3451 | VRAM=0.71GB | canary=0.08 | sha=e267d2c</title></circle></a>
-    </svg></div>
+      <p class="muted">Green = P1 Single Quant · Blue = P2 Merge · Purple = P3 Merged Quant · Yellow = Hypothesis A/B Arm (scroll to zoom, drag to pan, or use quick focus buttons)</p>
+      <div class="scroll-x"><div class="chart-toolbar">
+      <button type="button" class="chart-btn" id="pareto-zin">Zoom +</button>
+      <button type="button" class="chart-btn" id="pareto-zout">Zoom −</button>
+      <button type="button" class="chart-btn" id="pareto-cluster">Focus Low-KL Cluster</button>
+      <button type="button" class="chart-btn" id="pareto-target">Focus Target Zone (KL ≤ 0.15)</button>
+      <button type="button" class="chart-btn" id="pareto-logy">Log Y Scale</button>
+      <button type="button" class="chart-btn" id="pareto-reset">Reset View</button>
+      <span class="muted" id="pareto-range" style="margin-left:auto;font-size:0.78rem;">Scroll to zoom · Drag to pan · Click dot for deep dive</span>
+    </div>
+    <div class="chart-wrap">
+      <div id="pareto-tip" class="chart-tip"></div>
+      <svg id="pareto-svg" viewBox="0 0 840 320" style="width:100%;max-width:840px;height:auto;display:block;cursor:grab;background:#0b1220;border:1px solid #334155;border-radius:8px;">
+        <defs>
+          <clipPath id="pareto-clip">
+            <rect x="64" y="18" width="752" height="258" />
+          </clipPath>
+        </defs>
+        <g id="pareto-grid"></g>
+        <g id="pareto-safe" clip-path="url(#pareto-clip)"></g>
+        <line x1="64" y1="276" x2="816" y2="276" stroke="#64748b" />
+        <line x1="64" y1="18" x2="64" y2="276" stroke="#64748b" />
+        <g id="pareto-ticks"></g>
+        <text x="440.0" y="312" text-anchor="middle" fill="#94a3b8" font-size="12">Peak VRAM (GB)</text>
+        <text id="pareto-ylabel" x="16" y="147.0" text-anchor="middle" fill="#94a3b8" font-size="12" transform="rotate(-90 16 147.0)">KL vs FP16</text>
+        <g id="pareto-dots" clip-path="url(#pareto-clip)"></g>
+      </svg>
+    </div>
+    <script>
+    (function() {
+      const DATA = [{"exp_id": "qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "single_quant_p1", "vram": 1.1503, "kl": 0.0, "canary": 33.33, "outcome": "EVALUATED", "sha": "93d573e", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1.html"}, {"exp_id": "qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "single_quant_p1", "vram": 0.4139, "kl": 4.93959, "canary": 0.0, "outcome": "EVALUATED", "sha": "f425792", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2.html"}, {"exp_id": "qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "single_quant_p1", "vram": 0.4139, "kl": 4.94003, "canary": 0.0, "outcome": "EVALUATED", "sha": "8db689b", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3.html"}, {"exp_id": "qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "single_quant_p1", "vram": 0.4139, "kl": 4.94003, "canary": 0.0, "outcome": "ABORTED", "sha": "48e905f", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter1", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.3955, "kl": 4.86116, "canary": 0.0, "outcome": "EVALUATED", "sha": "4a44214", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter1.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter2", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.406, "kl": 4.98554, "canary": 0.0, "outcome": "EVALUATED", "sha": "f239886", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter2.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.4367, "kl": 4.94185, "canary": 0.0, "outcome": "EVALUATED", "sha": "f4baf56", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.4367, "kl": 4.94185, "canary": 0.0, "outcome": "ABORTED", "sha": "c2ce228", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.4147, "kl": 4.85495, "canary": 0.0, "outcome": "EVALUATED", "sha": "5ec2c77", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter2", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.4139, "kl": 4.93973, "canary": 0.0, "outcome": "EVALUATED", "sha": "adc2370", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter2.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.4367, "kl": 4.94185, "canary": 0.0, "outcome": "EVALUATED", "sha": "bcf2a8f", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3.html"}, {"exp_id": "hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3", "model_id": "Qwen/Qwen2.5-0.5B-Instruct", "kind": "hypothesis_arm", "vram": 0.4367, "kl": 4.94185, "canary": 0.0, "outcome": "ABORTED", "sha": "6055ba6", "color": "#fbbf24", "href": "experiments/hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3.html"}, {"exp_id": "qwen__qwen2.5-0.5b_20261221_081423_iter1", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "single_quant_p1", "vram": 1.1503, "kl": 0.0, "canary": 28.57, "outcome": "EVALUATED", "sha": "b50f469", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b_20261221_081423_iter1.html"}, {"exp_id": "qwen__qwen2.5-0.5b_20261221_081423_iter2", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "single_quant_p1", "vram": 0.5633, "kl": 0.39957, "canary": 0.0, "outcome": "EVALUATED", "sha": "cfc2942", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b_20261221_081423_iter2.html"}, {"exp_id": "qwen__qwen2.5-0.5b_20261221_081423_iter3", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "single_quant_p1", "vram": 0.5637, "kl": 0.40167, "canary": 14.29, "outcome": "EVALUATED", "sha": "1f04e83", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b_20261221_081423_iter3.html"}, {"exp_id": "qwen__qwen2.5-0.5b_20261221_081423_iter3", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "single_quant_p1", "vram": 0.5637, "kl": 0.40167, "canary": 14.29, "outcome": "ABORTED", "sha": "ac52629", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b_20261221_081423_iter3.html"}, {"exp_id": "qwen__qwen2.5-0.5b_p1quant_iter1", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "single_quant_p1", "vram": 0.5971, "kl": 0.34165, "canary": 14.29, "outcome": "EVALUATED", "sha": "4866998", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b_p1quant_iter1.html"}, {"exp_id": "qwen__qwen2.5-0.5b_p1quant_iter2", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "single_quant_p1", "vram": 0.5895, "kl": 0.29999, "canary": 28.57, "outcome": "EVALUATED", "sha": "cdee3d0", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b_p1quant_iter2.html"}, {"exp_id": "qwen__qwen2.5-0.5b_p1quant_iter2", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "single_quant_p1", "vram": 0.5895, "kl": 0.29999, "canary": 28.57, "outcome": "ABORTED", "sha": "630c75f", "color": "#4ade80", "href": "experiments/qwen__qwen2.5-0.5b_p1quant_iter2.html"}, {"exp_id": "p2merge_qwen2_20261221_083729_iter1", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.19084, "canary": 42.86, "outcome": "EVALUATED", "sha": "a4f48b3", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_083729_iter1.html"}, {"exp_id": "p2merge_qwen2_20261221_083729_iter2", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.15134, "canary": 25.0, "outcome": "EVALUATED", "sha": "8614bcc", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_083729_iter2.html"}, {"exp_id": "p2merge_qwen2_20261221_083729_iter3", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.13935, "canary": 33.33, "outcome": "EVALUATED", "sha": "6cbe76b", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_083729_iter3.html"}, {"exp_id": "p2merge_qwen2_20261221_083729_quant1_iter4", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "merged_quant_p3", "vram": 0.5633, "kl": 0.39956, "canary": 0.0, "outcome": "EVALUATED", "sha": "7dadaba", "color": "#c084fc", "href": "experiments/p2merge_qwen2_20261221_083729_quant1_iter4.html"}, {"exp_id": "p2merge_qwen2_20261221_083729_quant1_iter4", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "merged_quant_p3", "vram": 0.5633, "kl": 0.39956, "canary": 0.0, "outcome": "ABORTED", "sha": "2d4705d", "color": "#c084fc", "href": "experiments/p2merge_qwen2_20261221_083729_quant1_iter4.html"}, {"exp_id": "p2merge_qwen2_20261221_102025_iter1", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.19084, "canary": 33.33, "outcome": "EVALUATED", "sha": "f43c101", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_102025_iter1.html"}, {"exp_id": "p2merge_qwen2_20261221_102025_iter2", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.19546, "canary": 20.0, "outcome": "EVALUATED", "sha": "28dc975", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_102025_iter2.html"}, {"exp_id": "p2merge_qwen2_20261221_102025_iter3", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.13935, "canary": 27.27, "outcome": "EVALUATED", "sha": "58c7ff4", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_102025_iter3.html"}, {"exp_id": "p2merge_qwen2_20261221_102025_iter4", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.12644, "canary": 25.0, "outcome": "EVALUATED", "sha": "373d1c7", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_102025_iter4.html"}, {"exp_id": "p2merge_qwen2_20261221_102025_iter4", "model_id": "Qwen/Qwen2.5-0.5B", "kind": "skill_merge_p2", "vram": 1.1503, "kl": 0.12644, "canary": 25.0, "outcome": "ABORTED", "sha": "b93984a", "color": "#38bdf8", "href": "experiments/p2merge_qwen2_20261221_102025_iter4.html"}, {"exp_id": "qwen__qwen3-0.6b_20261221_110328_iter1", "model_id": "Qwen/Qwen3-0.6B", "kind": "single_quant_p1", "vram": 1.3878, "kl": 0.0, "canary": 33.33, "outcome": "EVALUATED", "sha": "cc5cf19", "color": "#4ade80", "href": "experiments/qwen__qwen3-0.6b_20261221_110328_iter1.html"}, {"exp_id": "qwen__qwen3-0.6b_20261221_110328_iter2", "model_id": "Qwen/Qwen3-0.6B", "kind": "single_quant_p1", "vram": 0.6857, "kl": 0.42067, "canary": 8.33, "outcome": "EVALUATED", "sha": "a4a35e0", "color": "#4ade80", "href": "experiments/qwen__qwen3-0.6b_20261221_110328_iter2.html"}, {"exp_id": "qwen__qwen3-0.6b_20261221_110328_iter3", "model_id": "Qwen/Qwen3-0.6B", "kind": "single_quant_p1", "vram": 0.6845, "kl": 0.43947, "canary": 8.33, "outcome": "EVALUATED", "sha": "c0328dd", "color": "#4ade80", "href": "experiments/qwen__qwen3-0.6b_20261221_110328_iter3.html"}, {"exp_id": "qwen__qwen3-0.6b_20261221_110328_iter3", "model_id": "Qwen/Qwen3-0.6B", "kind": "single_quant_p1", "vram": 0.6845, "kl": 0.43947, "canary": 8.33, "outcome": "ABORTED", "sha": "8180c53", "color": "#4ade80", "href": "experiments/qwen__qwen3-0.6b_20261221_110328_iter3.html"}, {"exp_id": "qwen__qwen3-0.6b_p1quant_iter1", "model_id": "Qwen/Qwen3-0.6B", "kind": "single_quant_p1", "vram": 0.7077, "kl": 0.34508, "canary": 8.33, "outcome": "EVALUATED", "sha": "e267d2c", "color": "#4ade80", "href": "experiments/qwen__qwen3-0.6b_p1quant_iter1.html"}, {"exp_id": "tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1", "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0", "kind": "single_quant_p1", "vram": 2.5612, "kl": 0.0, "canary": 8.33, "outcome": "EVALUATED", "sha": "bd647ef", "color": "#4ade80", "href": "experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1.html"}, {"exp_id": "tinyllama__tinyllama-1.1b-ch_20261221_112005_iter2", "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0", "kind": "single_quant_p1", "vram": 0.8401, "kl": 0.17024, "canary": 0.0, "outcome": "EVALUATED", "sha": "861ae8e", "color": "#4ade80", "href": "experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter2.html"}, {"exp_id": "tinyllama__tinyllama-1.1b-ch_20261221_112005_iter3", "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0", "kind": "single_quant_p1", "vram": 0.8636, "kl": 0.12314, "canary": 7.69, "outcome": "EVALUATED", "sha": "586808a", "color": "#4ade80", "href": "experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter3.html"}, {"exp_id": "tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4", "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0", "kind": "single_quant_p1", "vram": 0.8981, "kl": 0.11554, "canary": 15.38, "outcome": "EVALUATED", "sha": "7123435", "color": "#4ade80", "href": "experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4.html"}, {"exp_id": "tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4", "model_id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0", "kind": "single_quant_p1", "vram": 0.8981, "kl": 0.11554, "canary": 15.38, "outcome": "ABORTED", "sha": "9d5991c", "color": "#4ade80", "href": "experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4.html"}, {"exp_id": "qwen__qwen3-0.6b_p1quant_iter2", "model_id": "Qwen/Qwen3-0.6B", "kind": "single_quant_p1", "vram": 0.715, "kl": 0.33695, "canary": 23.08, "outcome": "EVALUATED", "sha": "cc80df8", "color": "#4ade80", "href": "experiments/qwen__qwen3-0.6b_p1quant_iter2.html"}];
+      const W = 840, H = 320, PL = 64, PR = 24, PT = 18, PB = 44;
+      const PW = W - PL - PR, PH = H - PT - PB;
+      const svg = document.getElementById("pareto-svg");
+      const gGrid = document.getElementById("pareto-grid");
+      const gSafe = document.getElementById("pareto-safe");
+      const gTicks = document.getElementById("pareto-ticks");
+      const gDots = document.getElementById("pareto-dots");
+      const tip = document.getElementById("pareto-tip");
+      const rangeLbl = document.getElementById("pareto-range");
+      const yLbl = document.getElementById("pareto-ylabel");
+      const btnLogY = document.getElementById("pareto-logy");
+
+      const maxVramAll = Math.max(16.0, ...DATA.map(d => d.vram)) * 1.06;
+      const maxKlAll = Math.max(0.14, ...DATA.map(d => d.kl)) * 1.12;
+      let logY = false;
+      const LOG_EPS = 0.002;
+      const yVal = v => logY ? Math.log10(Math.max(0, v) + LOG_EPS) : v;
+      const invY = u => logY ? Math.max(0, Math.pow(10, u) - LOG_EPS) : u;
+
+      let view = { x0: 0, x1: maxVramAll, y0: 0, y1: maxKlAll };
+
+      function resetView() {
+        view = logY
+          ? { x0: 0, x1: maxVramAll, y0: yVal(0), y1: yVal(maxKlAll) }
+          : { x0: 0, x1: maxVramAll, y0: 0, y1: maxKlAll };
+        render();
+      }
+
+      function focusCluster() {
+        if (!DATA.length) return resetView();
+        const kls = DATA.map(d => d.kl).sort((a, b) => a - b);
+        const vrams = DATA.map(d => d.vram).sort((a, b) => a - b);
+        const q75Kl = kls[Math.min(kls.length - 1, Math.floor(kls.length * 0.75))];
+        const q90Vram = vrams[Math.min(vrams.length - 1, Math.floor(vrams.length * 0.90))];
+        const hiKl = Math.max(0.12, Math.min(maxKlAll, q75Kl * 1.45));
+        const hiVram = Math.max(1.5, Math.min(maxVramAll, q90Vram * 1.35));
+        view = logY
+          ? { x0: 0, x1: hiVram, y0: yVal(0), y1: yVal(hiKl) }
+          : { x0: 0, x1: hiVram, y0: 0, y1: hiKl };
+        render();
+      }
+
+      function focusTargetZone() {
+        const hiVram = DATA.length ? Math.max(2.0, Math.min(16.5, Math.max(...DATA.map(d => d.vram)) * 1.25)) : 16.5;
+        view = logY
+          ? { x0: 0, x1: hiVram, y0: yVal(0), y1: yVal(0.15) }
+          : { x0: 0, x1: hiVram, y0: 0, y1: 0.15 };
+        render();
+      }
+
+      const sx = x => PL + ((x - view.x0) / Math.max(1e-9, view.x1 - view.x0)) * PW;
+      const sy = y => PT + PH - ((y - view.y0) / Math.max(1e-9, view.y1 - view.y0)) * PH;
+      const NS = "http://www.w3.org/2000/svg";
+      function el(tag, attrs, parent) {
+        const n = document.createElementNS(NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+
+      function render() {
+        gGrid.innerHTML = ""; gSafe.innerHTML = ""; gTicks.innerHTML = ""; gDots.innerHTML = "";
+        yLbl.textContent = logY ? "KL vs FP16 (log scale)" : "KL vs FP16";
+        btnLogY.classList.toggle("active", logY);
+
+        // Axis ticks & gridlines
+        const nTicks = 5;
+        for (let i = 0; i <= nTicks; i++) {
+          const tx = view.x0 + (view.x1 - view.x0) * (i / nTicks);
+          const px = sx(tx);
+          el("line", { x1: px, y1: PT, x2: px, y2: PT + PH, stroke: "#1e293b", "stroke-width": 1 }, gGrid);
+          const xt = el("text", { x: px, y: H - PB + 15, "text-anchor": "middle", fill: "#94a3b8", "font-size": 10 }, gTicks);
+          xt.textContent = tx.toFixed(tx < 2 ? 2 : 1);
+
+          const ty = view.y0 + (view.y1 - view.y0) * (i / nTicks);
+          const py = sy(ty);
+          el("line", { x1: PL, y1: py, x2: PL + PW, y2: py, stroke: "#1e293b", "stroke-width": 1 }, gGrid);
+          const realY = invY(ty);
+          const yt = el("text", { x: PL - 6, y: py + 3, "text-anchor": "end", fill: "#94a3b8", "font-size": 10 }, gTicks);
+          yt.textContent = realY < 0.1 ? realY.toFixed(3) : realY.toFixed(2);
+        }
+
+        // Target safe box (VRAM <= 16 GB, KL <= 0.08)
+        const bx1 = sx(0), bx2 = sx(16.0);
+        const by1 = sy(yVal(0.08)), by2 = sy(yVal(0));
+        if (bx2 > PL && bx1 < PL + PW && by2 > PT && by1 < PT + PH) {
+          el("rect", {
+            x: Math.min(bx1, bx2), y: Math.min(by1, by2),
+            width: Math.max(0, Math.abs(bx2 - bx1)), height: Math.max(0, Math.abs(by2 - by1)),
+            fill: "#4ade80", "fill-opacity": 0.09, stroke: "#4ade80", "stroke-dasharray": "4 3"
+          }, gSafe);
+          const tl = el("text", { x: Math.max(PL + 6, bx1 + 6), y: Math.max(PT + 14, Math.min(PT + PH - 6, by1 + 14)), fill: "#4ade80", "font-size": 10.5 }, gSafe);
+          tl.textContent = "Target Zone (VRAM ≤ 16 GB, KL ≤ 0.08)";
+        }
+
+        if (!DATA.length) {
+          const msg = el("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: "#94a3b8", "font-size": 13 }, gDots);
+          msg.textContent = "No completed experiments in ledger yet.";
+          return;
+        }
+
+        for (const d of DATA) {
+          const cx = sx(d.vram), cy = sy(yVal(d.kl));
+          if (cx < PL - 12 || cx > PL + PW + 12 || cy < PT - 12 || cy > PT + PH + 12) continue;
+          const a = el("a", { href: d.href }, gDots);
+          const c = el("circle", {
+            cx: cx.toFixed(1), cy: cy.toFixed(1), r: 5.5,
+            fill: d.color, "fill-opacity": 0.9, stroke: "#0f172a", "stroke-width": 1.3,
+            style: "cursor:pointer"
+          }, a);
+          c.addEventListener("mouseenter", () => {
+            c.setAttribute("r", "7.5");
+            tip.innerHTML =
+              "<strong>" + d.exp_id + "</strong><br/>" +
+              "<span style='color:#94a3b8'>" + d.model_id + " · " + d.kind + "</span><br/>" +
+              "KL: <code>" + d.kl.toFixed(4) + "</code> · VRAM: <code>" + d.vram.toFixed(2) + " GB</code><br/>" +
+              "Canary: <code>" + d.canary.toFixed(1) + "%</code> · Outcome: <code>" + d.outcome + "</code>";
+            tip.style.display = "block";
+          });
+          c.addEventListener("mousemove", ev => {
+            const rect = svg.parentElement.getBoundingClientRect();
+            const left = Math.min(rect.width - 280, Math.max(8, ev.clientX - rect.left + 12));
+            const top = Math.max(8, ev.clientY - rect.top - 78);
+            tip.style.left = left + "px";
+            tip.style.top = top + "px";
+          });
+          c.addEventListener("mouseleave", () => {
+            c.setAttribute("r", "5.5");
+            tip.style.display = "none";
+          });
+        }
+
+        rangeLbl.textContent =
+          "VRAM [" + view.x0.toFixed(2) + "–" + view.x1.toFixed(2) + " GB] · KL [" +
+          invY(view.y0).toFixed(3) + "–" + invY(view.y1).toFixed(3) + "]";
+      }
+
+      function zoomAt(factor, fracX, fracY) {
+        const rx = view.x1 - view.x0, ry = view.y1 - view.y0;
+        const nrx = Math.max(0.05, Math.min(maxVramAll * 1.5, rx * factor));
+        const nry = Math.max(logY ? 0.04 : 0.005, Math.min((logY ? (yVal(maxKlAll) - yVal(0)) : maxKlAll) * 1.5, ry * factor));
+        const cx = view.x0 + rx * fracX, cy = view.y0 + ry * fracY;
+        view.x0 = Math.max(-0.5, cx - nrx * fracX);
+        view.x1 = view.x0 + nrx;
+        view.y0 = logY ? Math.max(yVal(0) - 0.1, cy - nry * fracY) : Math.max(-0.02, cy - nry * fracY);
+        view.y1 = view.y0 + nry;
+        render();
+      }
+
+      svg.addEventListener("wheel", ev => {
+        ev.preventDefault();
+        const rect = svg.getBoundingClientRect();
+        const svgX = ((ev.clientX - rect.left) / rect.width) * W;
+        const svgY = ((ev.clientY - rect.top) / rect.height) * H;
+        const fx = Math.max(0, Math.min(1, (svgX - PL) / PW));
+        const fy = Math.max(0, Math.min(1, 1 - (svgY - PT) / PH));
+        zoomAt(ev.deltaY > 0 ? 1.25 : 0.78, fx, fy);
+      }, { passive: false });
+
+      let dragging = false, startClientX = 0, startClientY = 0, startView = null;
+      svg.addEventListener("pointerdown", ev => {
+        if (ev.target.tagName === "circle") return;
+        dragging = true; startClientX = ev.clientX; startClientY = ev.clientY;
+        startView = { ...view }; svg.style.cursor = "grabbing";
+        svg.setPointerCapture(ev.pointerId);
+      });
+      svg.addEventListener("pointermove", ev => {
+        if (!dragging || !startView) return;
+        const rect = svg.getBoundingClientRect();
+        const dxFrac = ((ev.clientX - startClientX) / rect.width) * (W / PW);
+        const dyFrac = ((ev.clientY - startClientY) / rect.height) * (H / PH);
+        const rx = startView.x1 - startView.x0, ry = startView.y1 - startView.y0;
+        view.x0 = startView.x0 - dxFrac * rx; view.x1 = startView.x1 - dxFrac * rx;
+        view.y0 = startView.y0 + dyFrac * ry; view.y1 = startView.y1 + dyFrac * ry;
+        render();
+      });
+      svg.addEventListener("pointerup", () => { dragging = false; svg.style.cursor = "grab"; });
+
+      document.getElementById("pareto-zin").onclick = () => zoomAt(0.65, 0.5, 0.5);
+      document.getElementById("pareto-zout").onclick = () => zoomAt(1.45, 0.5, 0.5);
+      document.getElementById("pareto-cluster").onclick = focusCluster;
+      document.getElementById("pareto-target").onclick = focusTargetZone;
+      document.getElementById("pareto-reset").onclick = resetView;
+      btnLogY.onclick = () => { logY = !logY; resetView(); };
+
+      render();
+    })();
+    </script></div>
     </div>
 
     <div class="card">
       <h2>Latest Meta-Reviewer Synthesis</h2>
-      <p>Analysis of 34 experiments and 123 trace steps reveals a critical bottleneck in the surgical quantization phase. While model merging and SVD auditing execute successfully across Qwen2 and TinyLlama models, subsequent AWQ W4A16 quantization consistently triggers severe degradation (KL divergence exceeding 0.35-4.94, zero canary pass rates). The current knapsack skill alpha layer selection combined with AWQ fails to preserve task performance, resulting in frequent anti-stagnation aborts.</p><ul><li><strong>[QUANTIZATION] Catastrophic Degradation under AWQ W4A16 Surgical Quantization:</strong> Applying AWQ W4A16 with the knapsack_skill_alpha selector consistently yields massive KL divergence jumps (0.35 to 4.94) and collapses canary pass rates to 0.0, regardless of outlier smoothing transforms. <em>Action:</em> Investigate alternative low-bit quantization calibration algorithms or adjust weight protection thresholds to retain more precision in sensitive layers.</li><li><strong>[EFFICIENCY] Robust SVD Audit and Skill Localization Performance:</strong> WeightWatcher ESD pre- and post-merge audits alongside wanda_forward skill localization execute reliably and efficiently across diverse model architectures. <em>Action:</em> Maintain current diagnostic pipelines while focusing engineering resources entirely on quantization stability.</li></ul>
+      <p>Auto-Weight-Foundry pipeline execution across 40 experiments reveals significant systemic degradation during surgical AWQ quantization (AWQ_W4A16). While merging (TIES/DARE) successfully preserves ESD spectral health (mean alpha stable around 2.2-2.7 with zero conflict score), subsequent quantization attempts across Qwen2, Qwen3, and Llama families consistently suffer catastrophic KL divergence blowups (ranging from 0.12 to 4.94) and near-zero canary recovery. Furthermore, interpretability localization lacks causal patching validation, causing the knapsack_skill_alpha selector to misallocate protected layers.</p><ul><li><strong>[QUANTIZATION] Catastrophic KL Divergence and Canary Collapse under AWQ W4A16:</strong> Surgical AWQ quantization fails to protect essential circuits identified by static WANDA saliency alone, driving KL divergence up to 4.94 and completely collapsing canary pass rates to 0.0. <em>Action:</em> Integrate causal patching validation into the layer selection pipeline to ensure that selected 8-bit layers are causally critical rather than merely high in gradient magnitude.</li><li><strong>[INTERPRETABILITY] Absence of Causal Patching Alignment Validation:</strong> Although skill localization successfully identifies Super Weights via WANDA forward passes, `localization_causal_alignment` remains unmeasured because causal patching steps are missing from the trace. <em>Action:</em> Implement mandatory causal intervention sweeps in step 01b to calculate Spearman correlation between WANDA saliency and causal recovery scores.</li><li><strong>[MERGE] Robust ESD Preservation Across TIES Merges:</strong> WeightWatcher ESD audits confirm that TIES merging maintains healthy spectral exponents (mean alpha ~2.74, zero density in alpha &gt; 6.0 traps), indicating clean subspace compatibility. <em>Action:</em> Retain TIES and DARE-TIES merge operators as default baselines while expanding exploration into subspace-projected merging.</li></ul>
     </div>
 
     <div class="card">
@@ -81,14 +296,14 @@ code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1
     </div>
 
     <div class="card">
-      <h2>Model Profiling Registry</h2>
+      <h2>Model Profiling Registry (<a href="interpretability.html">Open Full Interpretability Atlas →</a>)</h2>
       <div class="scroll-x">
         <table>
-          <thead><tr><th>Model ID</th><th>Family</th><th>Mean α</th><th>Super Weights</th><th>Top Skills</th><th>Baseline KL (P1)</th></tr></thead>
-          <tbody><tr><td><code>Qwen/Qwen2.5-0.5B</code></td><td>qwen2</td><td>2.7352</td><td>162</td><td>math_symbolic, multilingual_general, logical_reasoning, coding</td><td>0.29999</td></tr>
-<tr><td><code>Qwen/Qwen2.5-0.5B-Instruct</code></td><td>qwen2</td><td>2.7403</td><td>0</td><td>N/A</td><td>4.94003</td></tr>
-<tr><td><code>Qwen/Qwen3-0.6B</code></td><td>qwen2</td><td>2.2469</td><td>193</td><td>multilingual_general, factual_world_knowledge, coding, structured_json_tools</td><td>0.34508</td></tr>
-<tr><td><code>TinyLlama/TinyLlama-1.1B-Chat-v1.0</code></td><td>llama</td><td>2.4943</td><td>148</td><td>coding, math_symbolic, multilingual_general, instruction_following</td><td>pending</td></tr></tbody>
+          <thead><tr><th>Model ID</th><th>Family</th><th>Mean α</th><th>Super Weights</th><th>Causal Alignment</th><th>Top Skills</th><th>Baseline KL (P1)</th></tr></thead>
+          <tbody><tr><td><a href="interpretability.html#qwen__qwen2.5-0.5b"><code>Qwen/Qwen2.5-0.5B</code></a></td><td>qwen2</td><td>2.735</td><td>162</td><td>pending</td><td>math_symbolic, multilingual_general, logical_reasoning, coding</td><td>0.29999</td></tr>
+<tr><td><a href="interpretability.html#qwen__qwen2.5-0.5b-instruct"><code>Qwen/Qwen2.5-0.5B-Instruct</code></a></td><td>qwen2</td><td>2.740</td><td>0</td><td>pending</td><td>N/A</td><td>4.94003</td></tr>
+<tr><td><a href="interpretability.html#qwen__qwen3-0.6b"><code>Qwen/Qwen3-0.6B</code></a></td><td>qwen2</td><td>2.247</td><td>193</td><td>pending</td><td>multilingual_general, factual_world_knowledge, coding, structured_json_tools</td><td>0.33695</td></tr>
+<tr><td><a href="interpretability.html#tinyllama__tinyllama-1.1b-chat-v1.0"><code>TinyLlama/TinyLlama-1.1B-Chat-v1.0</code></a></td><td>llama</td><td>2.494</td><td>148</td><td>pending</td><td>coding, math_symbolic, multilingual_general, instruction_following</td><td>0.11554</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -98,7 +313,13 @@ code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1
       <div class="scroll-x">
         <table>
           <thead><tr><th>Experiment</th><th>Kind</th><th>Family</th><th>Quant / Selector</th><th>KL</th><th>Canary</th><th>VRAM</th><th>Outcome</th><th>Factory SHA</th></tr></thead>
-          <tbody><tr><td><a href="experiments/qwen__qwen3-0.6b_p1quant_iter1.html"><code>qwen__qwen3-0.6b_p1quant_iter1</code></a></td><td>single_quant_p1</td><td>qwen2</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.3451</td><td>8%</td><td>0.71 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>e267d2c</code></td></tr>
+          <tbody><tr><td><a href="experiments/qwen__qwen3-0.6b_p1quant_iter2.html"><code>qwen__qwen3-0.6b_p1quant_iter2</code></a></td><td>single_quant_p1</td><td>qwen2</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.3370</td><td>23%</td><td>0.71 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>cc80df8</code></td></tr>
+<tr><td><a href="experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4.html"><code>tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4</code></a></td><td>single_quant_p1</td><td>llama</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.1155</td><td>15%</td><td>0.90 GB</td><td><span class="badge err">ABORTED</span></td><td><code>9d5991c</code></td></tr>
+<tr><td><a href="experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4.html"><code>tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4</code></a></td><td>single_quant_p1</td><td>llama</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.1155</td><td>15%</td><td>0.90 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>7123435</code></td></tr>
+<tr><td><a href="experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter3.html"><code>tinyllama__tinyllama-1.1b-ch_20261221_112005_iter3</code></a></td><td>single_quant_p1</td><td>llama</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.1231</td><td>8%</td><td>0.86 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>586808a</code></td></tr>
+<tr><td><a href="experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter2.html"><code>tinyllama__tinyllama-1.1b-ch_20261221_112005_iter2</code></a></td><td>single_quant_p1</td><td>llama</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.1702</td><td>0%</td><td>0.84 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>861ae8e</code></td></tr>
+<tr><td><a href="experiments/tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1.html"><code>tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1</code></a></td><td>single_quant_p1</td><td>llama</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.0000</td><td>8%</td><td>2.56 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>bd647ef</code></td></tr>
+<tr><td><a href="experiments/qwen__qwen3-0.6b_p1quant_iter1.html"><code>qwen__qwen3-0.6b_p1quant_iter1</code></a></td><td>single_quant_p1</td><td>qwen2</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.3451</td><td>8%</td><td>0.71 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>e267d2c</code></td></tr>
 <tr><td><a href="experiments/qwen__qwen3-0.6b_20261221_110328_iter3.html"><code>qwen__qwen3-0.6b_20261221_110328_iter3</code></a></td><td>single_quant_p1</td><td>qwen2</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.4395</td><td>8%</td><td>0.68 GB</td><td><span class="badge err">ABORTED</span></td><td><code>8180c53</code></td></tr>
 <tr><td><a href="experiments/qwen__qwen3-0.6b_20261221_110328_iter3.html"><code>qwen__qwen3-0.6b_20261221_110328_iter3</code></a></td><td>single_quant_p1</td><td>qwen2</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.4395</td><td>8%</td><td>0.68 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>c0328dd</code></td></tr>
 <tr><td><a href="experiments/qwen__qwen3-0.6b_20261221_110328_iter2.html"><code>qwen__qwen3-0.6b_20261221_110328_iter2</code></a></td><td>single_quant_p1</td><td>qwen2</td><td><code>AWQ_W4A16</code> / <code>knapsack_skill_alpha</code></td><td>0.4207</td><td>8%</td><td>0.69 GB</td><td><span class="badge pri">EVALUATED</span></td><td><code>a4a35e0</code></td></tr>

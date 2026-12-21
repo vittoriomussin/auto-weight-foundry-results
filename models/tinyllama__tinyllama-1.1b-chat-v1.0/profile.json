@@ -7,7 +7,7 @@
   "param_count_b": 1.1,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-21T11:34:44.526958+00:00",
+  "timestamp": "2026-12-21T12:14:47.230437+00:00",
   "spectral_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-chat-v1.0/spectral.json",
   "skill_map_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-chat-v1.0/skill_localization.json",
   "mean_alpha": 2.4943,
@@ -167,8 +167,8 @@
     "multilingual_general",
     "instruction_following"
   ],
-  "baseline_quant_exp_id": null,
+  "baseline_quant_exp_id": "tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4",
   "baseline_quant_promoted": false,
-  "baseline_kl": null,
-  "baseline_vram_gb": null
+  "baseline_kl": 0.11554,
+  "baseline_vram_gb": 0.8981
 }

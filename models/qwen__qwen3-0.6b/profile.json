@@ -7,7 +7,7 @@
   "param_count_b": 0.596,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-21T11:33:27.627939+00:00",
+  "timestamp": "2026-12-21T12:21:19.103046+00:00",
   "spectral_path": "knowledge_base/models/qwen__qwen3-0.6b/spectral.json",
   "skill_map_path": "knowledge_base/models/qwen__qwen3-0.6b/skill_localization.json",
   "mean_alpha": 2.2469,
@@ -212,8 +212,8 @@
     "coding",
     "structured_json_tools"
   ],
-  "baseline_quant_exp_id": "qwen__qwen3-0.6b_p1quant_iter1",
+  "baseline_quant_exp_id": "qwen__qwen3-0.6b_p1quant_iter2",
   "baseline_quant_promoted": false,
-  "baseline_kl": 0.34508,
-  "baseline_vram_gb": 0.7077
+  "baseline_kl": 0.33695,
+  "baseline_vram_gb": 0.715
 }
