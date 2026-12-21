@@ -7,9 +7,10 @@
   "param_count_b": 1.1,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-21T12:14:47.230437+00:00",
+  "timestamp": "2026-12-21T13:11:46.183866+00:00",
   "spectral_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-chat-v1.0/spectral.json",
   "skill_map_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-chat-v1.0/skill_localization.json",
+  "causal_patching_path": null,
   "mean_alpha": 2.4943,
   "super_weight_layers": [
     "model.layers.0.mlp.down_proj",
@@ -167,8 +168,10 @@
     "multilingual_general",
     "instruction_following"
   ],
-  "baseline_quant_exp_id": "tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4",
+  "causal_critical_layers": [],
+  "localization_causal_alignment": null,
+  "baseline_quant_exp_id": "tinyllama__tinyllama-1.1b-chat-v_p1quant_iter3",
   "baseline_quant_promoted": false,
-  "baseline_kl": 0.11554,
-  "baseline_vram_gb": 0.8981
+  "baseline_kl": 0.16364,
+  "baseline_vram_gb": 0.9323
 }

@@ -1,44 +1,81 @@
 # Auto-Weight-Foundry — Meta-Research Synthesis
 
-- **Generated At (UTC):** `2026-12-21T12:24:34.832025+00:00`
-- **Factory Git SHA:** `6844de0`
-- **Experiments Reviewed:** `40`
-- **Intermediate Trace Steps Inspected:** `139`
+- **Generated At (UTC):** `2026-12-21T15:11:53.672011+00:00`
+- **Factory Git SHA:** `ec1347d`
+- **Experiments Reviewed:** `51`
+- **Intermediate Trace Steps Inspected:** `171`
 
 ## Executive Summary
-Auto-Weight-Foundry pipeline execution across 40 experiments reveals significant systemic degradation during surgical AWQ quantization (AWQ_W4A16). While merging (TIES/DARE) successfully preserves ESD spectral health (mean alpha stable around 2.2-2.7 with zero conflict score), subsequent quantization attempts across Qwen2, Qwen3, and Llama families consistently suffer catastrophic KL divergence blowups (ranging from 0.12 to 4.94) and near-zero canary recovery. Furthermore, interpretability localization lacks causal patching validation, causing the knapsack_skill_alpha selector to misallocate protected layers.
+Reviewed 51 logged experiments (39 with full traces, 171 trace steps) across 5 profiled models (4 qwen2, 1 llama) and 51 factory_git_sha revisions prior to ec1347d, with 0 promoted baselines and 12 aborts. Three systemic blockers dominate performance across all three pillars: (1) Area 1 Interpretability is severely misaligned and lacks sharpness: only 1 of 5 models (Qwen2.5-1.5B-Instruct) ran 01c_causal_patching, yielding a negative Spearman localization-to-causal alignment of -0.0909 with 12/12 patched blocks flagged critical in 0.0s, while 3 other models flagged 96.1%-98.5% of profiled layers as Super Weights (148-193 layers) and Qwen2.5-0.5B-Instruct recorded 0. (2) Area 2 Layer Merging is operating as a degenerate no-op (slice_count=0.0, overall_conflict_score=0.0, identical pre- vs post-merge ESD mean_alpha and traps, KL=0.0), yet even unquantized baselines achieve only 0.0833-0.4375 canary_pass_rate and 0.0-0.4615 json_schema_compliance, making the 0.85 canary promotion gate unreachable for these small models. (3) Area 3 Surgical Quantization applies zero pre-quant transforms (transforms=[]) despite open outlier-smoothing hypotheses, leaves >90% of the 16GB VRAM budget unused (mean 0.84-1.08GB), suffers from non-monotonic/shrinking protected layer counts on retries (e.g., 91->56->46 on TinyLlama), and under-protects heavy-tailed WeightWatcher correlation traps (31.2%-33.7% alpha<2 layers). Eliminating the unquantized canary ceiling mismatch, fixing monotonic retry protection and transforms, recalibrating Super Weight sharpness, and caching redundant 01a/01b steps (saving 65s-205s per run) will immediately unblock promotions.
 
 ## Factory Version Comparisons (`factory_git_sha`)
-- Revisions ranging from 93d573e to cc80df8 demonstrate consistent merge stability but recurring failure modes in post-merge AWQ quantization, confirming that quantization transforms require extensive hyperparameter retuning independent of merge quality.
+- Catastrophic Quant Regime (11 SHAs: 48e905f, 4a44214, 5ec2c77, 6055ba6, 8db689b, adc2370, bcf2a8f, c2ce228, f239886, f425792, f4baf56): mean_kl=4.85495-4.98554, canary=0.0, VRAM=0.396-0.437GB, including super_weight_only selector runs; completely unusable outputs driven by extreme under-protection or broken quant scaling.
+- Unquantized / Merge Baseline Regime (5 SHAs: 93d573e, b50f469, cc5cf19, bd647ef, 3ec6822): KL=0.0, canary=0.0833-0.4375, VRAM=1.15-3.594GB; establishes that unquantized small-model canary pass rates cap far below 0.85.
+- Active Mixed-Precision AWQ Regime — Llama (9 SHAs led by 7123435/9d5991c, 586808a, e2c5971): KL=0.11554-0.17024, canary=0.0-0.1538, VRAM=0.833-0.932GB; lowest KL across all quantized runs (mean 0.12607) but canary degraded heavily when retry shrank protected layers (9d12f19, ce585c8, 5900e21).
+- Active Mixed-Precision AWQ Regime — Qwen2 (best KL: 1d6a952/81b2f38/f3826f2 at 0.27628-0.29194 and b38b090/151d954 at 0.28485; best canary: a4f48b3 at 0.4286 with KL=0.19084; worst active AWQ: 8180c53/c0328dd at KL=0.43947, canary=0.0833): substantial spread driven by keep_8bit_count variance (49 to 124 layers) and zero pre-quant transforms.
+- Current HEAD ec1347d has 0 logged experiments yet; prior to large runs on ec1347d, fix retry monotonicity, causal patching execution, baseline-relative gating, and outlier-smoothing transforms so comparisons against the 7123435 (KL=0.11554) and a4f48b3 (canary=0.4286) watermarks are unconfounded.
 
 ## Cross-Experiment Findings
-### [QUANTIZATION] Catastrophic KL Divergence and Canary Collapse under AWQ W4A16
-- **Insight:** Surgical AWQ quantization fails to protect essential circuits identified by static WANDA saliency alone, driving KL divergence up to 4.94 and completely collapsing canary pass rates to 0.0.
-- **Recommended Action:** Integrate causal patching validation into the layer selection pipeline to ensure that selected 8-bit layers are causally critical rather than merely high in gradient magnitude.
-- **Expected Impact:** Reduction of post-quantization KL divergence below 0.08 and restoration of canary pass rates above 0.85.
-- **Evidence IDs:** `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2, qwen__qwen2.5-0.5b_20261221_081423_iter3, qwen__qwen3-0.6b_20261221_110328_iter2`
+### [INTERPRETABILITY] Negative Wanda-to-Causal Alignment (-0.0909) and Incomplete Patching Coverage
+- **Insight:** Only 1 of 5 profiled models (Qwen/Qwen2.5-1.5B-Instruct) executed 01c_causal_patching, yielding localization_causal_alignment=-0.0909 between 01b Wanda saliency and 01c causal recovery. Furthermore, 01c_causal_patching logged 0.0s execution time and marked 12 out of 12 patched blocks as critical (100% saturation), indicating an overly permissive criticality threshold or cached/stubbed patching pass that cannot differentiate true causal circuits.
+- **Recommended Action:** Run multi-skill causal activation patching across all 5 profiled models, switch from coarse block-level stub/threshold checks to normalized logit-diff/KL recovery ranking with dynamic threshold calibration, and include gradient-weighted or Hessian-aware saliency in 01b to lift alignment above +0.4.
+- **Expected Impact:** Reliable causal circuit maps across qwen2 and llama models, preventing misdirected 8-bit protection budgets and directly reducing post-quantization KL divergence.
+- **Evidence IDs:** `qwen__qwen2.5-1.5b-instruct_20261221_131232_iter1`
 
-### [INTERPRETABILITY] Absence of Causal Patching Alignment Validation
-- **Insight:** Although skill localization successfully identifies Super Weights via WANDA forward passes, `localization_causal_alignment` remains unmeasured because causal patching steps are missing from the trace.
-- **Recommended Action:** Implement mandatory causal intervention sweeps in step 01b to calculate Spearman correlation between WANDA saliency and causal recovery scores.
-- **Expected Impact:** Higher fidelity layer protection masks and improved correlation with downstream task retention.
-- **Evidence IDs:** `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1, qwen__qwen3-0.6b_20261221_110328_iter1`
+### [INTERPRETABILITY] Degenerate Super Weight Sharpness (0% or 96%-99% of Profiled Layers Flagged) Fails Downstream Quantization
+- **Insight:** Super Weight localization is either saturated or empty across 4 of 5 models: Qwen2.5-0.5B flags 162/168 layers (96.4%), Qwen3-0.6B flags 193/196 layers (98.5%), TinyLlama flags 148/154 layers (96.1%), and Qwen2.5-0.5B-Instruct flags 0. Only Qwen2.5-1.5B-Instruct produces a sparse set (16/196, 8.2%). Downstream, the super_weight_only selector collapsed to mean_kl=4.92335 and canary=0.0, while knapsack_skill_alpha yielded 0 promotions across 49 runs (mean_kl=1.09067, mean_canary=0.1542).
+- **Recommended Action:** Replace global/static Super Weight magnitude thresholds with per-architecture z-score / top-k outlier-ratio detection (targeting 1%-10% sparsity), verify activation hook execution on Qwen2.5-0.5B-Instruct, and blend causal recovery scores with ESD alpha<2 traps in knapsack_skill_alpha.
+- **Expected Impact:** Restores meaningful sparsity in Super Weight identification, eliminates degenerate 0% and >95% maps, and makes surgical mixed-precision layer selection materially outperform uniform quantization.
+- **Evidence IDs:** `qwen__qwen2.5-0.5b_p1quant_iter1, qwen__qwen3-0.6b_20261221_110328_iter1, tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1`
 
-### [MERGE] Robust ESD Preservation Across TIES Merges
-- **Insight:** WeightWatcher ESD audits confirm that TIES merging maintains healthy spectral exponents (mean alpha ~2.74, zero density in alpha > 6.0 traps), indicating clean subspace compatibility.
-- **Recommended Action:** Retain TIES and DARE-TIES merge operators as default baselines while expanding exploration into subspace-projected merging.
-- **Expected Impact:** Maintained structural integrity and zero merge-induced parameter corruption.
-- **Evidence IDs:** `p2merge_qwen2_20261221_102025_iter3, qwen__qwen2.5-0.5b_20261221_081423_iter1`
+### [MERGE] Merging Runs as Degenerate No-Op with Ignored Ortho Recommendations
+- **Insight:** Across all traced merge runs, 03_ortho_plan reports overall_conflict_score=0.0, mean_sign_conflict_rate=0.0, mean_subspace_interference=0.0, and skill_comp=None while recommending dare_ties (density=0.75). However, 04_merge overrides this with method=ties, density=0.7, and slice_count=0.0. Post-merge WeightWatcher ESD (04b_post_merge_svd_audit) is bit-for-bit identical to pre-merge ESD (mean_alpha=2.7581/2.2469/2.4943, traps=63/66/48) with KL=0.0, confirming no real task-vector merge occurred.
+- **Recommended Action:** Pair distinct fine-tuned/base checkpoints (e.g., Qwen2.5-1.5B with Qwen2.5-1.5B-Instruct, TinyLlama-1.1B-intermediate-step-1431k-3T with TinyLlama-1.1B-Chat-v1.0) so slice_count>0 and subspace interference is measurable, and propagate 03_ortho_plan method/density recommendations directly into 04_merge.
+- **Expected Impact:** Enables genuine validation of HYP-MERGE-2026-004 (subspace-projected TIES vs standard TIES), ESD preservation auditing, and orthogonality-guided density selection.
+- **Evidence IDs:** `qwen__qwen2.5-1.5b-instruct_20261221_131232_iter1, qwen__qwen3-0.6b_20261221_110328_iter1, tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1`
+
+### [QUANTIZATION] Unquantized Baseline Canary Ceiling (0.08-0.44) Makes 0.85 Promotion Gate Unreachable
+- **Insight:** Fast eval on unquantized merge outputs (KL=0.0) scores only canary_pass_rate=0.4375 (Qwen2.5-1.5B-Instruct), 0.3333 (Qwen3-0.6B), and 0.0833 (TinyLlama-1.1B-Chat-v1.0), with json_schema_compliance of 0.4615, 0.4444, and 0.0 respectively. Evaluating against an absolute 0.85 canary threshold causes every quantization run to fail and abort even if it perfectly matched FP16.
+- **Recommended Action:** Switch promotion gates from absolute canary/JSON thresholds to relative retention ratios against the verified FP16 baseline (e.g., >=95% of FP16 canary_pass_rate and json_schema_compliance) paired with hard KL divergence (<=0.08) and VRAM gates, and audit canary prompts for small-model solvability.
+- **Expected Impact:** Separates model capability limits from quantization degradation, unblocking valid baseline promotions and accurate supervisor retry/abort decisions.
+- **Evidence IDs:** `qwen__qwen2.5-1.5b-instruct_20261221_131232_iter1, qwen__qwen3-0.6b_20261221_110328_iter1, tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1`
+
+### [QUANTIZATION] Zero Pre-Quant Transforms Applied and Severe Under-Protection of ESD Traps Despite Unused VRAM
+- **Insight:** Every 05_surgical_quant trace records transforms=[], leaving open outlier-smoothing (HYP-QUANT-2026-001, HYP-QUANT-2026-002) and sink-rounding (HYP-LIT-2612_21533) hypotheses completely untested. WeightWatcher flags 31.17%-33.67% of layers as correlation traps (alpha<2), recommending 87-142 protected layers, yet qwen__qwen3-0.6b_20261221_110328_iter2 kept only 49 layers in 8-bit (KL=0.42067, VRAM=0.686GB vs 16GB budget). Only qwen__qwen3-0.6b_p1quant monotonically grew protected layers (80->94), smoothly lowering KL from 0.34508 to 0.27628 while staying under 0.74GB VRAM.
+- **Recommended Action:** Wire SmoothQuant/outlier smoothing and learned sink rounding into 05_surgical_quant transforms, enforce a floor equal to 01a_svd_audit recommended_keep_8bit_count (or ESD alpha<2 trap set), and escalate to FP16/W8A16 for top causal layers given the massive 14+ GB VRAM headroom.
+- **Expected Impact:** Substantially lowers KL divergence toward the <=0.08 target while remaining well under the 16GB VRAM ceiling, and generates actual experimental evidence for open quantization hypotheses.
+- **Evidence IDs:** `qwen__qwen2.5-0.5b_p1quant_iter1, qwen__qwen3-0.6b_20261221_110328_iter2, qwen__qwen3-0.6b_p1quant_iter5, qwen__qwen2.5-1.5b-instruct_p1quant_iter1`
+
+### [REGRESSION] Non-Monotonic Retry Protection Shrinks keep_8bit_count and Triggers Premature Aborts
+- **Insight:** On RETRY_QUANT_WITH_PROTECTED_LAYERS, keep_8bit_count unexpectedly regressed or stagnated: TinyLlama p1quant shrank from 91->56->46 (KL worsened 0.12449->0.15838->0.16364, canary collapsed to 0.0625), Qwen2.5-0.5B dropped 106->103, and Qwen3-0.6B stagnated at 49->49 (KL worsened 0.42067->0.43947). Additionally, Qwen2.5-1.5B-Instruct p1quant aborted at iteration 1 without retrying, TinyLlama merge-to-quant aborted at iteration 4 citing a cap of 5, and Qwen2.5-1.5B-Instruct merge iter1 emitted RETRY_QUANT_WITH_PROTECTED_LAYERS instead of ADVANCE_TO_QUANT.
+- **Recommended Action:** Persist the previous iteration's protected set as a monotonic lower bound inside the retry handler (strictly adding +delta layers per retry when KL>threshold), fix the supervisor off-by-one iteration cap check and stage-transition routing from merge to quant, and require at least 1 retry with expanded protection before aborting.
+- **Expected Impact:** Eliminates destructive retry regressions, stabilizes KL trajectories across iterations, and prevents wasted single-shot or off-by-one experiment aborts.
+- **Evidence IDs:** `tinyllama__tinyllama-1.1b-chat-v_p1quant_iter1, tinyllama__tinyllama-1.1b-chat-v_p1quant_iter2, tinyllama__tinyllama-1.1b-chat-v_p1quant_iter3, qwen__qwen2.5-0.5b_p1quant_iter2, qwen__qwen3-0.6b_20261221_110328_iter3, tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4`
+
+### [EFFICIENCY] Redundant Re-Execution of 01a_svd_audit, 01b_skill_localization, and 03_ortho_plan
+- **Insight:** Multiple immutable pre-quant/pre-merge profiling stages execute twice or three times inside the same experiment: 01b_skill_localization ran twice on Qwen2.5-1.5B-Instruct (204.997s + 203.187s = 408.2s) and twice on Qwen3-0.6B (67.632s + 65.061s = 132.7s), 01a_svd_audit ran 2-3 times per experiment, and 03_ortho_plan ran twice on TinyLlama, adding 65s-205s of wasted latency per run with identical outputs.
+- **Recommended Action:** Content-address and cache 01a, 01b, 01c, and 03 artifacts by model checkpoint hash and task/config digest so subsequent retries and supervisor transitions reuse existing profiles without re-running Wanda forward passes.
+- **Expected Impact:** Cuts wall-clock experiment turnaround time by 35%-55% on 0.6B-1.5B models and frees GPU capacity for causal patching coverage and new model families.
+- **Evidence IDs:** `qwen__qwen2.5-1.5b-instruct_20261221_131232_iter1, qwen__qwen3-0.6b_20261221_110328_iter1, tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1, qwen__qwen2.5-0.5b_p1quant_iter1`
 
 ## Recommended Improvements to the Foundry
 ### Code & Algorithmic Plugins
-- Add automated causal patching verification routines inside `foundry/interpretability/localization.py` to populate `localization_causal_alignment` metrics.
-- Upgrade `knapsack_skill_alpha` selector in `foundry/quantization/selectors.py` to accept multi-objective feedback incorporating both ESD traps and causal criticality scores.
-- Implement adaptive outlier smoothing triggers inside `05_surgical_quant` when initial KL divergence exceeds 0.1.
+- Fix retry protection monotonicity in surgical_quant/retry scheduler: store previous_protected_layers in experiment state and enforce protected_layers_next = previous_protected_layers union top_k_unprotected_by_causal_and_esd(delta), strictly preventing shrinking counts like 91->56->46.
+- Enable pre-quant transforms in 05_surgical_quant (currently transforms=[]): implement and expose SmoothQuant/outlier_smoothing (for HYP-QUANT-2026-001/002) and learned_sink_rounding (for HYP-LIT-2612_21533) via experiment config flags and trace metadata.
+- Upgrade 01b_skill_localization Super Weight detector from raw magnitude thresholding to per-layer z-score / ratio-to-median gating targeting 1%-10% sparsity, and add an explicit assertion/warning if super_weights_count==0 (Qwen2.5-0.5B-Instruct) or >25% of layers_profiled.
+- Replace 01c_causal_patching stub/instantaneous execution (0.0s, 12/12 critical) with actual multi-skill activation patching using normalized KL/logit-diff recovery across all layers, enforce wall-clock timing telemetry, and log Spearman correlation vs 01b Wanda plus top-k overlap metrics.
+- Propagate 03_ortho_plan recommendations (method, density, per-layer conflict scores) directly into 04_merge config instead of defaulting to ties density=0.7 with slice_count=0.0, and reject degenerate self-merges (slice_count==0) before running 04b/05b.
+- Fix supervisor routing and loop bounds in 06_supervisor_decision: emit ADVANCE_TO_QUANT instead of RETRY_QUANT_WITH_PROTECTED_LAYERS after merge stage completion, fix the off-by-one abort at iteration 4 when max_iterations=5, and prevent single-iteration aborts when VRAM<2GB and retry budget remains.
+- Add content-addressed artifact caching (keyed by model_id, checkpoint_sha, and step config hash) for 01a_svd_audit, 01b_skill_localization, 01c_causal_patching, and 03_ortho_plan to eliminate duplicate 65s-205s executions within a single experiment.
+- Update knapsack_skill_alpha layer selector to incorporate 01a_svd_audit alpha<2 traps and 01c causal recovery weights directly, with a configurable minimum floor derived from recommended_keep_8bit_count when VRAM headroom exceeds 50%.
 
 ### Policies & Declarative Config (`config/foundry.yaml`)
-- Enforce mandatory causal patching validation before any model is cleared for surgical quantization steps.
-- Update anti-stagnation rules to automatically switch quantization protection heuristics from static WANDA to hybrid causal-ESD weighting after two consecutive failed iterations.
+- Switch fast_eval promotion and retry gates from absolute canary_pass_rate>=0.85 and json_schema_compliance thresholds to baseline-relative retention (e.g., >=0.95x FP16 baseline canary and JSON compliance) combined with absolute kl_divergence_vs_fp16<=0.08 and VRAM budget gates.
+- Require mandatory 01c_causal_patching completion and alignment logging before advancing a newly profiled model to P1 surgical quantization; gate pure super_weight_only selection out of production queues until Super Weight sparsity is verified in [1%, 10%] and causal alignment >=0.30.
+- Require a minimum of 1 quantization retry with monotonically increased protection (or transform switch such as SmoothQuant) before ABORT_AND_ARCHIVE whenever peak_vram_gb < 25% of the VRAM budget.
+- Mandate at least one pre-quant transform ablation (outlier_smoothing or sink_rounding) in the active queue whenever HYP-QUANT-2026-001, HYP-QUANT-2026-002, or HYP-LIT-2612_21533 remain open.
+- Enforce paired checkpoint merging policies requiring >=2 distinct checkpoints (slice_count>0) for merge experiments so ESD preservation, orthogonality, and subspace interference metrics are scientifically valid.
+- Establish an automatic anti-degeneracy audit check that flags any experiment where post_merge ESD equals pre_merge ESD with conflict=0.0, or where 01b flags 0% or >50% of profiled layers as Super Weights.
 
 ### Priority Model Families to Discover Next
-`qwen2`, `llama`
+`qwen2 (pair existing Qwen/Qwen2.5-1.5B base with Qwen/Qwen2.5-1.5B-Instruct and Qwen/Qwen2.5-0.5B with Qwen/Qwen2.5-0.5B-Instruct for non-degenerate task-vector merging and to complete 01c causal patching on all 4 models, plus add Qwen/Qwen2.5-3B-Instruct for higher unquantized canary ceilings while staying within 16GB VRAM).`, `llama (pair TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T with TinyLlama/TinyLlama-1.1B-Chat-v1.0 for real merge conflict testing, and add Llama-3.2-1B-Instruct or Llama-3.2-3B-Instruct to test outlier smoothing and sink rounding on modern GQA Llama checkpoints).`, `mistral (add a compact Mistral/sliding-window architecture family such as Mistral-7B-Instruct-v0.3 in 4-bit/8-bit surgical eval or a 1B-3B Mistral-family checkpoint to generalize beyond qwen2 and llama).`, `gemma2 (add google/gemma-2-2b-it to stress-test interpretability localization, soft-capping attention outliers, and Super Weight sharpness under AWQ W4A16).`, `phi3 (add microsoft/Phi-3.5-mini-instruct or Phi-3-mini-4k-instruct to validate surgical quantization and ESD correlation-trap behavior on dense synthetic-data architectures with strong baseline JSON/canary accuracy).`
