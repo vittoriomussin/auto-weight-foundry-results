@@ -39,24 +39,30 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-20T23:10:05.821198+00:00`
+*Last synchronized:* `2026-12-21T06:45:22.907848+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 4 |
+| Validated Experiments | 12 |
 | Profiled Models (Spectral / Skill Atlas) | 1 |
 | Promoted Recipes | 0 |
 | Official Benchmark Model Cards | 0 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 4 / 0 / 0 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 5 / 0 / 0 |
 
 ### Top Pareto Runs
 
 | Experiment | Model | Stage | Method | KL vs FP16 | Canary | JSON | Peak VRAM (GB) | Outcome |
 |---|---|---|---|---:|---:|---:|---:|---|
 | `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 25.00% | 1.15 | `EVALUATED` |
+| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.8549 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
+| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.8612 | 0.00% | 0.00% | 0.40 | `EVALUATED` |
 | `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9396 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
+| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9397 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
 | `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9400 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
 | `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9400 | 0.00% | 0.00% | 0.41 | `ABORTED` |
+| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9418 | 0.00% | 0.00% | 0.44 | `EVALUATED` |
+| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9418 | 0.00% | 0.00% | 0.44 | `ABORTED` |
+| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9418 | 0.00% | 0.00% | 0.44 | `EVALUATED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
@@ -69,9 +75,10 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | ID | Status | Claim |
 |---|---|---|
 | `HYP-LIT-2612_21533` | `PROPOSED` | Replicate arXiv:2612.21533 — Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Q |
+| `HYP-MERGE-2026-004` | `PROPOSED` | Subspace-Projected TIES Merging Preserves Downstream Task Performance Better than Standard TIES |
 | `HYP-QUANT-2026-001` | `PROPOSED` | Outlier Smoothing Preserves Task Performance under Low-Bit AWQ Quantization |
 | `HYP-QUANT-2026-002` | `PROPOSED` | Outlier Smoothing Mitigates Task Degradation under AWQ W4A16 Quantization |
-| `HYP-QUANT-2026-003` | `RUNNING` | Super-Weight-Only Layer Selection Prevents Catastrophic KL Divergence Spikes in AWQ W4A16 Quantization |
+| `HYP-QUANT-2026-003` | `FALSIFIED` | Super-Weight-Only Layer Selection Prevents Catastrophic KL Divergence Spikes in AWQ W4A16 Quantization |
 <!-- LEADERBOARD_END -->
 
 ---

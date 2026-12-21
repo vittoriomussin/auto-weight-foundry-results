@@ -7,7 +7,7 @@
   "param_count_b": 0.0,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-20T22:57:50.643732+00:00",
+  "timestamp": "2026-12-21T06:02:05.279381+00:00",
   "spectral_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/spectral.json",
   "skill_map_path": null,
   "mean_alpha": 2.7403,

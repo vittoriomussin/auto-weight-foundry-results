@@ -1,0 +1,51 @@
+hypothesis_id: HYP-MERGE-2026-004
+title: Subspace-Projected TIES Merging Preserves Downstream Task Performance Better
+  than Standard TIES
+domain: layer_merge
+tier: config_only
+claim: Using subspace_projected_ties as the merge operator with density 0.7 yields
+  a higher canary pass rate than standard ties when merging multiple skill vectors.
+null_hypothesis: Subspace-projected TIES merging does not yield any statistically
+  significant improvement in canary pass rate compared to standard TIES merging.
+falsification_criteria:
+- metric: canary_pass_rate
+  comparator: treatment_better_by_at_least
+  threshold: 0.1
+  description: Treatment canary pass rate must exceed control by at least 0.1
+- metric: kl_divergence_vs_fp16
+  comparator: le
+  threshold: 0.05
+  description: KL divergence vs FP16 must remain low and bounded
+control_arm:
+  arm_name: control
+  layer_selector_plugin: alpha_only
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.7
+  quant_method: NONE
+  extra_keep_8bit_layers: []
+  notes: Standard TIES merge with alpha_only layer selection and identity weight transform.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: alpha_only
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: subspace_projected_ties
+  merge_method: ties
+  default_density: 0.7
+  quant_method: NONE
+  extra_keep_8bit_layers: []
+  notes: Subspace-projected TIES merge with alpha_only layer selection and identity
+    weight transform.
+required_families:
+- qwen2
+- llama
+tested_families: []
+status: PROPOSED
+experimental_plugin_name: null
+evidence_exp_ids: []
+verdict_summary: Pending execution.
+created_at: '2026-12-21T06:44:37.988719+00:00'
+updated_at: '2026-12-21T06:44:37.988719+00:00'
