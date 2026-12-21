@@ -39,12 +39,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-21T10:17:38.942167+00:00`
+*Last synchronized:* `2026-12-21T11:37:35.425959+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 24 |
-| Profiled Models (Spectral / Skill Atlas) | 2 |
+| Validated Experiments | 34 |
+| Profiled Models (Spectral / Skill Atlas) | 4 |
 | Promoted Recipes | 0 |
 | Official Benchmark Model Cards | 0 |
 | Popperian Hypotheses (Open / Confirmed / Refuted) | 5 / 0 / 0 |
@@ -55,14 +55,14 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 |---|---|---|---|---:|---:|---:|---:|---|
 | `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 25.00% | 1.15 | `EVALUATED` |
 | `qwen__qwen2.5-0.5b_20261221_081423_iter1` | `Qwen/Qwen2.5-0.5B` | `merge` | `AWQ_W4A16` | 0.0000 | 28.57% | 20.00% | 1.15 | `EVALUATED` |
+| `qwen__qwen3-0.6b_20261221_110328_iter1` | `Qwen/Qwen3-0.6B` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 44.44% | 1.39 | `EVALUATED` |
+| `p2merge_qwen2_20261221_102025_iter4` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1264 | 25.00% | 33.33% | 1.15 | `EVALUATED` |
+| `p2merge_qwen2_20261221_102025_iter4` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1264 | 25.00% | 33.33% | 1.15 | `ABORTED` |
 | `p2merge_qwen2_20261221_083729_iter3` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1394 | 33.33% | 42.86% | 1.15 | `EVALUATED` |
+| `p2merge_qwen2_20261221_102025_iter3` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1394 | 27.27% | 37.50% | 1.15 | `EVALUATED` |
 | `p2merge_qwen2_20261221_083729_iter2` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1513 | 25.00% | 33.33% | 1.15 | `EVALUATED` |
 | `p2merge_qwen2_20261221_083729_iter1` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1908 | 42.86% | 40.00% | 1.15 | `EVALUATED` |
-| `qwen__qwen2.5-0.5b_p1quant_iter2` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3000 | 28.57% | 20.00% | 0.59 | `EVALUATED` |
-| `qwen__qwen2.5-0.5b_p1quant_iter2` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3000 | 28.57% | 20.00% | 0.59 | `ABORTED` |
-| `qwen__qwen2.5-0.5b_p1quant_iter1` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3417 | 14.29% | 20.00% | 0.60 | `EVALUATED` |
-| `p2merge_qwen2_20261221_083729_quant1_iter4` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3996 | 0.00% | 14.29% | 0.56 | `EVALUATED` |
-| `p2merge_qwen2_20261221_083729_quant1_iter4` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3996 | 0.00% | 14.29% | 0.56 | `ABORTED` |
+| `p2merge_qwen2_20261221_102025_iter1` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1908 | 33.33% | 42.86% | 1.15 | `EVALUATED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
@@ -70,6 +70,8 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 |---|---|---:|---|---|
 | `Qwen/Qwen2.5-0.5B` | `qwen2` | 2.7352 | No | [`models/qwen__qwen2.5-0.5b/`](models/qwen__qwen2.5-0.5b/) |
 | `Qwen/Qwen2.5-0.5B-Instruct` | `qwen2` | 2.7403 | No | [`models/qwen__qwen2.5-0.5b-instruct/`](models/qwen__qwen2.5-0.5b-instruct/) |
+| `Qwen/Qwen3-0.6B` | `qwen2` | 2.2469 | No | [`models/qwen__qwen3-0.6b/`](models/qwen__qwen3-0.6b/) |
+| `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `llama` | 2.4943 | No | [`models/tinyllama__tinyllama-1.1b-chat-v1.0/`](models/tinyllama__tinyllama-1.1b-chat-v1.0/) |
 
 ### Popperian Hypotheses
 
