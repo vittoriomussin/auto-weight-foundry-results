@@ -1,45 +1,60 @@
 # Auto-Weight-Foundry — Meta-Research Synthesis
 
-- **Generated At (UTC):** `2026-12-21T06:44:45.360666+00:00`
-- **Factory Git SHA:** `f78e101`
-- **Experiments Reviewed:** `12`
-- **Intermediate Trace Steps Inspected:** `34`
+- **Generated At (UTC):** `2026-12-21T10:16:57.598456+00:00`
+- **Factory Git SHA:** `274c3b6`
+- **Experiments Reviewed:** `24`
+- **Intermediate Trace Steps Inspected:** `81`
 
 ## Executive Summary
-Analysis of 12 experiments and 34 trace steps across Qwen2.5-0.5B-Instruct demonstrates a systematic regression during low-bit AWQ_W4A16 quantization. While pre-merge and merge steps perform adequately (achieving baseline canary rates up to 0.33), applying AWQ_W4A16 with outlier smoothing consistently causes catastrophic divergence, with KL divergence spiking to ~4.85-4.98 and canary pass rates dropping to 0.0 across all iterations. Layer selectors such as knapsack_skill_alpha and super_weight_only fail to protect vulnerable layers where alpha < 2.0, leading to repeated aborts.
+Comprehensive analysis of 24 experiments across Qwen2.5-0.5B and Qwen2.5-0.5B-Instruct models reveals critical performance bottlenecks in the AWQ quantization pipeline. While merge operations via TIES and DARE-TIES successfully maintain healthy post-merge ESD metrics (mean alpha ~2.74), subsequent low-bit AWQ_W4A16 quantization consistently triggers severe divergence (KL > 4.8 or canary drop to 0.0), even with layer protection and outlier smoothing. Anti-stagnation mechanisms properly caught and aborted these failing retries.
 
 ## Factory Version Comparisons (`factory_git_sha`)
-- Revisions 48e905f, 6055ba6, and c2ce228 consistently capture abort states due to unmitigated AWQ divergence.
-- Revisions 93d573e and f425792 show successful merge and initial audit steps before hitting the quantization wall.
+- 93d573e
+- f425792
+- 8db689b
+- 48e905f
+- 4a44214
+- f239886
+- f4baf56
+- c2ce228
+- 5ec2c77
+- adc2370
+- bcf2a8f
+- 6055ba6
+- b50f469
+- cfc2942
+- 1f04e83
+- ac52629
+- 4866998
+- cdee3d0
+- 630c75f
+- a4f48b3
+- 8614bcc
+- 6cbe76b
+- 7dadaba
+- 2d4705d
 
 ## Cross-Experiment Findings
-### [QUANTIZATION] Catastrophic Divergence under AWQ W4A16
-- **Insight:** AWQ W4A16 quantization with outlier smoothing consistently yields severe KL divergence (~4.94) and zero canary pass rates across multiple iterations regardless of protected layer count.
-- **Recommended Action:** Temporarily disable low-bit AWQ experiments until outlier calibration and sink rounding mechanisms from HYP-LIT-2612_21533 are fully integrated.
-- **Expected Impact:** Prevents repeated experiment aborts and wasted compute cycles on failing low-bit quantization trials.
-- **Evidence IDs:** `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control, hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment, qwen__qwen2.5-0.5b-instruct_20261220_224407`
+### [QUANTIZATION] Catastrophic AWQ_W4A16 Quantization Divergence on Small-Scale Qwen Models
+- **Insight:** Applying AWQ_W4A16 quantization to Qwen2.5-0.5B models leads to extreme KL divergence spikes (up to 4.98) and complete canary pass rate collapse, independent of layer protection counts or outlier smoothing transforms.
+- **Recommended Action:** Pause automatic W4A16 quantization runs for sub-1B models and prioritize alternative low-bit strategies or higher precision baselines.
+- **Expected Impact:** Prevents wasted compute cycles on unrecoverable quantization trajectories and reduces abort rates.
+- **Evidence IDs:** `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1, hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter1, qwen__qwen2.5-0.5b_20261221_081423_iter2`
 
-### [INTERPRETABILITY] High Vulnerability in Low Alpha Layers
-- **Insight:** SVD audit (WeightWatcher ESD) reveals that 31.55% of layers exhibit alpha < 2.0, serving as severe correlation traps during quantization.
-- **Recommended Action:** Force automatic retention of all layers with alpha < 2.0 in FP16 or INT8 precision during surgical quantization planning.
-- **Expected Impact:** Reduces catastrophic representation collapse and preserves functional capacity.
-- **Evidence IDs:** `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1, qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1`
-
-### [REGRESSION] Stagnant Supervisor Retry Loops
-- **Insight:** The supervisor repeatedly triggers RETRY_QUANT_WITH_PROTECTED_LAYERS even when successive iterations show zero improvement in KL divergence and performance metrics.
-- **Recommended Action:** Update supervisor policy to immediately abort after 2 consecutive iterations of zero metric improvement.
-- **Expected Impact:** Saves up to 50% compute time on doomed experiment branches.
-- **Evidence IDs:** `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3, hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3`
+### [MERGE] TIES and DARE-TIES Preserve Healthy ESD Spectra
+- **Insight:** Merging via TIES and DARE-TIES maintains post-merge mean alpha values within the stable 2.0 to 6.0 range, successfully avoiding structural collapse during weight combination.
+- **Recommended Action:** Maintain current merge densities (0.3 to 0.7) while exploring subspace-projected TIES variations.
+- **Expected Impact:** Sustains high structural integrity and stable task vector integration prior to downstream steps.
+- **Evidence IDs:** `p2merge_qwen2_20261221_083729_iter1, p2merge_qwen2_20261221_083729_iter2, p2merge_qwen2_20261221_083729_iter3`
 
 ## Recommended Improvements to the Foundry
 ### Code & Algorithmic Plugins
-- Implement learned sink rounding algorithms as detailed in arXiv:2612.21533 to stabilize low-bit quantization.
-- Add early-stopping checks in the supervisor loop when quantitative metrics fail to improve across consecutive retry iterations.
-- Integrate automated fallback routing for layers with spectral alpha below 2.0.
+- Implement automated fallback from W4A16 to W8A16 when model parameter count falls below 1 billion.
+- Add pre-quantization sensitivity heuristics in 05_surgical_quant to dynamically adjust clipping thresholds.
 
 ### Policies & Declarative Config (`config/foundry.yaml`)
-- Mandate strict pre-quantization sensitivity checks using WeightWatcher ESD alpha metrics before launching AWQ jobs.
-- Enforce a maximum retry limit of 2 for quantization tasks exhibiting zero performance gain.
+- Update policy_quant.md to enforce an automatic abort on models under 1B parameters when KL divergence exceeds 1.0 on the first quantization retry.
+- Mandate evaluation on secondary lightweight instruction benchmarks before triggering quantization.
 
 ### Priority Model Families to Discover Next
 `qwen2`, `llama`

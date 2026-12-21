@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment p2merge_qwen2_20261221_083729_iter1 — Auto-Weight-Foundry</title>
+  <style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --border: #334155;
+  --fg: #f1f5f9; --muted: #94a3b8;
+  --primary: #38bdf8; --ok: #4ade80; --warn: #fbbf24; --err: #f87171;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 48px; }
+h1, h2, h3 { margin: 0 0 10px; font-weight: 700; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 16px 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.kpi { font-size: 1.7rem; font-weight: 700; color: var(--primary); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); }
+.ok { color: var(--ok); border-color: var(--ok); }
+.warn { color: var(--warn); border-color: var(--warn); }
+.err { color: var(--err); border-color: var(--err); }
+.pri { color: var(--primary); border-color: var(--primary); }
+code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1220; padding: 2px 5px; border-radius: 4px; }
+.scroll-x { overflow-x: auto; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../index.html">← Back to Global Foundry Dashboard</a></p>
+    <h1>Experiment Deep Dive: <code>p2merge_qwen2_20261221_083729_iter1</code></h1>
+
+    <div class="card">
+      <h2>Intermediate Step Timeline (13 steps)</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Iter</th><th>Step</th><th>Status</th><th>Duration</th><th>SHA</th><th>Key Metrics</th><th>Summary</th></tr></thead>
+          <tbody><tr><td>1</td><td><code>01a_svd_audit</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>11f1965</code></td><td>mean_alpha=2.7352, median_alpha=2.8023, pct_alpha_gt_6=0.0, pct_alpha_lt_2=31.55, recommended_keep_8bit_count=88.0</td><td>WeightWatcher ESD (pre_merge): mean_alpha=2.7352, pct_gt_6=0.0%, traps=53.</td></tr>
+<tr><td>1</td><td><code>03_ortho_plan</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>803326d</code></td><td>overall_conflict_score=0.0, mean_sign_conflict_rate=0.0, mean_subspace_interference=0.0, recommended_density=0.75</td><td>Task-Vector ortho (168 matrices): conflict=0.0, rec=dare_ties (density=0.75), skill_comp=None.</td></tr>
+<tr><td>1</td><td><code>01b_skill_localization</code></td><td><span class="badge ok">ok</span></td><td>53.60s</td><td><code>11f1965</code></td><td>skills_count=8.0, super_weights_count=162.0, layers_profiled=168.0</td><td>Localized 8 skills via wanda_forward; found 162 Super Weights.</td></tr>
+<tr><td>1</td><td><code>01a_svd_audit</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>801b31f</code></td><td>mean_alpha=2.7352, median_alpha=2.8023, pct_alpha_gt_6=0.0, pct_alpha_lt_2=31.55, recommended_keep_8bit_count=88.0</td><td>WeightWatcher ESD (pre_merge): mean_alpha=2.7352, pct_gt_6=0.0%, traps=53.</td></tr>
+<tr><td>1</td><td><code>03_ortho_plan</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>40229b1</code></td><td>overall_conflict_score=0.0, mean_sign_conflict_rate=0.0, mean_subspace_interference=0.0, recommended_density=0.75</td><td>Task-Vector ortho (168 matrices): conflict=0.0, rec=dare_ties (density=0.75), skill_comp=None.</td></tr>
+<tr><td>1</td><td><code>01b_skill_localization</code></td><td><span class="badge ok">ok</span></td><td>51.26s</td><td><code>40229b1</code></td><td>skills_count=8.0, super_weights_count=162.0, layers_profiled=168.0</td><td>Localized 8 skills via wanda_forward; found 162 Super Weights.</td></tr>
+<tr><td>1</td><td><code>01a_svd_audit</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>c154c1d</code></td><td>mean_alpha=2.7352, median_alpha=2.8023, pct_alpha_gt_6=0.0, pct_alpha_lt_2=31.55, recommended_keep_8bit_count=88.0</td><td>WeightWatcher ESD (pre_merge): mean_alpha=2.7352, pct_gt_6=0.0%, traps=53.</td></tr>
+<tr><td>1</td><td><code>03_ortho_plan</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>6b7c5f1</code></td><td>overall_conflict_score=0.0, mean_sign_conflict_rate=0.0, mean_subspace_interference=0.0, recommended_density=0.75</td><td>Task-Vector ortho (168 matrices): conflict=0.0, rec=dare_ties (density=0.75), skill_comp=None.</td></tr>
+<tr><td>1</td><td><code>01b_skill_localization</code></td><td><span class="badge ok">ok</span></td><td>57.55s</td><td><code>6b7c5f1</code></td><td>skills_count=8.0, super_weights_count=162.0, layers_profiled=168.0</td><td>Localized 8 skills via wanda_forward; found 162 Super Weights.</td></tr>
+<tr><td>1</td><td><code>04_merge</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>a4f48b3</code></td><td>default_density=0.7, slice_count=0.0</td><td>Merged via method=ties, operator=ties, density=0.7, slices=0, storage=local_fs.</td></tr>
+<tr><td>1</td><td><code>04b_post_merge_svd_audit</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>a4f48b3</code></td><td>mean_alpha=2.7404, median_alpha=2.8042, pct_alpha_gt_6=0.0, pct_alpha_lt_2=31.55, recommended_keep_8bit_count=88.0</td><td>WeightWatcher ESD (post_merge): mean_alpha=2.7404, pct_gt_6=0.0%, traps=53.</td></tr>
+<tr><td>1</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>a4f48b3</code></td><td>kl_divergence_vs_fp16=0.19084, canary_pass_rate=0.4286, json_schema_compliance=0.4, peak_vram_gb=1.1503, tokens_per_second=8.49</td><td>Fast eval (merge): KL=0.19084, canary=0.4286, JSON=0.4, VRAM=1.1503GB.</td></tr>
+<tr><td>1</td><td><code>06_supervisor_decision</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>9c4ebb9</code></td><td>confidence=0.95, violations_count=0.0</td><td>Action=NEXT_MERGE_ITERATION (conf=0.95): The initial merge iteration achieved a canary_pass_rate of 0.4286 and json_schema_compliance of 0.4, which are below the ADVANCE_TO_QUANT threshold (canary_pass_rate &gt;= 0.85, json_</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Spectral Profile (WeightWatcher α per Layer)</h2>
+      <p class="muted">Mean α = <code>2.7404</code> · Protected recommended = <code>88</code></p><div class="scroll-x"><svg viewBox="0 0 640 180" style="width:100%;max-width:640px;height:auto"><rect x="20" y="135.5" width="8" height="24.5" fill="#f87171"><title>model.layers.0.self_attn.q_proj: alpha=1.3999, stable_rank=2.893</title></rect><rect x="30" y="134.3" width="8" height="25.7" fill="#f87171"><title>model.layers.0.self_attn.k_proj: alpha=1.4705, stable_rank=4.794</title></rect><rect x="40" y="116.2" width="8" height="43.8" fill="#4ade80"><title>model.layers.0.self_attn.v_proj: alpha=2.5023, stable_rank=37.7104</title></rect><rect x="50" y="133.7" width="8" height="26.3" fill="#f87171"><title>model.layers.0.self_attn.o_proj: alpha=1.5051, stable_rank=18.7581</title></rect><rect x="60" y="107.7" width="8" height="52.3" fill="#4ade80"><title>model.layers.0.mlp.gate_proj: alpha=2.9905, stable_rank=63.8977</title></rect><rect x="70" y="94.7" width="8" height="65.3" fill="#4ade80"><title>model.layers.0.mlp.up_proj: alpha=3.7335, stable_rank=317.4816</title></rect><rect x="80" y="88.1" width="8" height="71.9" fill="#4ade80"><title>model.layers.0.mlp.down_proj: alpha=4.1113, stable_rank=102.127</title></rect><rect x="90" y="130.1" width="8" height="29.9" fill="#f87171"><title>model.layers.1.self_attn.q_proj: alpha=1.711, stable_rank=40.0898</title></rect><rect x="100" y="115.8" width="8" height="44.2" fill="#4ade80"><title>model.layers.1.self_attn.k_proj: alpha=2.5268, stable_rank=32.765</title></rect><rect x="110" y="76.4" width="8" height="83.6" fill="#4ade80"><title>model.layers.1.self_attn.v_proj: alpha=4.7799, stable_rank=69.323</title></rect><rect x="120" y="131.6" width="8" height="28.4" fill="#f87171"><title>model.layers.1.self_attn.o_proj: alpha=1.6245, stable_rank=49.0772</title></rect><rect x="130" y="106.7" width="8" height="53.3" fill="#4ade80"><title>model.layers.1.mlp.gate_proj: alpha=3.0479, stable_rank=74.8154</title></rect><rect x="140" y="94.2" width="8" height="65.8" fill="#4ade80"><title>model.layers.1.mlp.up_proj: alpha=3.759, stable_rank=325.7387</title></rect><rect x="150" y="99.0" width="8" height="61.0" fill="#4ade80"><title>model.layers.1.mlp.down_proj: alpha=3.4856, stable_rank=101.9098</title></rect><rect x="160" y="130.1" width="8" height="29.9" fill="#f87171"><title>model.layers.2.self_attn.q_proj: alpha=1.706, stable_rank=74.5576</title></rect><rect x="170" y="113.1" width="8" height="46.9" fill="#4ade80"><title>model.layers.2.self_attn.k_proj: alpha=2.6788, stable_rank=37.7319</title></rect><rect x="180" y="81.7" width="8" height="78.3" fill="#4ade80"><title>model.layers.2.self_attn.v_proj: alpha=4.4717, stable_rank=63.81</title></rect><rect x="190" y="130.7" width="8" height="29.3" fill="#f87171"><title>model.layers.2.self_attn.o_proj: alpha=1.6726, stable_rank=30.5328</title></rect><rect x="200" y="105.5" width="8" height="54.5" fill="#4ade80"><title>model.layers.2.mlp.gate_proj: alpha=3.1148, stable_rank=76.0387</title></rect><rect x="210" y="97.0" width="8" height="63.0" fill="#4ade80"><title>model.layers.2.mlp.up_proj: alpha=3.5975, stable_rank=40.4146</title></rect><rect x="220" y="103.2" width="8" height="56.8" fill="#4ade80"><title>model.layers.2.mlp.down_proj: alpha=3.2433, stable_rank=142.1161</title></rect><rect x="230" y="132.2" width="8" height="27.8" fill="#f87171"><title>model.layers.3.self_attn.q_proj: alpha=1.5911, stable_rank=63.6316</title></rect><rect x="240" y="111.0" width="8" height="49.0" fill="#4ade80"><title>model.layers.3.self_attn.k_proj: alpha=2.8009, stable_rank=30.2173</title></rect><rect x="250" y="77.6" width="8" height="82.4" fill="#4ade80"><title>model.layers.3.self_attn.v_proj: alpha=4.7098, stable_rank=58.9133</title></rect><rect x="260" y="131.3" width="8" height="28.7" fill="#f87171"><title>model.layers.3.self_attn.o_proj: alpha=1.6381, stable_rank=72.6238</title></rect><rect x="270" y="101.7" width="8" height="58.3" fill="#4ade80"><title>model.layers.3.mlp.gate_proj: alpha=3.3324, stable_rank=82.7377</title></rect><rect x="280" y="94.2" width="8" height="65.8" fill="#4ade80"><title>model.layers.3.mlp.up_proj: alpha=3.7593, stable_rank=302.1117</title></rect><rect x="290" y="104.9" width="8" height="55.1" fill="#4ade80"><title>model.layers.3.mlp.down_proj: alpha=3.1483, stable_rank=124.6655</title></rect><rect x="300" y="130.6" width="8" height="29.4" fill="#f87171"><title>model.layers.4.self_attn.q_proj: alpha=1.6801, stable_rank=77.0131</title></rect><rect x="310" y="117.8" width="8" height="42.2" fill="#4ade80"><title>model.layers.4.self_attn.k_proj: alpha=2.4094, stable_rank=34.4501</title></rect><rect x="320" y="72.6" width="8" height="87.4" fill="#4ade80"><title>model.layers.4.self_attn.v_proj: alpha=4.9921, stable_rank=65.7502</title></rect><rect x="330" y="131.5" width="8" height="28.5" fill="#f87171"><title>model.layers.4.self_attn.o_proj: alpha=1.6304, stable_rank=82.3422</title></rect><rect x="340" y="107.9" width="8" height="52.1" fill="#4ade80"><title>model.layers.4.mlp.gate_proj: alpha=2.9749, stable_rank=57.4896</title></rect><rect x="350" y="94.6" width="8" height="65.4" fill="#4ade80"><title>model.layers.4.mlp.up_proj: alpha=3.7363, stable_rank=210.2097</title></rect><rect x="360" y="102.4" width="8" height="57.6" fill="#4ade80"><title>model.layers.4.mlp.down_proj: alpha=3.2906, stable_rank=70.7275</title></rect><rect x="370" y="131.1" width="8" height="28.9" fill="#f87171"><title>model.layers.5.self_attn.q_proj: alpha=1.6512, stable_rank=70.1587</title></rect><rect x="380" y="120.5" width="8" height="39.5" fill="#fbbf24"><title>model.layers.5.self_attn.k_proj: alpha=2.2566, stable_rank=34.7892</title></rect><rect x="390" y="55.1" width="8" height="104.9" fill="#4ade80"><title>model.layers.5.self_attn.v_proj: alpha=5.9967, stable_rank=80.839</title></rect><rect x="400" y="130.4" width="8" height="29.6" fill="#f87171"><title>model.layers.5.self_attn.o_proj: alpha=1.6921, stable_rank=57.6598</title></rect><rect x="410" y="111.0" width="8" height="49.0" fill="#4ade80"><title>model.layers.5.mlp.gate_proj: alpha=2.8018, stable_rank=38.4289</title></rect><rect x="420" y="97.5" width="8" height="62.5" fill="#4ade80"><title>model.layers.5.mlp.up_proj: alpha=3.5708, stable_rank=373.6438</title></rect><rect x="430" y="105.2" width="8" height="54.8" fill="#4ade80"><title>model.layers.5.mlp.down_proj: alpha=3.1308, stable_rank=86.8178</title></rect><rect x="440" y="131.6" width="8" height="28.4" fill="#f87171"><title>model.layers.6.self_attn.q_proj: alpha=1.6218, stable_rank=68.2821</title></rect><rect x="450" y="111.0" width="8" height="49.0" fill="#4ade80"><title>model.layers.6.self_attn.k_proj: alpha=2.7975, stable_rank=42.1635</title></rect><rect x="460" y="90.3" width="8" height="69.7" fill="#4ade80"><title>model.layers.6.self_attn.v_proj: alpha=3.9821, stable_rank=55.1943</title></rect><rect x="470" y="131.3" width="8" height="28.7" fill="#f87171"><title>model.layers.6.self_attn.o_proj: alpha=1.6393, stable_rank=53.5125</title></rect><rect x="480" y="106.2" width="8" height="53.8" fill="#4ade80"><title>model.layers.6.mlp.gate_proj: alpha=3.0738, stable_rank=59.9366</title></rect><rect x="490" y="97.1" width="8" height="62.9" fill="#4ade80"><title>model.layers.6.mlp.up_proj: alpha=3.5939, stable_rank=302.3585</title></rect><rect x="500" y="106.2" width="8" height="53.8" fill="#4ade80"><title>model.layers.6.mlp.down_proj: alpha=3.0728, stable_rank=126.302</title></rect><rect x="510" y="130.6" width="8" height="29.4" fill="#f87171"><title>model.layers.7.self_attn.q_proj: alpha=1.6803, stable_rank=72.9667</title></rect><rect x="520" y="113.4" width="8" height="46.6" fill="#4ade80"><title>model.layers.7.self_attn.k_proj: alpha=2.6613, stable_rank=36.9345</title></rect><rect x="530" y="64.5" width="8" height="95.5" fill="#4ade80"><title>model.layers.7.self_attn.v_proj: alpha=5.458, stable_rank=74.2131</title></rect><rect x="540" y="129.8" width="8" height="30.2" fill="#f87171"><title>model.layers.7.self_attn.o_proj: alpha=1.727, stable_rank=111.14</title></rect><rect x="550" y="107.1" width="8" height="52.9" fill="#4ade80"><title>model.layers.7.mlp.gate_proj: alpha=3.0237, stable_rank=57.8909</title></rect><rect x="560" y="97.0" width="8" height="63.0" fill="#4ade80"><title>model.layers.7.mlp.up_proj: alpha=3.5972, stable_rank=303.6027</title></rect><rect x="570" y="106.0" width="8" height="54.0" fill="#4ade80"><title>model.layers.7.mlp.down_proj: alpha=3.0868, stable_rank=106.3589</title></rect><rect x="580" y="130.5" width="8" height="29.5" fill="#f87171"><title>model.layers.8.self_attn.q_proj: alpha=1.6879, stable_rank=23.3467</title></rect><rect x="590" y="115.8" width="8" height="44.2" fill="#4ade80"><title>model.layers.8.self_attn.k_proj: alpha=2.5245, stable_rank=23.2072</title></rect><rect x="600" y="78.5" width="8" height="81.5" fill="#4ade80"><title>model.layers.8.self_attn.v_proj: alpha=4.6549, stable_rank=59.5279</title></rect><rect x="610" y="130.8" width="8" height="29.2" fill="#f87171"><title>model.layers.8.self_attn.o_proj: alpha=1.668, stable_rank=78.4024</title></rect></svg></div>
+    </div>
+
+    <div class="card">
+      <h2>Skill Localization &amp; Super Weights</h2>
+      <p class="muted">Method: <code>wanda_forward</code> · Skills: <code>coding, factual_world_knowledge, instruction_following, logical_reasoning, long_context_retrieval, math_symbolic, multilingual_general, structured_json_tools</code></p><div class="scroll-x"><table><thead><tr><th>Layer</th><th>Dominant Skill</th><th>Specificity z</th><th>Mean Saliency</th><th>Super Weight</th></tr></thead><tbody><tr><td><code>model.layers.0.mlp.down_proj</code></td><td><code>multilingual_general</code></td><td>1.47</td><td>0.00114</td><td>YES</td></tr>
+<tr><td><code>model.layers.0.mlp.gate_proj</code></td><td><code>multilingual_general</code></td><td>1.86</td><td>0.01001</td><td>YES</td></tr>
+<tr><td><code>model.layers.0.mlp.up_proj</code></td><td><code>multilingual_general</code></td><td>1.84</td><td>0.00786</td><td>YES</td></tr>
+<tr><td><code>model.layers.0.self_attn.k_proj</code></td><td><code>math_symbolic</code></td><td>1.47</td><td>0.00386</td><td>YES</td></tr>
+<tr><td><code>model.layers.0.self_attn.o_proj</code></td><td><code>factual_world_knowledge</code></td><td>1.98</td><td>0.00014</td><td>YES</td></tr>
+<tr><td><code>model.layers.0.self_attn.q_proj</code></td><td><code>math_symbolic</code></td><td>1.47</td><td>0.00376</td><td>YES</td></tr>
+<tr><td><code>model.layers.0.self_attn.v_proj</code></td><td><code>math_symbolic</code></td><td>1.57</td><td>0.00056</td><td>YES</td></tr>
+<tr><td><code>model.layers.1.mlp.down_proj</code></td><td><code>multilingual_general</code></td><td>1.85</td><td>0.00111</td><td>YES</td></tr>
+<tr><td><code>model.layers.1.mlp.gate_proj</code></td><td><code>multilingual_general</code></td><td>1.95</td><td>0.01229</td><td>YES</td></tr>
+<tr><td><code>model.layers.1.mlp.up_proj</code></td><td><code>multilingual_general</code></td><td>1.94</td><td>0.00895</td><td>YES</td></tr>
+<tr><td><code>model.layers.1.self_attn.k_proj</code></td><td><code>multilingual_general</code></td><td>1.89</td><td>0.01528</td><td>YES</td></tr>
+<tr><td><code>model.layers.1.self_attn.o_proj</code></td><td><code>coding</code></td><td>1.65</td><td>0.00141</td><td>YES</td></tr>
+<tr><td><code>model.layers.1.self_attn.q_proj</code></td><td><code>multilingual_general</code></td><td>1.89</td><td>0.01039</td><td>YES</td></tr>
+<tr><td><code>model.layers.1.self_attn.v_proj</code></td><td><code>multilingual_general</code></td><td>1.70</td><td>0.00436</td><td>YES</td></tr>
+<tr><td><code>model.layers.10.mlp.down_proj</code></td><td><code>math_symbolic</code></td><td>1.37</td><td>0.00144</td><td>YES</td></tr>
+<tr><td><code>model.layers.10.mlp.gate_proj</code></td><td><code>math_symbolic</code></td><td>1.32</td><td>0.01188</td><td>YES</td></tr>
+<tr><td><code>model.layers.10.mlp.up_proj</code></td><td><code>math_symbolic</code></td><td>1.34</td><td>0.01022</td><td>YES</td></tr>
+<tr><td><code>model.layers.10.self_attn.k_proj</code></td><td><code>math_symbolic</code></td><td>1.51</td><td>0.01489</td><td>YES</td></tr>
+<tr><td><code>model.layers.10.self_attn.o_proj</code></td><td><code>long_context_retrieval</code></td><td>1.30</td><td>0.00307</td><td>YES</td></tr>
+<tr><td><code>model.layers.10.self_attn.q_proj</code></td><td><code>math_symbolic</code></td><td>1.49</td><td>0.01255</td><td>YES</td></tr>
+<tr><td><code>model.layers.10.self_attn.v_proj</code></td><td><code>math_symbolic</code></td><td>1.52</td><td>0.01181</td><td>YES</td></tr>
+<tr><td><code>model.layers.11.mlp.down_proj</code></td><td><code>logical_reasoning</code></td><td>1.30</td><td>0.00152</td><td>YES</td></tr>
+<tr><td><code>model.layers.11.mlp.gate_proj</code></td><td><code>logical_reasoning</code></td><td>1.25</td><td>0.01152</td><td>YES</td></tr>
+<tr><td><code>model.layers.11.mlp.up_proj</code></td><td><code>math_symbolic</code></td><td>1.26</td><td>0.01076</td><td>YES</td></tr>
+<tr><td><code>model.layers.11.self_attn.k_proj</code></td><td><code>math_symbolic</code></td><td>1.37</td><td>0.01660</td><td>YES</td></tr>
+<tr><td><code>model.layers.11.self_attn.o_proj</code></td><td><code>long_context_retrieval</code></td><td>2.34</td><td>0.00173</td><td>YES</td></tr>
+<tr><td><code>model.layers.11.self_attn.q_proj</code></td><td><code>math_symbolic</code></td><td>1.30</td><td>0.01377</td><td>YES</td></tr>
+<tr><td><code>model.layers.11.self_attn.v_proj</code></td><td><code>math_symbolic</code></td><td>1.33</td><td>0.01187</td><td>no</td></tr>
+<tr><td><code>model.layers.12.mlp.down_proj</code></td><td><code>logical_reasoning</code></td><td>1.37</td><td>0.00154</td><td>YES</td></tr>
+<tr><td><code>model.layers.12.mlp.gate_proj</code></td><td><code>logical_reasoning</code></td><td>1.40</td><td>0.01115</td><td>YES</td></tr>
+<tr><td><code>model.layers.12.mlp.up_proj</code></td><td><code>logical_reasoning</code></td><td>1.38</td><td>0.01051</td><td>YES</td></tr>
+<tr><td><code>model.layers.12.self_attn.k_proj</code></td><td><code>instruction_following</code></td><td>1.21</td><td>0.01509</td><td>YES</td></tr>
+<tr><td><code>model.layers.12.self_attn.o_proj</code></td><td><code>long_context_retrieval</code></td><td>1.78</td><td>0.00299</td><td>YES</td></tr>
+<tr><td><code>model.layers.12.self_attn.q_proj</code></td><td><code>logical_reasoning</code></td><td>1.21</td><td>0.01309</td><td>YES</td></tr>
+<tr><td><code>model.layers.12.self_attn.v_proj</code></td><td><code>logical_reasoning</code></td><td>1.29</td><td>0.01166</td><td>YES</td></tr>
+<tr><td><code>model.layers.13.mlp.down_proj</code></td><td><code>instruction_following</code></td><td>1.27</td><td>0.00175</td><td>YES</td></tr>
+<tr><td><code>model.layers.13.mlp.gate_proj</code></td><td><code>logical_reasoning</code></td><td>1.31</td><td>0.01136</td><td>YES</td></tr>
+<tr><td><code>model.layers.13.mlp.up_proj</code></td><td><code>logical_reasoning</code></td><td>1.29</td><td>0.01123</td><td>YES</td></tr>
+<tr><td><code>model.layers.13.self_attn.k_proj</code></td><td><code>instruction_following</code></td><td>1.51</td><td>0.01669</td><td>YES</td></tr>
+<tr><td><code>model.layers.13.self_attn.o_proj</code></td><td><code>long_context_retrieval</code></td><td>2.26</td><td>0.00260</td><td>YES</td></tr></tbody></table></div>
+    </div>
+  </div>
+</body>
+</html>

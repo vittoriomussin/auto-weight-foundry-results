@@ -39,12 +39,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-21T06:45:22.907848+00:00`
+*Last synchronized:* `2026-12-21T10:17:38.942167+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 12 |
-| Profiled Models (Spectral / Skill Atlas) | 1 |
+| Validated Experiments | 24 |
+| Profiled Models (Spectral / Skill Atlas) | 2 |
 | Promoted Recipes | 0 |
 | Official Benchmark Model Cards | 0 |
 | Popperian Hypotheses (Open / Confirmed / Refuted) | 5 / 0 / 0 |
@@ -54,20 +54,21 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | Experiment | Model | Stage | Method | KL vs FP16 | Canary | JSON | Peak VRAM (GB) | Outcome |
 |---|---|---|---|---:|---:|---:|---:|---|
 | `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 25.00% | 1.15 | `EVALUATED` |
-| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.8549 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
-| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.8612 | 0.00% | 0.00% | 0.40 | `EVALUATED` |
-| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9396 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
-| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9397 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
-| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9400 | 0.00% | 0.00% | 0.41 | `EVALUATED` |
-| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9400 | 0.00% | 0.00% | 0.41 | `ABORTED` |
-| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9418 | 0.00% | 0.00% | 0.44 | `EVALUATED` |
-| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_treatment_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9418 | 0.00% | 0.00% | 0.44 | `ABORTED` |
-| `hyp-quant-2026-003_qwen__qwen2.5-0.5b-i_control_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 4.9418 | 0.00% | 0.00% | 0.44 | `EVALUATED` |
+| `qwen__qwen2.5-0.5b_20261221_081423_iter1` | `Qwen/Qwen2.5-0.5B` | `merge` | `AWQ_W4A16` | 0.0000 | 28.57% | 20.00% | 1.15 | `EVALUATED` |
+| `p2merge_qwen2_20261221_083729_iter3` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1394 | 33.33% | 42.86% | 1.15 | `EVALUATED` |
+| `p2merge_qwen2_20261221_083729_iter2` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1513 | 25.00% | 33.33% | 1.15 | `EVALUATED` |
+| `p2merge_qwen2_20261221_083729_iter1` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1908 | 42.86% | 40.00% | 1.15 | `EVALUATED` |
+| `qwen__qwen2.5-0.5b_p1quant_iter2` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3000 | 28.57% | 20.00% | 0.59 | `EVALUATED` |
+| `qwen__qwen2.5-0.5b_p1quant_iter2` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3000 | 28.57% | 20.00% | 0.59 | `ABORTED` |
+| `qwen__qwen2.5-0.5b_p1quant_iter1` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3417 | 14.29% | 20.00% | 0.60 | `EVALUATED` |
+| `p2merge_qwen2_20261221_083729_quant1_iter4` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3996 | 0.00% | 14.29% | 0.56 | `EVALUATED` |
+| `p2merge_qwen2_20261221_083729_quant1_iter4` | `Qwen/Qwen2.5-0.5B` | `quant` | `AWQ_W4A16` | 0.3996 | 0.00% | 14.29% | 0.56 | `ABORTED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
 | Model | Family | Mean WeightWatcher $\alpha$ | Baseline Promoted | Atlas |
 |---|---|---:|---|---|
+| `Qwen/Qwen2.5-0.5B` | `qwen2` | 2.7352 | No | [`models/qwen__qwen2.5-0.5b/`](models/qwen__qwen2.5-0.5b/) |
 | `Qwen/Qwen2.5-0.5B-Instruct` | `qwen2` | 2.7403 | No | [`models/qwen__qwen2.5-0.5b-instruct/`](models/qwen__qwen2.5-0.5b-instruct/) |
 
 ### Popperian Hypotheses
