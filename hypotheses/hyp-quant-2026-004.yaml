@@ -1,0 +1,54 @@
+hypothesis_id: HYP-QUANT-2026-004
+title: Skill-Weighted Knapsack Layer Selection Outperforms Pure HTSR Alpha Selection
+  Under AWQ W4A16
+domain: quantization
+tier: config_only
+claim: Selecting 8-bit protected layers with knapsack_skill_alpha achieves lower KL
+  divergence and higher canary pass rate than alpha_only under AWQ_W4A16 quantization
+  when all merge and transform settings are held constant.
+null_hypothesis: knapsack_skill_alpha provides no statistically significant reduction
+  in kl_divergence_vs_fp16 or improvement in canary_pass_rate over alpha_only under
+  AWQ_W4A16 quantization.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: treatment_better_by_at_least
+  threshold: 0.01
+  description: Treatment must reduce kl_divergence_vs_fp16 by at least 0.01 relative
+    to alpha_only control.
+- metric: canary_pass_rate
+  comparator: treatment_better_by_at_least
+  threshold: 0.1
+  description: Treatment must improve canary_pass_rate by at least 0.10 absolute over
+    alpha_only control.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: alpha_only
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Pure HTSR alpha-based 8-bit layer protection baseline.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Isolates knapsack_skill_alpha layer selector plugin ceteris paribus.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: RUNNING
+experimental_plugin_name: null
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-22T19:55:00+00:00'
+updated_at: '2026-12-22T19:52:24.986194+00:00'

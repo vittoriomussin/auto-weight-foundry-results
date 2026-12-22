@@ -39,7 +39,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-22T13:08:51.084356+00:00`
+*Last synchronized:* `2026-12-22T19:53:43.428731+00:00`
 
 | Metric | Count |
 |---|---:|
@@ -47,22 +47,23 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | Profiled Models (Spectral / Skill Atlas) | 8 |
 | Promoted Recipes | 0 |
 | Official Benchmark Model Cards | 0 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 5 / 0 / 0 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 4 / 0 / 1 |
+| Inconclusive / Superseded Hypotheses | 1 |
 
 ### Top Pareto Runs
 
 | Experiment | Model | Stage | Method | KL vs FP16 | Canary | JSON | Peak VRAM (GB) | Outcome |
 |---|---|---|---|---:|---:|---:|---:|---|
-| `qwen__qwen2.5-0.5b-instruct_20261220_224407_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 25.00% | 1.15 | `EVALUATED` |
-| `qwen__qwen2.5-0.5b_20261221_081423_iter1` | `Qwen/Qwen2.5-0.5B` | `merge` | `AWQ_W4A16` | 0.0000 | 28.57% | 20.00% | 1.15 | `EVALUATED` |
-| `qwen__qwen3-0.6b_20261221_110328_iter1` | `Qwen/Qwen3-0.6B` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 44.44% | 1.39 | `EVALUATED` |
-| `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `merge` | `AWQ_W4A16` | 0.0000 | 8.33% | 0.00% | 2.56 | `EVALUATED` |
-| `qwen__qwen2.5-1.5b-instruct_20261221_131232_iter1` | `Qwen/Qwen2.5-1.5B-Instruct` | `merge` | `AWQ_W4A16` | 0.0000 | 43.75% | 46.15% | 3.59 | `EVALUATED` |
-| `tinyllama__tinyllama-1.1b-step-5_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0322 | 0.00% | 6.25% | 0.93 | `EVALUATED` |
 | `tinyllama__tinyllama-1.1b-step-5_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0322 | 0.00% | 6.25% | 0.93 | `ABORTED` |
 | `tinyllama__tinyllama-1.1b-step-5_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0350 | 0.00% | 6.25% | 0.91 | `EVALUATED` |
-| `tinyllama__tinyllama-1.1b-interm_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `quant` | `AWQ_W4A16` | 0.0627 | 5.56% | 0.00% | 0.93 | `EVALUATED` |
 | `tinyllama__tinyllama-1.1b-interm_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `quant` | `AWQ_W4A16` | 0.0627 | 5.56% | 0.00% | 0.93 | `ABORTED` |
+| `tinyllama__tinyllama-1.1b-interm_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `quant` | `AWQ_W4A16` | 0.0916 | 11.76% | 14.29% | 0.91 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1155 | 15.38% | 20.00% | 0.90 | `ABORTED` |
+| `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter3` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1231 | 7.69% | 20.00% | 0.86 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-chat-v_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1245 | 7.14% | 9.09% | 0.91 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-chat-v_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1584 | 13.33% | 25.00% | 0.83 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-chat-v_p1quant_iter3` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1636 | 6.25% | 7.69% | 0.93 | `ABORTED` |
+| `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter2` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1702 | 0.00% | 11.11% | 0.84 | `EVALUATED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
@@ -81,11 +82,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 
 | ID | Status | Claim |
 |---|---|---|
-| `HYP-LIT-2612_21533` | `PROPOSED` | Replicate arXiv:2612.21533 — Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Q |
-| `HYP-MERGE-2026-004` | `PROPOSED` | Subspace-Projected TIES Merging Preserves Downstream Task Performance Better than Standard TIES |
-| `HYP-QUANT-2026-001` | `PROPOSED` | Outlier Smoothing Preserves Task Performance under Low-Bit AWQ Quantization |
-| `HYP-QUANT-2026-002` | `PROPOSED` | Outlier Smoothing Mitigates Task Degradation under AWQ W4A16 Quantization |
-| `HYP-QUANT-2026-003` | `FALSIFIED` | Super-Weight-Only Layer Selection Prevents Catastrophic KL Divergence Spikes in AWQ W4A16 Quantization |
+| `HYP-LIT-2612_21533` | `Open` | Replicating Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Quantization (arXiv:2612.21533) as modular plugin `sink_rou |
+| `HYP-MERGE-2026-004` | `Open` | Using subspace_projected_ties as the merge operator with density 0.7 yields a higher canary pass rate than standard ties when merging multip |
+| `HYP-QUANT-2026-001` | `Open` | Applying outlier_smooth weight transformation prior to AWQ_W4A16 quantization reduces KL divergence versus FP16 and improves canary pass rat |
+| `HYP-QUANT-2026-002` | `Inconclusive` | Applying outlier smoothing prior to AWQ W4A16 quantization significantly increases canary pass rate and json schema compliance compared to b |
+| `HYP-QUANT-2026-003` | `Refuted` | Using the super_weight_only layer selector with outlier smoothing prevents catastrophic KL divergence spikes compared to knapsack_skill_alph |
+| `HYP-QUANT-2026-004` | `Open` | Selecting 8-bit protected layers with knapsack_skill_alpha achieves lower KL divergence and higher canary pass rate than alpha_only under AW |
 <!-- LEADERBOARD_END -->
 
 ---
