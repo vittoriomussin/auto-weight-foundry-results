@@ -39,21 +39,22 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-22T22:19:12.467370+00:00`
+*Last synchronized:* `2026-12-22T22:36:01.008378+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 78 |
+| Validated Experiments | 80 |
 | Profiled Models (Spectral / Skill Atlas) | 10 |
-| Promoted Recipes | 0 |
+| Promoted Recipes | 1 |
 | Official Benchmark Model Cards | 0 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 4 / 0 / 1 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 6 / 0 / 1 |
 | Inconclusive / Superseded Hypotheses | 1 |
 
 ### Top Pareto Runs
 
 | Experiment | Model | Stage | Method | KL vs FP16 | Canary | JSON | Peak VRAM (GB) | Outcome |
 |---|---|---|---|---:|---:|---:|---:|---|
+| `qwen__qwen2.5-coder-1.5b-instruc_p1quant_iter2` | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0447 | 75.00% | 100.00% | 1.63 | `PROMOTED` |
 | `tinyllama__tinyllama-1.1b-step-5_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0322 | 0.00% | 6.25% | 0.93 | `ABORTED` |
 | `tinyllama__tinyllama-1.1b-step-5_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0350 | 0.00% | 6.25% | 0.91 | `EVALUATED` |
 | `qwen__qwen2.5-coder-1.5b-instruc_p1quant_iter1` | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0579 | 75.00% | 100.00% | 1.57 | `EVALUATED` |
@@ -63,7 +64,6 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `unsloth__llama-3.2-1b-instruct_p1quant_iter5` | `unsloth/Llama-3.2-1B-Instruct` | `quant` | `AWQ_W4A16` | 0.1217 | 62.50% | 80.00% | 1.61 | `ABORTED` |
 | `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter3` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1231 | 7.69% | 20.00% | 0.86 | `EVALUATED` |
 | `tinyllama__tinyllama-1.1b-chat-v_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1245 | 7.14% | 9.09% | 0.91 | `EVALUATED` |
-| `unsloth__llama-3.2-1b-instruct_p1quant_iter4` | `unsloth/Llama-3.2-1B-Instruct` | `quant` | `AWQ_W4A16` | 0.1512 | 62.50% | 80.00% | 1.57 | `EVALUATED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
@@ -73,7 +73,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `Qwen/Qwen2.5-0.5B-Instruct` | `qwen2` | 2.7403 | No | [`models/qwen__qwen2.5-0.5b-instruct/`](models/qwen__qwen2.5-0.5b-instruct/) |
 | `Qwen/Qwen2.5-1.5B` | `qwen2` | 2.7581 | No | [`models/qwen__qwen2.5-1.5b/`](models/qwen__qwen2.5-1.5b/) |
 | `Qwen/Qwen2.5-1.5B-Instruct` | `qwen2` | 2.7581 | No | [`models/qwen__qwen2.5-1.5b-instruct/`](models/qwen__qwen2.5-1.5b-instruct/) |
-| `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `qwen2` | 2.7587 | No | [`models/qwen__qwen2.5-coder-1.5b-instruct/`](models/qwen__qwen2.5-coder-1.5b-instruct/) |
+| `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `qwen2` | 2.7587 | Yes | [`models/qwen__qwen2.5-coder-1.5b-instruct/`](models/qwen__qwen2.5-coder-1.5b-instruct/) |
 | `Qwen/Qwen3-0.6B` | `qwen2` | 2.2469 | No | [`models/qwen__qwen3-0.6b/`](models/qwen__qwen3-0.6b/) |
 | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `llama` | 2.4943 | No | [`models/tinyllama__tinyllama-1.1b-chat-v1.0/`](models/tinyllama__tinyllama-1.1b-chat-v1.0/) |
 | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `llama` | 2.4936 | No | [`models/tinyllama__tinyllama-1.1b-intermediate-step-1431k-3t/`](models/tinyllama__tinyllama-1.1b-intermediate-step-1431k-3t/) |
@@ -84,7 +84,9 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 
 | ID | Status | Claim |
 |---|---|---|
+| `HYP-LIT-2611_39201` | `Open` | Replicating NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill and Decoding (arXiv:2611.39201) as modular plugin `ne |
 | `HYP-LIT-2612_21533` | `Open` | Replicating Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Quantization (arXiv:2612.21533) as modular plugin `sink_rou |
+| `HYP-LIT-2612_30663` | `Open` | Replicating Gated Task Arithmetic: Controlling Task-Specific Input Information Flow in Model Merging (arXiv:2612.30663) as modular plugin `g |
 | `HYP-MERGE-2026-004` | `Open` | Using subspace_projected_ties as the merge operator with density 0.7 yields a higher canary pass rate than standard ties when merging multip |
 | `HYP-QUANT-2026-001` | `Open` | Applying outlier_smooth weight transformation prior to AWQ_W4A16 quantization reduces KL divergence versus FP16 and improves canary pass rat |
 | `HYP-QUANT-2026-002` | `Inconclusive` | Applying outlier smoothing prior to AWQ W4A16 quantization significantly increases canary pass rate and json schema compliance compared to b |

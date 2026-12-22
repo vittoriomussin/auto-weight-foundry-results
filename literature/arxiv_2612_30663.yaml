@@ -1,0 +1,26 @@
+arxiv_id: '2612.30663'
+title: 'Gated Task Arithmetic: Controlling Task-Specific Input Information Flow in
+  Model Merging'
+authors:
+- Seungho Lee
+- Kyungsu Lee
+- Zuchi Bazarvaani
+- Jeongmin Ahn
+- Insuk Seo
+- Inho Kang
+published_date: '2026-12-18'
+url: http://arxiv.org/abs/2612.30663v1
+domain: layer_merge
+target_plugin_type: merge_operator
+key_mechanism: Assigns a task-specific input gate G_t to each task vector tau_t, optimizes
+  G_t from identity using a PSI surrogate loss on scaled right singular vectors of
+  tau_t without training data, and absorbs G_t into the merged weights.
+feasibility_24gb_vram: 0.92
+replication_priority: HIGH
+proposed_plugin_name: gated_task_arithmetic
+replication_status: QUEUED
+linked_hypothesis_id: HYP-LIT-2612_30663
+summary: Data-free model merging method that mitigates cross-task interference by
+  learning linear input gates from task vector SVD representations and folding them
+  into merged weights for zero inference overhead, easily runnable layer-by-layer
+  within 16 GB VRAM and 128 GB RAM.

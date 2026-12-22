@@ -1,0 +1,53 @@
+hypothesis_id: HYP-LIT-2611_39201
+title: 'Replicate arXiv:2611.39201 — NestMSQ: Nested Multi-State Quantization for
+  Fast and Accurate LLM Pre'
+domain: quantization
+tier: experimental_plugin
+claim: 'Replicating NestMSQ: Nested Multi-State Quantization for Fast and Accurate
+  LLM Prefill and Decoding (arXiv:2611.39201) as modular plugin `nest_msq` improves
+  KL fidelity or canary pass rate over our current baseline within the 16 GB VRAM
+  budget.'
+null_hypothesis: Technique from arXiv:2611.39201 does not replicate measurable gains
+  under 24 GB VRAM / 4-bit surgical constraints.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: treatment_better_by_at_least
+  threshold: 0.003
+  description: Paper replication must beat current baseline KL by >= 0.003.
+- metric: peak_vram_gb
+  comparator: le
+  threshold: 16.0
+  description: Must remain within 16.0 GB VRAM ceiling.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.7
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Current Auto-Weight-Foundry baseline prior to paper replication.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - nest_msq
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.7
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: 'Experimental replication of arXiv:2611.39201 (NestMSQ: Nested Multi-State
+    Quantization for Fast and Accurate LLM Prefill and Decoding).'
+required_families:
+- qwen2
+- llama
+tested_families: []
+status: PROPOSED
+experimental_plugin_name: nest_msq
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-22T22:33:10.547736+00:00'
+updated_at: '2026-12-22T22:33:10.547736+00:00'

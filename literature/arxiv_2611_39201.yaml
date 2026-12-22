@@ -1,0 +1,25 @@
+arxiv_id: '2611.39201'
+title: 'NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill
+  and Decoding'
+authors:
+- Simon Kurz
+- Sebastian Buschjäger
+- Basile Lewandowski
+- Lydia Y. Chen
+- Jian-Jia Chen
+published_date: '2026-11-29'
+url: http://arxiv.org/abs/2611.39201v1
+domain: quantization
+target_plugin_type: weight_transform
+key_mechanism: Nested post-training quantization embedding W4A4/W4A16 weights inside
+  an INT8 (W8A8/W8A16) checkpoint by calibrating compensation-based rounding adjustments
+  separately on each precision mode's own layer inputs.
+feasibility_24gb_vram: 0.78
+replication_priority: MEDIUM
+proposed_plugin_name: nest_msq
+replication_status: QUEUED
+linked_hypothesis_id: HYP-LIT-2611_39201
+summary: PTQ transform enabling a single INT8 checkpoint to switch dynamically between
+  4-bit and 8-bit weights and 4/8/16-bit activations across prefill and decoding;
+  layer-wise calibration fits within 24 GB VRAM and 128 GB RAM, though multi-state
+  bit-packing requires careful PyTorch kernel validation.
