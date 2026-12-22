@@ -1,0 +1,45 @@
+{
+  "model_id": "unsloth/Llama-3.2-1B-Instruct",
+  "model_slug": "unsloth__llama-3.2-1b-instruct",
+  "family": "llama",
+  "base_model": "unsloth/Llama-3.2-1B-Instruct",
+  "commit_sha": "unknown",
+  "param_count_b": 1.2358,
+  "execution_mode": "cloud_test",
+  "selection_reason": "MANUAL",
+  "timestamp": "2026-12-22T21:53:20.400834+00:00",
+  "spectral_path": "knowledge_base/models/unsloth__llama-3.2-1b-instruct/spectral.json",
+  "skill_map_path": "knowledge_base/models/unsloth__llama-3.2-1b-instruct/skill_localization.json",
+  "causal_patching_path": "knowledge_base/models/unsloth__llama-3.2-1b-instruct/causal_patching.json",
+  "mean_alpha": 2.424,
+  "super_weight_layers": [
+    "model.layers.1.mlp.gate_proj",
+    "model.layers.1.mlp.up_proj",
+    "model.layers.1.self_attn.o_proj",
+    "model.layers.10.self_attn.o_proj",
+    "model.layers.11.self_attn.o_proj",
+    "model.layers.12.self_attn.o_proj",
+    "model.layers.15.mlp.down_proj",
+    "model.layers.15.mlp.gate_proj",
+    "model.layers.15.mlp.up_proj"
+  ],
+  "top_skills": [
+    "coding",
+    "instruction_following",
+    "multilingual_general",
+    "math_symbolic"
+  ],
+  "causal_critical_layers": [
+    "model.layers.0",
+    "model.layers.9",
+    "model.layers.10",
+    "model.layers.15"
+  ],
+  "localization_causal_alignment": 0.4965,
+  "baseline_quant_exp_id": "unsloth__llama-3.2-1b-instruct_p1quant_iter5",
+  "baseline_quant_promoted": false,
+  "baseline_kl": 0.12175,
+  "baseline_vram_gb": 1.6057,
+  "fp16_canary_pass_rate": 0.5,
+  "fp16_json_compliance": 0.4
+}

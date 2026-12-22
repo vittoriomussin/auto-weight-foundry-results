@@ -45,10 +45,16 @@ treatment_arm:
 required_families:
 - llama
 - qwen2
-tested_families: []
+tested_families:
+- qwen2
 status: RUNNING
 experimental_plugin_name: null
-evidence_exp_ids: []
-verdict_summary: ''
+evidence_exp_ids:
+- hyp-quant-2026-004_qwen__qwen2.5-0.5b-i_control_iter2
+- hyp-quant-2026-004_qwen__qwen2.5-0.5b-i_treatment_iter3
+verdict_summary: 'Passed on family=qwen2 (1/2 families); awaiting cross-family replication.
+  kl_divergence_vs_fp16: control=0.30526, treatment=0.20841, rule=treatment_better_by_at_least
+  0.01 -> PASS | canary_pass_rate: control=0.37500, treatment=0.50000, rule=treatment_better_by_at_least
+  0.1 -> PASS'
 created_at: '2026-12-22T19:55:00+00:00'
-updated_at: '2026-12-22T19:52:24.986194+00:00'
+updated_at: '2026-12-22T22:17:52.566333+00:00'
