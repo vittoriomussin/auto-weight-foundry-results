@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment qwen__qwen2.5-1.5b-instruct_20261221_131232_iter2 — Auto-Weight-Foundry</title>
+  <style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --border: #334155;
+  --fg: #f1f5f9; --muted: #94a3b8;
+  --primary: #38bdf8; --ok: #4ade80; --warn: #fbbf24; --err: #f87171;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 48px; }
+h1, h2, h3 { margin: 0 0 10px; font-weight: 700; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 16px 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.kpi { font-size: 1.7rem; font-weight: 700; color: var(--primary); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); }
+.ok { color: var(--ok); border-color: var(--ok); }
+.warn { color: var(--warn); border-color: var(--warn); }
+.err { color: var(--err); border-color: var(--err); }
+.pri { color: var(--primary); border-color: var(--primary); }
+code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1220; padding: 2px 5px; border-radius: 4px; }
+.scroll-x { overflow-x: auto; }
+.chart-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 8px; }
+.chart-btn { background: #0f172a; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; }
+.chart-btn:hover { border-color: var(--primary); color: var(--primary); }
+.chart-btn.active { background: #0c4a6e; border-color: var(--primary); color: #e0f2fe; }
+.chart-wrap { position: relative; user-select: none; }
+.chart-tip { position: absolute; pointer-events: none; display: none; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--primary); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; max-width: 320px; z-index: 20; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.hm-table th, .hm-table td { padding: 4px 6px; font-size: 0.78rem; text-align: center; border: 1px solid #1e293b; }
+.hm-table th:first-child, .hm-table td:first-child { text-align: left; font-family: ui-monospace, monospace; background: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../index.html">← Back to Global Foundry Dashboard</a></p>
+    <h1>Experiment Deep Dive: <code>qwen__qwen2.5-1.5b-instruct_20261221_131232_iter2</code></h1>
+
+    <div class="card">
+      <h2>Intermediate Step Timeline (3 steps)</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Iter</th><th>Step</th><th>Status</th><th>Duration</th><th>SHA</th><th>Key Metrics</th><th>Summary</th></tr></thead>
+          <tbody><tr><td>2</td><td><code>05_surgical_quant</code></td><td><span class="badge ok">ok</span></td><td>89.90s</td><td><code>6ebaaf0</code></td><td>keep_8bit_count=49.0, estimated_vram_gb=1.5445</td><td>Quantized via AWQ_W4A16 (selector=knapsack_skill_alpha, protected=49, transforms=[], storage=local_fs).</td></tr>
+<tr><td>2</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>6ebaaf0</code></td><td>kl_divergence_vs_fp16=0.34161, canary_pass_rate=0.3529, json_schema_compliance=0.4286, peak_vram_gb=1.5445, tokens_per_second=2.17</td><td>Fast eval (quant): KL=0.34161, canary=0.3529, JSON=0.4286, VRAM=1.5445GB.</td></tr>
+<tr><td>2</td><td><code>06_supervisor_decision</code></td><td><span class="badge ok">ok</span></td><td>0.00s</td><td><code>1e02ebc</code></td><td>confidence=0.98, violations_count=0.0</td><td>Action=ABORT_AND_ARCHIVE (conf=0.98): In iteration 2, quantization using AWQ_W4A16 resulted in a significant degradation in kl_divergence_vs_fp16 (0.34161 &gt; 0.08 threshold) and canary pass rate (0.3529 &lt; 0.85 threshold</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Spectral Profile (WeightWatcher α per Layer)</h2>
+      <p class="muted">No spectral sensitivity map attached.</p>
+    </div>
+
+    <div class="card">
+      <h2>Skill Localization &amp; Super Weights</h2>
+      <p class="muted">No skill localization map attached.</p>
+    </div>
+  </div>
+</body>
+</html>

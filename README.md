@@ -39,12 +39,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-21T15:13:12.445175+00:00`
+*Last synchronized:* `2026-12-22T13:08:51.084356+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 51 |
-| Profiled Models (Spectral / Skill Atlas) | 5 |
+| Validated Experiments | 64 |
+| Profiled Models (Spectral / Skill Atlas) | 8 |
 | Promoted Recipes | 0 |
 | Official Benchmark Model Cards | 0 |
 | Popperian Hypotheses (Open / Confirmed / Refuted) | 5 / 0 / 0 |
@@ -58,11 +58,11 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `qwen__qwen3-0.6b_20261221_110328_iter1` | `Qwen/Qwen3-0.6B` | `merge` | `AWQ_W4A16` | 0.0000 | 33.33% | 44.44% | 1.39 | `EVALUATED` |
 | `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `merge` | `AWQ_W4A16` | 0.0000 | 8.33% | 0.00% | 2.56 | `EVALUATED` |
 | `qwen__qwen2.5-1.5b-instruct_20261221_131232_iter1` | `Qwen/Qwen2.5-1.5B-Instruct` | `merge` | `AWQ_W4A16` | 0.0000 | 43.75% | 46.15% | 3.59 | `EVALUATED` |
-| `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1155 | 15.38% | 20.00% | 0.90 | `EVALUATED` |
-| `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter4` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1155 | 15.38% | 20.00% | 0.90 | `ABORTED` |
-| `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter3` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1231 | 7.69% | 20.00% | 0.86 | `EVALUATED` |
-| `tinyllama__tinyllama-1.1b-chat-v_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.1245 | 7.14% | 9.09% | 0.91 | `EVALUATED` |
-| `p2merge_qwen2_20261221_102025_iter4` | `Qwen/Qwen2.5-0.5B` | `merge` | `NONE` | 0.1264 | 25.00% | 33.33% | 1.15 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-step-5_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0322 | 0.00% | 6.25% | 0.93 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-step-5_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0322 | 0.00% | 6.25% | 0.93 | `ABORTED` |
+| `tinyllama__tinyllama-1.1b-step-5_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0350 | 0.00% | 6.25% | 0.91 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-interm_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `quant` | `AWQ_W4A16` | 0.0627 | 5.56% | 0.00% | 0.93 | `EVALUATED` |
+| `tinyllama__tinyllama-1.1b-interm_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `quant` | `AWQ_W4A16` | 0.0627 | 5.56% | 0.00% | 0.93 | `ABORTED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
@@ -70,9 +70,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 |---|---|---:|---|---|
 | `Qwen/Qwen2.5-0.5B` | `qwen2` | 2.7352 | No | [`models/qwen__qwen2.5-0.5b/`](models/qwen__qwen2.5-0.5b/) |
 | `Qwen/Qwen2.5-0.5B-Instruct` | `qwen2` | 2.7403 | No | [`models/qwen__qwen2.5-0.5b-instruct/`](models/qwen__qwen2.5-0.5b-instruct/) |
+| `Qwen/Qwen2.5-1.5B` | `qwen2` | 2.7581 | No | [`models/qwen__qwen2.5-1.5b/`](models/qwen__qwen2.5-1.5b/) |
 | `Qwen/Qwen2.5-1.5B-Instruct` | `qwen2` | 2.7581 | No | [`models/qwen__qwen2.5-1.5b-instruct/`](models/qwen__qwen2.5-1.5b-instruct/) |
 | `Qwen/Qwen3-0.6B` | `qwen2` | 2.2469 | No | [`models/qwen__qwen3-0.6b/`](models/qwen__qwen3-0.6b/) |
 | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `llama` | 2.4943 | No | [`models/tinyllama__tinyllama-1.1b-chat-v1.0/`](models/tinyllama__tinyllama-1.1b-chat-v1.0/) |
+| `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `llama` | 2.4936 | No | [`models/tinyllama__tinyllama-1.1b-intermediate-step-1431k-3t/`](models/tinyllama__tinyllama-1.1b-intermediate-step-1431k-3t/) |
+| `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `llama` | 2.4084 | No | [`models/tinyllama__tinyllama-1.1b-step-50k-105b/`](models/tinyllama__tinyllama-1.1b-step-50k-105b/) |
 
 ### Popperian Hypotheses
 
