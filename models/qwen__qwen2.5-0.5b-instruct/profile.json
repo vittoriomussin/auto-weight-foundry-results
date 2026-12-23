@@ -7,7 +7,7 @@
   "param_count_b": 0.494,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-22T22:19:49.299733+00:00",
+  "timestamp": "2026-12-22T23:33:32.603771+00:00",
   "spectral_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/spectral.json",
   "skill_map_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/skill_localization.json",
   "causal_patching_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/causal_patching.json",
@@ -38,7 +38,7 @@
     "model.layers.16",
     "model.layers.23"
   ],
-  "localization_causal_alignment": 0.3287,
+  "localization_causal_alignment": 0.3846,
   "baseline_quant_exp_id": "qwen__qwen2.5-0.5b-instruct_20261220_224407_iter3",
   "baseline_quant_promoted": false,
   "baseline_kl": 4.94003,

@@ -1,0 +1,49 @@
+{
+  "model_id": "Qwen/Qwen2.5-Math-1.5B",
+  "model_slug": "qwen__qwen2.5-math-1.5b",
+  "family": "qwen2",
+  "base_model": "Qwen/Qwen2.5-Math-1.5B",
+  "commit_sha": "unknown",
+  "param_count_b": 1.5437,
+  "execution_mode": "cloud_test",
+  "selection_reason": "MANUAL",
+  "timestamp": "2026-12-23T00:58:09.505995+00:00",
+  "spectral_path": "knowledge_base/models/qwen__qwen2.5-math-1.5b/spectral.json",
+  "skill_map_path": "knowledge_base/models/qwen__qwen2.5-math-1.5b/skill_localization.json",
+  "causal_patching_path": "knowledge_base/models/qwen__qwen2.5-math-1.5b/causal_patching.json",
+  "mean_alpha": 2.7626,
+  "super_weight_layers": [
+    "model.layers.11.mlp.down_proj",
+    "model.layers.12.mlp.down_proj",
+    "model.layers.13.mlp.down_proj",
+    "model.layers.14.mlp.down_proj",
+    "model.layers.14.self_attn.o_proj",
+    "model.layers.15.mlp.down_proj",
+    "model.layers.16.mlp.down_proj",
+    "model.layers.17.mlp.down_proj",
+    "model.layers.17.self_attn.q_proj",
+    "model.layers.18.mlp.down_proj",
+    "model.layers.19.mlp.down_proj",
+    "model.layers.22.mlp.down_proj",
+    "model.layers.27.mlp.down_proj",
+    "model.layers.5.mlp.down_proj",
+    "model.layers.5.mlp.up_proj",
+    "model.layers.9.self_attn.o_proj"
+  ],
+  "top_skills": [
+    "logical_reasoning",
+    "math_symbolic",
+    "instruction_following",
+    "multilingual_general"
+  ],
+  "causal_critical_layers": [
+    "model.layers.0"
+  ],
+  "localization_causal_alignment": -0.4336,
+  "baseline_quant_exp_id": "qwen__qwen2.5-math-1.5b_p1quant_iter5",
+  "baseline_quant_promoted": false,
+  "baseline_kl": 0.08919,
+  "baseline_vram_gb": 1.8004,
+  "fp16_canary_pass_rate": 0.375,
+  "fp16_json_compliance": 0.2
+}

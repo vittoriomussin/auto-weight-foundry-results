@@ -1,0 +1,45 @@
+{
+  "model_id": "TinyLlama/TinyLlama-1.1B-intermediate-step-1195k-token-2.5T",
+  "model_slug": "tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t",
+  "family": "llama",
+  "base_model": "TinyLlama/TinyLlama-1.1B-intermediate-step-1195k-token-2.5T",
+  "commit_sha": "unknown",
+  "param_count_b": 1.1,
+  "execution_mode": "cloud_test",
+  "selection_reason": "MANUAL",
+  "timestamp": "2026-12-23T02:21:42.283681+00:00",
+  "spectral_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t/spectral.json",
+  "skill_map_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t/skill_localization.json",
+  "causal_patching_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t/causal_patching.json",
+  "mean_alpha": 2.4952,
+  "super_weight_layers": [
+    "model.layers.0.self_attn.k_proj",
+    "model.layers.0.self_attn.o_proj",
+    "model.layers.0.self_attn.q_proj",
+    "model.layers.12.mlp.down_proj",
+    "model.layers.13.mlp.down_proj",
+    "model.layers.2.mlp.down_proj",
+    "model.layers.2.mlp.gate_proj",
+    "model.layers.2.self_attn.o_proj",
+    "model.layers.21.mlp.down_proj",
+    "model.layers.5.mlp.down_proj",
+    "model.layers.7.mlp.down_proj",
+    "model.layers.8.self_attn.o_proj"
+  ],
+  "top_skills": [
+    "coding",
+    "math_symbolic",
+    "multilingual_general",
+    "factual_world_knowledge"
+  ],
+  "causal_critical_layers": [
+    "model.layers.21"
+  ],
+  "localization_causal_alignment": -0.0629,
+  "baseline_quant_exp_id": null,
+  "baseline_quant_promoted": false,
+  "baseline_kl": null,
+  "baseline_vram_gb": null,
+  "fp16_canary_pass_rate": null,
+  "fp16_json_compliance": null
+}

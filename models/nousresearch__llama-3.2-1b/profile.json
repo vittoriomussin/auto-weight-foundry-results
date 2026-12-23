@@ -1,0 +1,45 @@
+{
+  "model_id": "NousResearch/Llama-3.2-1B",
+  "model_slug": "nousresearch__llama-3.2-1b",
+  "family": "llama",
+  "base_model": "NousResearch/Llama-3.2-1B",
+  "commit_sha": "unknown",
+  "param_count_b": 1.2358,
+  "execution_mode": "cloud_test",
+  "selection_reason": "MANUAL",
+  "timestamp": "2026-12-23T01:51:21.233134+00:00",
+  "spectral_path": "knowledge_base/models/nousresearch__llama-3.2-1b/spectral.json",
+  "skill_map_path": "knowledge_base/models/nousresearch__llama-3.2-1b/skill_localization.json",
+  "causal_patching_path": "knowledge_base/models/nousresearch__llama-3.2-1b/causal_patching.json",
+  "mean_alpha": 2.4089,
+  "super_weight_layers": [
+    "model.layers.1.mlp.down_proj",
+    "model.layers.1.mlp.up_proj",
+    "model.layers.1.self_attn.o_proj",
+    "model.layers.10.self_attn.o_proj",
+    "model.layers.11.self_attn.o_proj",
+    "model.layers.12.self_attn.o_proj",
+    "model.layers.15.mlp.down_proj",
+    "model.layers.15.mlp.gate_proj",
+    "model.layers.15.mlp.up_proj"
+  ],
+  "top_skills": [
+    "coding",
+    "math_symbolic",
+    "multilingual_general",
+    "logical_reasoning"
+  ],
+  "causal_critical_layers": [
+    "model.layers.0",
+    "model.layers.9",
+    "model.layers.10",
+    "model.layers.15"
+  ],
+  "localization_causal_alignment": 0.3706,
+  "baseline_quant_exp_id": "nousresearch__llama-3.2-1b_p1quant_iter4",
+  "baseline_quant_promoted": true,
+  "baseline_kl": 0.05468,
+  "baseline_vram_gb": 1.5081,
+  "fp16_canary_pass_rate": 0.125,
+  "fp16_json_compliance": 0.2
+}
