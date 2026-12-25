@@ -1,227 +1,217 @@
 {
-  "exp_id": "qwen__qwen2.5-1.5b-instruct_20261221_131232_iter1",
+  "exp_id": "hyp-merge-2026-004_qwen__qwen2.5-1.5b-i_control_iter1",
   "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
   "execution_mode": "cloud_test",
   "device": "cpu",
-  "timestamp": "2026-12-21T13:56:29.362445+00:00",
+  "timestamp": "2026-12-23T17:18:55.988929+00:00",
   "num_prompt_pairs": 8,
   "critical_circuit_layers": [
     "model.layers.0",
-    "model.layers.1",
-    "model.layers.2",
-    "model.layers.3",
-    "model.layers.4",
-    "model.layers.5",
-    "model.layers.6",
-    "model.layers.7",
-    "model.layers.8",
-    "model.layers.9",
-    "model.layers.10",
-    "model.layers.11"
+    "model.layers.22"
   ],
   "skill_effects": [
     {
       "skill": "coding",
       "top_layers": [
-        "model.layers.5",
-        "model.layers.7",
-        "model.layers.1"
+        "model.layers.0",
+        "model.layers.22",
+        "model.layers.27"
       ],
-      "max_recovery_score": 1.0084,
-      "max_kl_recovery": 0.2929
+      "max_recovery_score": 1.2414,
+      "max_kl_recovery": 0.228
     },
     {
       "skill": "factual_world_knowledge",
       "top_layers": [
-        "model.layers.0",
-        "model.layers.1",
-        "model.layers.2"
+        "model.layers.22",
+        "model.layers.27",
+        "model.layers.18"
       ],
-      "max_recovery_score": 1.0,
-      "max_kl_recovery": 2.5235
+      "max_recovery_score": 0.777,
+      "max_kl_recovery": 2.4361
     },
     {
       "skill": "instruction_following",
       "top_layers": [
-        "model.layers.0",
-        "model.layers.1",
-        "model.layers.2"
+        "model.layers.22",
+        "model.layers.18",
+        "model.layers.27"
       ],
-      "max_recovery_score": 1.0,
-      "max_kl_recovery": 11.6762
+      "max_recovery_score": 0.4324,
+      "max_kl_recovery": 8.0421
     },
     {
       "skill": "logical_reasoning",
       "top_layers": [
-        "model.layers.11",
-        "model.layers.10",
-        "model.layers.8"
+        "model.layers.27",
+        "model.layers.22",
+        "model.layers.18"
       ],
-      "max_recovery_score": 0.8497,
-      "max_kl_recovery": 7.8732
+      "max_recovery_score": -0.4203,
+      "max_kl_recovery": 1.619
     },
     {
       "skill": "long_context_retrieval",
       "top_layers": [
-        "model.layers.1",
-        "model.layers.7",
+        "model.layers.22",
+        "model.layers.27",
         "model.layers.2"
       ],
-      "max_recovery_score": 1.0307,
-      "max_kl_recovery": 6.764
+      "max_recovery_score": 0.3853,
+      "max_kl_recovery": 5.018
     },
     {
       "skill": "math_symbolic",
       "top_layers": [
-        "model.layers.0",
-        "model.layers.1",
+        "model.layers.18",
+        "model.layers.22",
         "model.layers.2"
       ],
       "max_recovery_score": 0.0,
-      "max_kl_recovery": 0.4113
+      "max_kl_recovery": 0.2608
     },
     {
       "skill": "multilingual_general",
       "top_layers": [
-        "model.layers.0",
-        "model.layers.1",
-        "model.layers.2"
+        "model.layers.22",
+        "model.layers.27",
+        "model.layers.5"
       ],
-      "max_recovery_score": 1.0,
-      "max_kl_recovery": 0.1997
+      "max_recovery_score": 0.5,
+      "max_kl_recovery": 0.1128
     },
     {
       "skill": "structured_json_tools",
       "top_layers": [
-        "model.layers.10",
-        "model.layers.11",
-        "model.layers.6"
+        "model.layers.0",
+        "model.layers.27",
+        "model.layers.22"
       ],
-      "max_recovery_score": 2.1505,
-      "max_kl_recovery": 4.4721
+      "max_recovery_score": 0.8085,
+      "max_kl_recovery": 4.0972
     }
   ],
-  "localization_causal_alignment": -0.0909,
+  "localization_causal_alignment": 0.2517,
   "layers": [
     {
       "layer_name": "model.layers.0",
       "layer_index": 0,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 5.4901,
-      "recovery_score": 0.9179,
-      "kl_recovery": 3.826,
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -2.5703,
+      "recovery_score": 0.139,
+      "kl_recovery": 0.5723,
       "is_causally_critical": true
     },
     {
       "layer_name": "model.layers.1",
       "layer_index": 1,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 5.927,
-      "recovery_score": 0.9597,
-      "kl_recovery": 4.1084,
-      "is_causally_critical": true
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -3.9219,
+      "recovery_score": 0.0083,
+      "kl_recovery": 0.0962,
+      "is_causally_critical": false
     },
     {
       "layer_name": "model.layers.2",
       "layer_index": 2,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 5.7809,
-      "recovery_score": 0.9458,
-      "kl_recovery": 4.0731,
-      "is_causally_critical": true
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -3.7578,
+      "recovery_score": 0.0242,
+      "kl_recovery": 0.2375,
+      "is_causally_critical": false
     },
     {
       "layer_name": "model.layers.3",
       "layer_index": 3,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 5.4734,
-      "recovery_score": 0.9163,
-      "kl_recovery": 3.7502,
-      "is_causally_critical": true
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -3.9219,
+      "recovery_score": 0.0083,
+      "kl_recovery": 0.1138,
+      "is_causally_critical": false
     },
     {
       "layer_name": "model.layers.4",
       "layer_index": 4,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 5.5766,
-      "recovery_score": 0.9262,
-      "kl_recovery": 3.9338,
-      "is_causally_critical": true
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -3.9531,
+      "recovery_score": 0.0053,
+      "kl_recovery": 0.06,
+      "is_causally_critical": false
     },
     {
       "layer_name": "model.layers.5",
       "layer_index": 5,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 5.498,
-      "recovery_score": 0.9187,
-      "kl_recovery": 3.7359,
-      "is_causally_critical": true
-    },
-    {
-      "layer_name": "model.layers.6",
-      "layer_index": 6,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 6.123,
-      "recovery_score": 0.9785,
-      "kl_recovery": 3.9346,
-      "is_causally_critical": true
-    },
-    {
-      "layer_name": "model.layers.7",
-      "layer_index": 7,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 6.2241,
-      "recovery_score": 0.9881,
-      "kl_recovery": 3.9693,
-      "is_causally_critical": true
-    },
-    {
-      "layer_name": "model.layers.8",
-      "layer_index": 8,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 6.3758,
-      "recovery_score": 1.0027,
-      "kl_recovery": 4.1308,
-      "is_causally_critical": true
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -4.1406,
+      "recovery_score": -0.0128,
+      "kl_recovery": 0.0613,
+      "is_causally_critical": false
     },
     {
       "layer_name": "model.layers.9",
       "layer_index": 9,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 6.4091,
-      "recovery_score": 1.0058,
-      "kl_recovery": 4.0214,
-      "is_causally_critical": true
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -3.9453,
+      "recovery_score": 0.006,
+      "kl_recovery": 0.1139,
+      "is_causally_critical": false
     },
     {
       "layer_name": "model.layers.10",
       "layer_index": 10,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 7.1409,
-      "recovery_score": 1.0758,
-      "kl_recovery": 4.0767,
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -4.1875,
+      "recovery_score": -0.0174,
+      "kl_recovery": 0.0551,
+      "is_causally_critical": false
+    },
+    {
+      "layer_name": "model.layers.14",
+      "layer_index": 14,
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -4.0156,
+      "recovery_score": -0.0008,
+      "kl_recovery": 0.015,
+      "is_causally_critical": false
+    },
+    {
+      "layer_name": "model.layers.18",
+      "layer_index": 18,
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -3.9375,
+      "recovery_score": 0.0068,
+      "kl_recovery": 0.3769,
+      "is_causally_critical": false
+    },
+    {
+      "layer_name": "model.layers.22",
+      "layer_index": 22,
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": 0.4141,
+      "recovery_score": 0.4275,
+      "kl_recovery": 2.4157,
       "is_causally_critical": true
     },
     {
-      "layer_name": "model.layers.11",
-      "layer_index": 11,
-      "clean_logit_diff": 6.348,
-      "corrupted_logit_diff": -4.1066,
-      "patched_logit_diff": 7.0053,
-      "recovery_score": 1.0629,
-      "kl_recovery": 3.9943,
-      "is_causally_critical": true
+      "layer_name": "model.layers.27",
+      "layer_index": 27,
+      "clean_logit_diff": 6.3359,
+      "corrupted_logit_diff": -4.0078,
+      "patched_logit_diff": -6.5,
+      "recovery_score": -0.2409,
+      "kl_recovery": 0.0105,
+      "is_causally_critical": false
     }
   ]
 }

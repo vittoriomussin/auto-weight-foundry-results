@@ -1,0 +1,33 @@
+arxiv_id: '2612.26269'
+title: 'SP-LoRA: Functional Subspace Decomposition for Stable-Plastic LoRA-based Continual
+  Learning'
+authors:
+- Junkang Liu
+- Fanhua Shang
+- Jin Liu
+- Hongying Liu
+published_date: '2026-12-16'
+url: http://arxiv.org/abs/2612.26269v1
+source: arxiv
+code_url: null
+citation_count: null
+domain: layer_merge
+target_plugin_type: merge_operator
+key_mechanism: Decomposes LoRA adaptation into a stable subspace for accumulated transferable
+  knowledge and a residual plastic subspace to eliminate interference during merging.
+feasibility_24gb_vram: 0.95
+replication_priority: HIGH
+proposed_plugin_name: sp_lora_merge
+replication_status: QUEUED
+linked_hypothesis_id: HYP-LIT-2612_26269
+viability_gate:
+  invariance_test_spec: W_merged H^T @ H x == (W_base + Delta_W_stable + Delta_W_plastic)
+    x at FP16 before merge
+  target_runtime: transformers
+  compute_budget_minutes: 45.0
+  is_viable: true
+  notes: Directly addresses subspace projection needs for model merging within memory
+    limits.
+summary: Presents SP-LoRA, a functional subspace decomposition framework separating
+  LoRA updates into stable and plastic components to resolve the stability-plasticity
+  dilemma.

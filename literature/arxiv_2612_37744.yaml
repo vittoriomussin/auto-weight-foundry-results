@@ -1,0 +1,36 @@
+arxiv_id: '2612.37744'
+title: 'Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained
+  MoE'
+authors:
+- Chongjun Tu
+- Wei Cheng
+- Peng Ye
+- Yicheng Rong
+- Gang Yu
+- Difan Zou
+published_date: '2026-12-22'
+url: http://arxiv.org/abs/2612.37744v1
+source: arxiv
+code_url: null
+citation_count: null
+domain: layer_merge
+target_plugin_type: layer_selector
+key_mechanism: Recalibrated backward expert ordering and verifier-protected joint
+  distillation to adapt a pretrained MoE into a strictly nested family of intact-expert
+  sub-models across memory budgets.
+feasibility_24gb_vram: 0.85
+replication_priority: HIGH
+proposed_plugin_name: nested_moe_selector
+replication_status: QUEUED
+linked_hypothesis_id: HYP-LIT-2612_37744
+viability_gate:
+  invariance_test_spec: expert_routing_mask @ hidden_states == expected_nested_subset_outputs
+    at FP16 before quantization
+  target_runtime: vLLM / Marlin
+  compute_budget_minutes: 120.0
+  is_viable: true
+  notes: Fits well within 24GB VRAM using gradient checkpointing and selective sub-model
+    distillation.
+summary: Presents Nested-MoE, a lightweight two-stage framework adapting a pretrained
+  MoE into a strictly nested family of intact-expert sub-models across memory budgets
+  using recalibrated backward expert ordering and verifier-protected joint distillation.

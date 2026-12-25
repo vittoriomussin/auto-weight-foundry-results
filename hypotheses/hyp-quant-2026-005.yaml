@@ -1,0 +1,55 @@
+hypothesis_id: HYP-QUANT-2026-005
+title: GGUF Q4_K_M Reduces KL Divergence and Improves Canary Retention Over AWQ W4A16
+  Under Identical Layer Protection
+domain: quantization
+tier: config_only
+claim: Replacing AWQ_W4A16 with GGUF_Q4_K_M block-wise asymmetric k-quantization under
+  identical knapsack_skill_alpha layer protection and identity transforms reduces
+  KL divergence vs FP16 to <= 0.08 and improves canary pass rate by at least 0.10
+  across llama and qwen2 families.
+null_hypothesis: GGUF_Q4_K_M produces equal or worse KL divergence vs FP16 and fails
+  to improve canary pass rate by at least 0.10 compared to AWQ_W4A16 when layer selection
+  and weight transforms are held constant.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: le
+  threshold: 0.08
+  description: Treatment GGUF_Q4_K_M must achieve KL divergence vs FP16 <= 0.08.
+- metric: canary_pass_rate
+  comparator: treatment_better_by_at_least
+  threshold: 0.1
+  description: Treatment GGUF_Q4_K_M canary pass rate must exceed AWQ_W4A16 control
+    by at least 0.10.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 1.0
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Baseline AWQ_W4A16 quantization with knapsack_skill_alpha selector and identity
+    weight transform.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 1.0
+  quant_method: GGUF_Q4_K_M
+  extra_keep_8bit_layers: []
+  notes: Ceteris paribus swap of quant_method from AWQ_W4A16 to GGUF_Q4_K_M.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: RUNNING
+experimental_plugin_name: null
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-25T17:51:04.307849+00:00'
+updated_at: '2026-12-25T17:51:24.882675+00:00'

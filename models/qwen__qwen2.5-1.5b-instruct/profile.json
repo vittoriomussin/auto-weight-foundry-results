@@ -7,7 +7,7 @@
   "param_count_b": 1.5437,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-21T15:21:04.209610+00:00",
+  "timestamp": "2026-12-23T17:18:55.996310+00:00",
   "spectral_path": "knowledge_base/models/qwen__qwen2.5-1.5b-instruct/spectral.json",
   "skill_map_path": "knowledge_base/models/qwen__qwen2.5-1.5b-instruct/skill_localization.json",
   "causal_patching_path": "knowledge_base/models/qwen__qwen2.5-1.5b-instruct/causal_patching.json",
@@ -38,21 +38,13 @@
   ],
   "causal_critical_layers": [
     "model.layers.0",
-    "model.layers.1",
-    "model.layers.2",
-    "model.layers.3",
-    "model.layers.4",
-    "model.layers.5",
-    "model.layers.6",
-    "model.layers.7",
-    "model.layers.8",
-    "model.layers.9",
-    "model.layers.10",
-    "model.layers.11"
+    "model.layers.22"
   ],
-  "localization_causal_alignment": -0.0909,
+  "localization_causal_alignment": 0.2517,
   "baseline_quant_exp_id": "qwen__qwen2.5-1.5b-instruct_20261221_131232_iter2",
   "baseline_quant_promoted": false,
   "baseline_kl": 0.34161,
-  "baseline_vram_gb": 1.5445
+  "baseline_vram_gb": 1.5445,
+  "fp16_canary_pass_rate": null,
+  "fp16_json_compliance": null
 }

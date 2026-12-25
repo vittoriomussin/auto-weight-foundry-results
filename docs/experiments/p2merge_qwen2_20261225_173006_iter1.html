@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Experiment p2merge_qwen2_20261225_173006_iter1 — Auto-Weight-Foundry</title>
+  <style>
+:root {
+  --bg: #0f172a; --card: #1e293b; --border: #334155;
+  --fg: #f1f5f9; --muted: #94a3b8;
+  --primary: #38bdf8; --ok: #4ade80; --warn: #fbbf24; --err: #f87171;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 48px; }
+h1, h2, h3 { margin: 0 0 10px; font-weight: 700; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 16px 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.kpi { font-size: 1.7rem; font-weight: 700; color: var(--primary); }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); }
+.ok { color: var(--ok); border-color: var(--ok); }
+.warn { color: var(--warn); border-color: var(--warn); }
+.err { color: var(--err); border-color: var(--err); }
+.pri { color: var(--primary); border-color: var(--primary); }
+code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1220; padding: 2px 5px; border-radius: 4px; }
+.scroll-x { overflow-x: auto; }
+.chart-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 8px; }
+.chart-btn { background: #0f172a; color: var(--fg); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; }
+.chart-btn:hover { border-color: var(--primary); color: var(--primary); }
+.chart-btn.active { background: #0c4a6e; border-color: var(--primary); color: #e0f2fe; }
+.chart-wrap { position: relative; user-select: none; }
+.chart-tip { position: absolute; pointer-events: none; display: none; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--primary); border-radius: 8px; padding: 8px 10px; font-size: 0.8rem; max-width: 320px; z-index: 20; box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+.hm-table th, .hm-table td { padding: 4px 6px; font-size: 0.78rem; text-align: center; border: 1px solid #1e293b; }
+.hm-table th:first-child, .hm-table td:first-child { text-align: left; font-family: ui-monospace, monospace; background: #0f172a; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="../index.html">← Back to Global Foundry Dashboard</a></p>
+    <h1>Experiment Deep Dive: <code>p2merge_qwen2_20261225_173006_iter1</code></h1>
+
+    <div class="card">
+      <h2>Intermediate Step Timeline (5 steps)</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>Iter</th><th>Step</th><th>Status</th><th>Duration</th><th>SHA</th><th>Key Metrics</th><th>Summary</th></tr></thead>
+          <tbody><tr><td>1</td><td><code>03_ortho_plan</code></td><td><span class="badge ok">ok</span></td><td>55.57s</td><td><code>92bfcbe</code></td><td>overall_conflict_score=0.2237, mean_sign_conflict_rate=0.3085, mean_subspace_interference=0.1803, recommended_density=0.55, skill_complementarity_score=0.5119</td><td>Task-Vector ortho (168 matrices): conflict=0.2237, rec=ties (density=0.55), skill_comp=0.5119.</td></tr>
+<tr><td>1</td><td><code>04_merge</code></td><td><span class="badge ok">ok</span></td><td>53.55s</td><td><code>e2bea33</code></td><td>default_density=0.7, slice_count=6.0</td><td>Merged via method=ties, operator=ties, density=0.7, slices=6, storage=cloudflare_r2.</td></tr>
+<tr><td>1</td><td><code>04b_post_merge_svd_audit</code></td><td><span class="badge ok">ok</span></td><td>21.43s</td><td><code>e2bea33</code></td><td>mean_alpha=2.7322, median_alpha=2.8386, pct_alpha_gt_6=0.0, pct_alpha_lt_2=31.55, recommended_keep_8bit_count=89.0</td><td>WeightWatcher ESD (post_merge): mean_alpha=2.7322, pct_gt_6=0.0%, traps=53.</td></tr>
+<tr><td>1</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>28.81s</td><td><code>e2bea33</code></td><td>kl_divergence_vs_fp16=8.36012, canary_pass_rate=0.0, json_schema_compliance=0.0, peak_vram_gb=0.9393, tokens_per_second=45.74</td><td>Fast eval (merge): KL=8.36012, canary=0.0 (fp16=0.875, ret=0.0), JSON=0.0 (ret=0.0), VRAM=0.9393GB.</td></tr>
+<tr><td>1</td><td><code>06_supervisor_decision</code></td><td><span class="badge ok">ok</span></td><td>5.48s</td><td><code>20fc80e</code></td><td>confidence=0.95, violations_count=0.0</td><td>Action=NEXT_MERGE_ITERATION (conf=0.95): The merge iteration 1 completed with high KL divergence (8.36) and zero canary pass rate because conflict score (0.2237) and moderate structural changes require denser or alternati</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Spectral Profile (WeightWatcher α per Layer)</h2>
+      <p class="muted">Mean α = <code>2.7322</code> · Protected recommended = <code>89</code></p><div class="scroll-x"><svg viewBox="0 0 640 180" style="width:100%;max-width:640px;height:auto"><rect x="20" y="131.9" width="8" height="28.1" fill="#f87171"><title>model.layers.0.self_attn.q_proj: alpha=1.603, stable_rank=6.827</title></rect><rect x="30" y="131.8" width="8" height="28.2" fill="#f87171"><title>model.layers.0.self_attn.k_proj: alpha=1.613, stable_rank=6.8211</title></rect><rect x="40" y="113.7" width="8" height="46.3" fill="#4ade80"><title>model.layers.0.self_attn.v_proj: alpha=2.6439, stable_rank=40.9348</title></rect><rect x="50" y="130.4" width="8" height="29.6" fill="#f87171"><title>model.layers.0.self_attn.o_proj: alpha=1.6914, stable_rank=29.7852</title></rect><rect x="60" y="106.7" width="8" height="53.3" fill="#4ade80"><title>model.layers.0.mlp.gate_proj: alpha=3.0484, stable_rank=69.7535</title></rect><rect x="70" y="96.6" width="8" height="63.4" fill="#4ade80"><title>model.layers.0.mlp.up_proj: alpha=3.622, stable_rank=351.7538</title></rect><rect x="80" y="95.5" width="8" height="64.5" fill="#4ade80"><title>model.layers.0.mlp.down_proj: alpha=3.6872, stable_rank=101.9877</title></rect><rect x="90" y="129.5" width="8" height="30.5" fill="#f87171"><title>model.layers.1.self_attn.q_proj: alpha=1.7413, stable_rank=33.1243</title></rect><rect x="100" y="115.7" width="8" height="44.3" fill="#4ade80"><title>model.layers.1.self_attn.k_proj: alpha=2.5318, stable_rank=36.099</title></rect><rect x="110" y="85.3" width="8" height="74.7" fill="#4ade80"><title>model.layers.1.self_attn.v_proj: alpha=4.2698, stable_rank=67.8741</title></rect><rect x="120" y="130.2" width="8" height="29.8" fill="#f87171"><title>model.layers.1.self_attn.o_proj: alpha=1.7039, stable_rank=53.1531</title></rect><rect x="130" y="106.4" width="8" height="53.6" fill="#4ade80"><title>model.layers.1.mlp.gate_proj: alpha=3.0623, stable_rank=82.6987</title></rect><rect x="140" y="95.4" width="8" height="64.6" fill="#4ade80"><title>model.layers.1.mlp.up_proj: alpha=3.6893, stable_rank=399.9376</title></rect><rect x="150" y="100.1" width="8" height="59.9" fill="#4ade80"><title>model.layers.1.mlp.down_proj: alpha=3.4232, stable_rank=124.5443</title></rect><rect x="160" y="129.9" width="8" height="30.1" fill="#f87171"><title>model.layers.2.self_attn.q_proj: alpha=1.7219, stable_rank=79.6587</title></rect><rect x="170" y="117.2" width="8" height="42.8" fill="#4ade80"><title>model.layers.2.self_attn.k_proj: alpha=2.4439, stable_rank=37.457</title></rect><rect x="180" y="91.4" width="8" height="68.6" fill="#4ade80"><title>model.layers.2.self_attn.v_proj: alpha=3.9197, stable_rank=58.1072</title></rect><rect x="190" y="129.8" width="8" height="30.2" fill="#f87171"><title>model.layers.2.self_attn.o_proj: alpha=1.7257, stable_rank=37.4109</title></rect><rect x="200" y="105.4" width="8" height="54.6" fill="#4ade80"><title>model.layers.2.mlp.gate_proj: alpha=3.1208, stable_rank=85.1585</title></rect><rect x="210" y="97.0" width="8" height="63.0" fill="#4ade80"><title>model.layers.2.mlp.up_proj: alpha=3.5974, stable_rank=57.2444</title></rect><rect x="220" y="102.5" width="8" height="57.5" fill="#4ade80"><title>model.layers.2.mlp.down_proj: alpha=3.2856, stable_rank=158.1857</title></rect><rect x="230" y="131.8" width="8" height="28.2" fill="#f87171"><title>model.layers.3.self_attn.q_proj: alpha=1.6137, stable_rank=67.6037</title></rect><rect x="240" y="111.4" width="8" height="48.6" fill="#4ade80"><title>model.layers.3.self_attn.k_proj: alpha=2.7743, stable_rank=28.1403</title></rect><rect x="250" y="82.8" width="8" height="77.2" fill="#4ade80"><title>model.layers.3.self_attn.v_proj: alpha=4.4089, stable_rank=60.0673</title></rect><rect x="260" y="130.4" width="8" height="29.6" fill="#f87171"><title>model.layers.3.self_attn.o_proj: alpha=1.6912, stable_rank=76.7194</title></rect><rect x="270" y="101.8" width="8" height="58.2" fill="#4ade80"><title>model.layers.3.mlp.gate_proj: alpha=3.3261, stable_rank=99.9847</title></rect><rect x="280" y="94.8" width="8" height="65.2" fill="#4ade80"><title>model.layers.3.mlp.up_proj: alpha=3.7252, stable_rank=283.6879</title></rect><rect x="290" y="104.8" width="8" height="55.2" fill="#4ade80"><title>model.layers.3.mlp.down_proj: alpha=3.1545, stable_rank=116.0111</title></rect><rect x="300" y="130.2" width="8" height="29.8" fill="#f87171"><title>model.layers.4.self_attn.q_proj: alpha=1.7024, stable_rank=4.0891</title></rect><rect x="310" y="118.1" width="8" height="41.9" fill="#4ade80"><title>model.layers.4.self_attn.k_proj: alpha=2.3956, stable_rank=30.741</title></rect><rect x="320" y="76.0" width="8" height="84.0" fill="#4ade80"><title>model.layers.4.self_attn.v_proj: alpha=4.798, stable_rank=70.7846</title></rect><rect x="330" y="130.8" width="8" height="29.2" fill="#f87171"><title>model.layers.4.self_attn.o_proj: alpha=1.6658, stable_rank=70.3785</title></rect><rect x="340" y="107.4" width="8" height="52.6" fill="#4ade80"><title>model.layers.4.mlp.gate_proj: alpha=3.0064, stable_rank=67.0217</title></rect><rect x="350" y="96.2" width="8" height="63.8" fill="#4ade80"><title>model.layers.4.mlp.up_proj: alpha=3.6474, stable_rank=233.2415</title></rect><rect x="360" y="102.8" width="8" height="57.2" fill="#4ade80"><title>model.layers.4.mlp.down_proj: alpha=3.267, stable_rank=66.6336</title></rect><rect x="370" y="130.7" width="8" height="29.3" fill="#f87171"><title>model.layers.5.self_attn.q_proj: alpha=1.6716, stable_rank=58.407</title></rect><rect x="380" y="121.9" width="8" height="38.1" fill="#fbbf24"><title>model.layers.5.self_attn.k_proj: alpha=2.1744, stable_rank=33.9738</title></rect><rect x="390" y="62.6" width="8" height="97.4" fill="#4ade80"><title>model.layers.5.self_attn.v_proj: alpha=5.5634, stable_rank=67.6325</title></rect><rect x="400" y="130.1" width="8" height="29.9" fill="#f87171"><title>model.layers.5.self_attn.o_proj: alpha=1.7103, stable_rank=57.7216</title></rect><rect x="410" y="110.6" width="8" height="49.4" fill="#4ade80"><title>model.layers.5.mlp.gate_proj: alpha=2.8218, stable_rank=42.7628</title></rect><rect x="420" y="97.8" width="8" height="62.2" fill="#4ade80"><title>model.layers.5.mlp.up_proj: alpha=3.5543, stable_rank=336.6319</title></rect><rect x="430" y="104.6" width="8" height="55.4" fill="#4ade80"><title>model.layers.5.mlp.down_proj: alpha=3.1682, stable_rank=92.3063</title></rect><rect x="440" y="130.9" width="8" height="29.1" fill="#f87171"><title>model.layers.6.self_attn.q_proj: alpha=1.661, stable_rank=49.1712</title></rect><rect x="450" y="115.2" width="8" height="44.8" fill="#4ade80"><title>model.layers.6.self_attn.k_proj: alpha=2.5599, stable_rank=39.4263</title></rect><rect x="460" y="92.3" width="8" height="67.7" fill="#4ade80"><title>model.layers.6.self_attn.v_proj: alpha=3.8663, stable_rank=54.7704</title></rect><rect x="470" y="130.6" width="8" height="29.4" fill="#f87171"><title>model.layers.6.self_attn.o_proj: alpha=1.6773, stable_rank=56.2626</title></rect><rect x="480" y="106.0" width="8" height="54.0" fill="#4ade80"><title>model.layers.6.mlp.gate_proj: alpha=3.0833, stable_rank=68.0915</title></rect><rect x="490" y="97.5" width="8" height="62.5" fill="#4ade80"><title>model.layers.6.mlp.up_proj: alpha=3.5719, stable_rank=291.1639</title></rect><rect x="500" y="106.0" width="8" height="54.0" fill="#4ade80"><title>model.layers.6.mlp.down_proj: alpha=3.086, stable_rank=139.0852</title></rect><rect x="510" y="130.1" width="8" height="29.9" fill="#f87171"><title>model.layers.7.self_attn.q_proj: alpha=1.7058, stable_rank=76.3127</title></rect><rect x="520" y="116.4" width="8" height="43.6" fill="#4ade80"><title>model.layers.7.self_attn.k_proj: alpha=2.4924, stable_rank=36.9189</title></rect><rect x="530" y="76.5" width="8" height="83.5" fill="#4ade80"><title>model.layers.7.self_attn.v_proj: alpha=4.7737, stable_rank=71.8378</title></rect><rect x="540" y="129.5" width="8" height="30.5" fill="#f87171"><title>model.layers.7.self_attn.o_proj: alpha=1.7457, stable_rank=115.0437</title></rect><rect x="550" y="106.7" width="8" height="53.3" fill="#4ade80"><title>model.layers.7.mlp.gate_proj: alpha=3.0456, stable_rank=62.9598</title></rect><rect x="560" y="97.1" width="8" height="62.9" fill="#4ade80"><title>model.layers.7.mlp.up_proj: alpha=3.5966, stable_rank=320.7692</title></rect><rect x="570" y="105.4" width="8" height="54.6" fill="#4ade80"><title>model.layers.7.mlp.down_proj: alpha=3.1219, stable_rank=118.7251</title></rect><rect x="580" y="130.0" width="8" height="30.0" fill="#f87171"><title>model.layers.8.self_attn.q_proj: alpha=1.7117, stable_rank=19.115</title></rect><rect x="590" y="117.1" width="8" height="42.9" fill="#4ade80"><title>model.layers.8.self_attn.k_proj: alpha=2.452, stable_rank=22.2751</title></rect><rect x="600" y="85.7" width="8" height="74.3" fill="#4ade80"><title>model.layers.8.self_attn.v_proj: alpha=4.2435, stable_rank=60.9094</title></rect><rect x="610" y="130.3" width="8" height="29.7" fill="#f87171"><title>model.layers.8.self_attn.o_proj: alpha=1.6962, stable_rank=94.2446</title></rect></svg></div>
+    </div>
+
+    <div class="card">
+      <h2>Skill Localization &amp; Super Weights</h2>
+      <p class="muted">No skill localization map attached.</p>
+    </div>
+  </div>
+</body>
+</html>

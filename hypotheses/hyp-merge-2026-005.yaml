@@ -1,0 +1,58 @@
+hypothesis_id: HYP-MERGE-2026-005
+title: DARE-TIES Stochastic Rescaling Preserves Higher Canary Pass Rate Than Standard
+  TIES at Moderate Pruning Density
+domain: layer_merge
+tier: config_only
+claim: At default_density=0.5 without post-merge quantization, dare_ties outperforms
+  standard ties by at least 0.10 in canary pass rate while maintaining post_merge_mean_alpha
+  >= 2.0 and KL divergence vs FP16 <= 0.15 across llama and qwen2 models.
+null_hypothesis: At default_density=0.5, dare_ties yields no significant improvement
+  (< 0.10) in canary pass rate over ties or degrades post_merge_mean_alpha below 2.0
+  or KL divergence above 0.15.
+falsification_criteria:
+- metric: canary_pass_rate
+  comparator: treatment_better_by_at_least
+  threshold: 0.1
+  description: DARE-TIES treatment must exceed TIES control canary pass rate by at
+    least 0.10.
+- metric: post_merge_mean_alpha
+  comparator: ge
+  threshold: 2.0
+  description: Post-merge HTSR mean alpha must remain in the safe power-law band (>=
+    2.0).
+- metric: kl_divergence_vs_fp16
+  comparator: le
+  threshold: 0.15
+  description: Merged model KL divergence vs base FP16 must remain <= 0.15.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: NONE
+  extra_keep_8bit_layers: []
+  notes: Standard TIES merge at 0.5 density with no quantization.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: dare_ties
+  merge_method: dare_ties
+  default_density: 0.5
+  quant_method: NONE
+  extra_keep_8bit_layers: []
+  notes: Ceteris paribus swap from ties to dare_ties at 0.5 density with no quantization.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: PROPOSED
+experimental_plugin_name: null
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-25T17:51:04.307849+00:00'
+updated_at: '2026-12-25T17:51:04.307849+00:00'

@@ -39,15 +39,15 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-23T05:33:41.696369+00:00`
+*Last synchronized:* `2026-12-25T17:57:07.344596+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 105 |
-| Profiled Models (Spectral / Skill Atlas) | 14 |
+| Validated Experiments | 119 |
+| Profiled Models (Spectral / Skill Atlas) | 15 |
 | Promoted Recipes | 4 |
 | Official Benchmark Model Cards | 0 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 5 / 0 / 2 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 10 / 0 / 2 |
 | Inconclusive / Superseded Hypotheses | 1 |
 
 ### Top Pareto Runs
@@ -74,6 +74,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `Qwen/Qwen2.5-0.5B-Instruct` | `qwen2` | 2.7403 | No | [`models/qwen__qwen2.5-0.5b-instruct/`](models/qwen__qwen2.5-0.5b-instruct/) |
 | `Qwen/Qwen2.5-1.5B` | `qwen2` | 2.7581 | No | [`models/qwen__qwen2.5-1.5b/`](models/qwen__qwen2.5-1.5b/) |
 | `Qwen/Qwen2.5-1.5B-Instruct` | `qwen2` | 2.7581 | No | [`models/qwen__qwen2.5-1.5b-instruct/`](models/qwen__qwen2.5-1.5b-instruct/) |
+| `Qwen/Qwen2.5-Coder-0.5B` | `qwen2` | 2.7070 | No | [`models/qwen__qwen2.5-coder-0.5b/`](models/qwen__qwen2.5-coder-0.5b/) |
 | `Qwen/Qwen2.5-Coder-0.5B-Instruct` | `qwen2` | 2.7052 | Yes | [`models/qwen__qwen2.5-coder-0.5b-instruct/`](models/qwen__qwen2.5-coder-0.5b-instruct/) |
 | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `qwen2` | 2.7587 | Yes | [`models/qwen__qwen2.5-coder-1.5b-instruct/`](models/qwen__qwen2.5-coder-1.5b-instruct/) |
 | `Qwen/Qwen2.5-Math-1.5B` | `qwen2` | 2.7626 | No | [`models/qwen__qwen2.5-math-1.5b/`](models/qwen__qwen2.5-math-1.5b/) |
@@ -90,8 +91,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 |---|---|---|
 | `HYP-LIT-2611_39201` | `Open` | Replicating NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill and Decoding (arXiv:2611.39201) as modular plugin `ne |
 | `HYP-LIT-2612_21533` | `Open` | Replicating Round the Sink, Not the Basis: Learned Sink Rounding for Low-Bit LLM Quantization (arXiv:2612.21533) as modular plugin `sink_rou |
+| `HYP-LIT-2612_26269` | `Open` | Replicating SP-LoRA: Functional Subspace Decomposition for Stable-Plastic LoRA-based Continual Learning (arxiv:2612.26269) as modular plugin |
+| `HYP-LIT-2612_30560` | `Open` | Replicating GRASP: Target-Aware Nullspace Selection via Generalized Rayleigh Quotients For Concept Erasure (arxiv:2612.30560) as modular plu |
 | `HYP-LIT-2612_30663` | `Open` | Replicating Gated Task Arithmetic: Controlling Task-Specific Input Information Flow in Model Merging (arXiv:2612.30663) as modular plugin `g |
+| `HYP-LIT-2612_37744` | `Open` | Replicating Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE (arxiv:2612.37744) as modular plugin `nested_m |
 | `HYP-MERGE-2026-004` | `Open` | Using subspace_projected_ties as the merge operator with density 0.7 yields a higher canary pass rate than standard ties when merging multip |
+| `HYP-MERGE-2026-005` | `Open` | At default_density=0.5 without post-merge quantization, dare_ties outperforms standard ties by at least 0.10 in canary pass rate while maint |
 | `HYP-QUANT-2026-001` | `Refuted` | Applying outlier_smooth weight transformation prior to AWQ_W4A16 quantization reduces KL divergence versus FP16 and improves canary pass rat |
 | `HYP-QUANT-2026-002` | `Inconclusive` | Applying outlier smoothing prior to AWQ W4A16 quantization significantly increases canary pass rate and json schema compliance compared to b |
 | `HYP-QUANT-2026-003` | `Refuted` | Using the super_weight_only layer selector with outlier smoothing prevents catastrophic KL divergence spikes compared to knapsack_skill_alph |

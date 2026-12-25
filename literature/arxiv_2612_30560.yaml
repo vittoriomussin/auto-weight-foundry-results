@@ -1,0 +1,31 @@
+arxiv_id: '2612.30560'
+title: 'GRASP: Target-Aware Nullspace Selection via Generalized Rayleigh Quotients
+  For Concept Erasure'
+authors:
+- Thanh-Hai Nguyen
+- Thinh-Phuc Nguyen
+- Trung-Nghia Le
+- Hieu Le
+published_date: '2026-12-18'
+url: http://arxiv.org/abs/2612.30560v1
+source: arxiv
+code_url: null
+citation_count: null
+domain: weight_manipulation
+target_plugin_type: weight_transform
+key_mechanism: Generalized Rayleigh quotient subspace projection (GRASP) for closed-form
+  target-aware nullspace selection and concept editing.
+feasibility_24gb_vram: 0.9
+replication_priority: HIGH
+proposed_plugin_name: grasp_transform
+replication_status: QUEUED
+linked_hypothesis_id: HYP-LIT-2612_30560
+viability_gate:
+  invariance_test_spec: W_edited x == W_base x orthogonal to erased concepts
+  target_runtime: transformers
+  compute_budget_minutes: 30.0
+  is_viable: true
+  notes: Closed-form editing fits easily within 24GB VRAM and addresses weight manipulation
+    needs.
+summary: Introduces GRASP, a training-free closed-form editor using generalized Rayleigh
+  quotients to select subspaces optimizing target-to-retain energy.
