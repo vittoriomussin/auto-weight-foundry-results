@@ -45,9 +45,9 @@ required_families:
 - qwen2
 - llama
 tested_families: []
-status: PROPOSED
+status: INCONCLUSIVE
 experimental_plugin_name: gated_task_arithmetic
 evidence_exp_ids: []
-verdict_summary: ''
+verdict_summary: 'Paused: Area 2 (Model Merging) deferred.'
 created_at: '2026-12-22T22:33:10.541959+00:00'
 updated_at: '2026-12-22T22:33:10.541959+00:00'
