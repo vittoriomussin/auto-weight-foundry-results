@@ -1,0 +1,60 @@
+hypothesis_id: HYP-QUANT-2026-009
+title: Empirical Fisher-Diagonal Knapsack Selection (fisher_diag_knapsack) Breaks
+  the AWQ W4A16 KL Floor Over Skill-Alpha Selection
+domain: quantization
+tier: experimental_plugin
+claim: Selecting 8-bit protected layers using empirical Fisher-diagonal Hessian sensitivity
+  (fisher_diag_knapsack) instead of knapsack_skill_alpha under AWQ_W4A16 with identity
+  transforms reduces kl_divergence_vs_fp16 by at least 0.05 and achieves kl_divergence_vs_fp16
+  <= 0.08 with canary_pass_rate >= 0.75 across llama and qwen2 families.
+null_hypothesis: fisher_diag_knapsack does not reduce kl_divergence_vs_fp16 by at
+  least 0.05 relative to knapsack_skill_alpha or fails to satisfy kl_divergence_vs_fp16
+  <= 0.08 and canary_pass_rate >= 0.75.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: treatment_better_by_at_least
+  threshold: 0.05
+  description: fisher_diag_knapsack must reduce kl_divergence_vs_fp16 by at least
+    0.05 compared to knapsack_skill_alpha.
+- metric: kl_divergence_vs_fp16
+  comparator: le
+  threshold: 0.08
+  description: Treatment must meet the strict deployment gate kl_divergence_vs_fp16
+    <= 0.08.
+- metric: canary_pass_rate
+  comparator: ge
+  threshold: 0.75
+  description: Treatment must retain canary_pass_rate >= 0.75.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Baseline AWQ_W4A16 using knapsack_skill_alpha and identity transforms.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: fisher_diag_knapsack
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Experimental AWQ_W4A16 using Fisher-diagonal second-order sensitivity knapsack
+    selection under identical budget.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: PROPOSED
+experimental_plugin_name: fisher_diag_knapsack
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-27T10:47:39.758649+00:00'
+updated_at: '2026-12-27T10:47:39.758649+00:00'

@@ -7,7 +7,7 @@
   "param_count_b": 1.1,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-27T10:29:33.690927+00:00",
+  "timestamp": "2026-12-27T10:46:35.628749+00:00",
   "spectral_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-chat-v1.0/spectral.json",
   "skill_map_path": "knowledge_base/models/tinyllama__tinyllama-1.1b-chat-v1.0/skill_localization.json",
   "causal_patching_path": null,

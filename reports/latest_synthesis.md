@@ -1,65 +1,69 @@
 # Auto-Weight-Foundry — Meta-Research Synthesis
 
-- **Generated At (UTC):** `2026-12-27T08:31:42.723425+00:00`
-- **Factory Git SHA:** `b43fe8d`
-- **Experiments Reviewed:** `158`
-- **Intermediate Trace Steps Inspected:** `510`
+- **Generated At (UTC):** `2026-12-27T10:48:11.652497+00:00`
+- **Factory Git SHA:** `a63d495`
+- **Experiments Reviewed:** `170`
+- **Intermediate Trace Steps Inspected:** `540`
 
 ## Executive Summary
-Across 158 experiments and 510 trace steps on 18 profiled models (only llama and qwen2 families), factory promotion rate stands at 3.16% (5 promoted, 29 aborted). All three research pillars face structural bottlenecks: (1) Interpretability shows weak mean localization-causal alignment (0.1268), negative alignment on math and early checkpoints (-0.5315 on Qwen2.5-Math-1.5B-Instruct), poor alignment from backward_atp on unsloth/Qwen2.5-1.5B-Instruct (0.0559), 3 models missing causal patching with anomalous 148-193 super weights, and zero causal-circuit-weighted selector runs; (2) Merging suffers a 62.9% abort rate under raw ties while subspace_projected_ties remains unused and sp_lora_merge is unimplemented; (3) Surgical Quantization under AWQ W4A16 hits a KL divergence floor (0.122-0.301) on Llama-3.2-1B-Instruct and Qwen2.5-1.5B-Instruct even after protecting 76-82% of layers in 8-bit and achieving 100% canary/JSON retention, alongside severe KL explosions (4.85-30.64) in several historical SHAs and super_weight_only runs.
+Across 170 logged experiments (540 trace steps) on 19 profiled models exclusively in the llama and qwen2 families, only 7 runs were promoted (4.1% promotion rate) while 30 aborted, with mean KL divergence heavily skewed by qwen2 outliers (mean KL 1.81705 vs llama 0.11235). Pillar 1 (Interpretability) is the primary upstream bottleneck: mean localization-to-causal alignment is only 0.1123 across 16 patched models, 3 models lack causal patching entirely with anomalous 148-193 super weight counts, and the newer backward_atp localizer yields near-zero or negative alignment (-0.1049 on Llama-3.2-3B-Instruct, 0.0559 on Qwen2.5-1.5B-Instruct). Pillar 2 (Merging) remains under-explored and fragile, with TIES suffering a 62.9% abort rate over 35 runs and subspace_projected_ties sitting unused despite sp_lora_merge being a high-priority plugin gap. Pillar 3 (Surgical Quantization) hits a persistent AWQ W4A16 KL floor (>0.08 gate) on Llama-3.2-1B-Instruct (0.12175), Llama-3.2-3B-Instruct (0.17004), and Qwen2.5-1.5B-Instruct (0.28452) even after protecting 90-150 layers in 8-bit, underscoring the need for Fisher-diagonal knapsack selection, MSE weight clipping, and GRASP nullspace transforms. All 10 pending backlog models are recent general base, instruct, or coding models under 7B and should be retained to break the llama/qwen2 monoculture.
 
 ## Factory Version Comparisons (`factory_git_sha`)
-- Promoted baseline SHAs (f71f9bb KL=0.04472 canary=0.75 VRAM=1.632GB; b2595c0 KL=0.05468 canary=0.0; ecab1b9 KL=0.06279 canary=0.75 VRAM=0.612GB; e731742 KL=0.06405 canary=0.625; 73fe9b8 KL=0.08622 canary=0.625) outperformed all subsequent runs, though b2595c0 slipped through promotion with 0.0 canary.
-- Catastrophic regression SHAs (9654b79 KL=30.64146, 7d9a525 KL=23.37887, 172c2c6/d354ecd KL=15.16615, 4ab6036 KL=14.80087, 615eb43 KL=13.41326, e61b806 KL=10.40094, cdfdcef/de4818f KL=9.69539, e2bea33 KL=8.36012) and the super_weight_only cluster (48e905f..f4baf56, KL=4.85-4.99, canary=0.0) explain nearly all of qwen2 mean KL inflation.
-- unsloth/Llama-3.2-1B-Instruct progression (7a7180e->5dd5c37->688277e->d1334ac->45f2d04/0dccf68): enabling outlier_smooth at 5dd5c37 and scaling protected layers 68->92 reduced KL monotonically (0.21868->0.12175) with 100% canary/JSON retention, failing only the strict 0.08 KL gate.
-- unsloth/Qwen2.5-1.5B-Instruct progression (18b03d5->59c5786->27f27da->ac0fec1->4b6724b/fe38962): using backward_atp (d7148e9, alignment=0.0559) and scaling protected layers 115->150 lowered KL from 0.42407 to 0.28452 at iter4 (ac0fec1) before regressing to 0.30139 at iter5 (4b6724b), while introducing an estimated_vram_gb=0.0 bug under cloudflare_r2.
-- 3B-scale cluster (4025339, 5f5cfca, 5f70541, 761c107, 830218a, 9907457): all consumed ~5.94 GB VRAM with strong canary scores (0.75-0.875) but stalled at KL 0.4325-0.53324, confirming AWQ W4A16 scaling limits without MSE weight clipping or GRASP.
+- Promoted revisions f71f9bb (KL=0.04472, canary=0.75, 1.632GB), b2595c0 (KL=0.05468, canary=0.0, 1.508GB), 6aeaac2 (KL=0.05789, canary=0.25, 2.093GB), 617ab26 (KL=0.06177, canary=0.5, 2.094GB), ecab1b9 (KL=0.06279, canary=0.75, 0.612GB), e731742 (KL=0.06405, canary=0.625, 0.526GB), and 73fe9b8 (KL=0.08622, canary=0.625, 0.704GB) demonstrate that outlier_smooth plus knapsack_skill_alpha can meet or approach the 0.08 KL gate on smaller/older models.
+- Catastrophic regression revisions 9654b79 (KL=30.64146), 7d9a525 (KL=23.37887), 172c2c6/d354ecd (KL=15.16615), 4ab6036 (KL=14.80087), 615eb43 (KL=13.41326), e61b806 (KL=10.40094), cdfdcef/de4818f (KL=9.69539), and e2bea33 (KL=8.36012) suffered complete model collapse (0.0 canary).
+- Recent localizer/R2 revisions 3e02471/d7148e9 improved 01b_skill_localization throughput by >10x (13-40s vs 419-686s) via backward_atp, but localization_causal_alignment dropped sharply (-0.1049 and 0.0559 vs 0.37-0.50 with wanda_forward) and 05_surgical_quant SHAs d307967..fdd32b3 and 18b03d5..fe38962 logged estimated_vram_gb=0.0 while failing the 0.08 KL gate across all 5 iterations.
 
 ## Cross-Experiment Findings
-### [INTERPRETABILITY] Weak and Uncalibrated Skill Localization Limits Downstream Knapsack Protection
-- **Insight:** Mean localization-causal alignment across 15 patched models is only 0.1268, with severe negative correlations on Qwen2.5-Math-1.5B-Instruct (-0.5315), Qwen2.5-Math-1.5B (-0.4336), and TinyLlama-step-50K (-0.3077). Switching 01b_skill_localization to backward_atp cut runtime to 40.2s on unsloth/Qwen2.5-1.5B-Instruct but yielded 0.0559 alignment across only 7 patched skills. Meanwhile, Qwen2.5-0.5B (162), Qwen3-0.6B (193), and TinyLlama-1.1B-Chat-v1.0 (148) exhibit 10x super-weight inflation and null causal patching, and HYP-SKILL-2026-001 (causal-circuit-weighted selection) remains untested.
-- **Recommended Action:** Calibrate per-architecture super-weight outlier thresholds, enforce 8-skill 01c_causal_patching on all models, implement causal_circuit_knapsack selector combining 01c causal recovery with HTSR alpha, and fix technique_usage_matrix tracking for wanda_forward and backward_atp.
-- **Expected Impact:** Raise mean localization_causal_alignment above 0.40 and improve KL-per-protected-layer efficiency by 30-50% without bloating keep_8bit_count.
-- **Evidence IDs:** `unsloth__qwen2.5-1.5b-instru_20261226_231232_iter1, tinyllama__tinyllama-1.1b-in_20261223_020455_iter1, tinyllama__tinyllama-1.1b-st_20261222_121940_iter1, unsloth__llama-3.2-1b-instru_20261222_203059_iter1`
+### [INTERPRETABILITY] Weak and Negative Localization-to-Causal Alignment Undermines Downstream Protection
+- **Insight:** Mean localization-causal Spearman alignment across 16 models is 0.1123, with severe negative correlations on math specialists (Qwen2.5-Math-1.5B at -0.4336, Qwen2.5-Math-1.5B-Instruct at -0.5315) and checkpoints (TinyLlama-step-50K at -0.3077). Although backward_atp cut 01b runtime from 419-686s to 13-40s, its alignment degraded to -0.1049 on Llama-3.2-3B-Instruct and 0.0559 on Qwen2.5-1.5B-Instruct while patching only 7 of 8 localized skills, whereas wanda_forward reached 0.4965 on Llama-3.2-1B-Instruct and 0.4755 on Qwen2.5-Coder-0.5B.
+- **Recommended Action:** Audit backward_atp gradient/hook scaling and missing 8th skill in 01c_causal_patching; combine Wanda saliency with empirical Fisher-diagonal sensitivity and causal-circuit weights (HYP-SKILL-2026-001) instead of relying on uncalibrated forward or backward scores alone.
+- **Expected Impact:** Raise mean_localization_causal_alignment above 0.45 and prevent knapsack_skill_alpha from misallocating 8-bit protection budgets to non-causal layers.
+- **Evidence IDs:** `unsloth__llama-3.2-3b-instru_20261227_094601_iter1, unsloth__qwen2.5-1.5b-instru_20261226_231232_iter1, tinyllama__tinyllama-1.1b-st_20261222_121940_iter1, tinyllama__tinyllama-1.1b-in_20261223_020455_iter1`
 
-### [MERGE] Raw TIES Merging Exhibits 62.9% Abort Rate While Subspace Operators Remain Idle
-- **Insight:** TIES merging accounts for 35 matrix runs with a 62.9% abort rate, whereas dare_ties had 0% aborts across 2 runs and subspace_projected_ties has 0 runs despite being registered. Pre-quant merge evaluations (e.g., tinyllama-1.1b-ch iter1 and SHAs bd647ef, 93d573e, b50f469) already exhibit low canary pass rates (0.0833-0.3333) and 0.0 JSON compliance before quantization, indicating severe subspace interference from raw weight-space arithmetic and lack of sp_lora_merge.
-- **Recommended Action:** Deprioritize raw ties in favor of activating subspace_projected_ties and implementing the HIGH-priority sp_lora_merge plugin with pre-merge orthogonality and ESD alpha diagnostics.
-- **Expected Impact:** Reduce merge-stage abort rate from 62.9% to under 20% and preserve baseline canary/JSON compliance prior to quantization.
-- **Evidence IDs:** `tinyllama__tinyllama-1.1b-ch_20261221_112005_iter1`
+### [INTERPRETABILITY] Super Weight Detection Spikes and Missing Causal Patching on Three Models
+- **Insight:** Three of 19 profiled models (Qwen2.5-0.5B, Qwen3-0.6B, TinyLlama-1.1B-Chat-v1.0) have causal_critical_count=0, null localization_causal_alignment, and 148-193 detected super weights compared to 9-20 across all other 16 models. Meanwhile, super_weight_only selection was falsified with 4.92335 mean KL and 0.0 canary pass rate.
+- **Recommended Action:** Fix super-weight outlier thresholding (use relative per-layer z-score/kurtosis spike detection instead of an unnormalized threshold), backfill 01c_causal_patching for the 3 missing models, and deprecate super_weight_only selector.
+- **Expected Impact:** Eliminate false-positive super weight inflation and ensure complete interpretability coverage across all profiled models.
+- **Evidence IDs:** `Qwen/Qwen2.5-0.5B, Qwen/Qwen3-0.6B, TinyLlama/TinyLlama-1.1B-Chat-v1.0, tinyllama__tinyllama-1.1b-chat-v_p1quant_iter3`
 
-### [QUANTIZATION] AWQ W4A16 Hits a KL Divergence Floor Despite 76-82% Layer Protection and 100% Canary Retention
-- **Insight:** Both unsloth/Llama-3.2-1B-Instruct and unsloth/Qwen2.5-1.5B-Instruct achieved 1.0 canary retention and 1.0 JSON schema retention under AWQ W4A16 with outlier_smooth, yet aborted at iteration 5 because KL stalled at 0.12175 (92/112 layers in 8-bit) and 0.30139 (150/196 layers in 8-bit). Adding layers beyond ~65% yielded diminishing or negative KL returns (0.28452 to 0.30139 on iter4->iter5). Transform plugins mse_weight_clip (HYP-WEIGHT-2026-001), grasp_transform (HYP-LIT-2612_30560), and NVFP4 (HYP-QUANT-2026-007) remain unimplemented.
-- **Recommended Action:** Implement mse_weight_clip, grasp_transform, and NVFP4 quantization/transform plugins, cap keep_8bit_count at 50% of layers, and pivot transforms instead of monotonically expanding 8-bit protection past iteration 2.
-- **Expected Impact:** Break the AWQ KL divergence floor below 0.08 while reducing memory footprint by keeping more layers in 4-bit.
-- **Evidence IDs:** `unsloth__llama-3.2-1b-instruct_p1quant_iter1, unsloth__llama-3.2-1b-instruct_p1quant_iter5, unsloth__qwen2.5-1.5b-instruct_p1quant_iter1, unsloth__qwen2.5-1.5b-instruct_p1quant_iter5`
+### [QUANTIZATION] AWQ W4A16 Hits a Persistent KL Floor Above 0.08 Despite Massive 8-Bit Layer Protection
+- **Insight:** Recent instruct runs achieved 100% canary and JSON retention relative to FP16 but repeatedly aborted at MAX_ITERATIONS=5 due to KL divergence exceeding 0.08: Llama-3.2-1B-Instruct stalled at KL=0.12175 (92 protected layers), Llama-3.2-3B-Instruct stalled at KL=0.17212 (90 protected layers), and Qwen2.5-1.5B-Instruct stalled at KL=0.30139 (150 of 196 layers protected). Simply expanding keep_8bit_count via knapsack_skill_alpha exhibits diminishing returns because quantization error in unclipped/untransformed 4-bit layers and vocabulary/output projections dominates KL.
+- **Recommended Action:** Implement and evaluate HYP-WEIGHT-2026-001 (per-channel mse_weight_clip), HYP-QUANT-2026-009 (fisher_diag_knapsack), HYP-QUANT-2026-008 (8-bit vocab/lm_head projection protection), and grasp_transform (HYP-LIT-2612_30560) before escalating keep_8bit_count beyond 50% of layers.
+- **Expected Impact:** Break the 0.12-0.30 KL floor on Llama-3.2 and Qwen2.5 Instruct models while keeping keep_8bit_count below 40% for higher compression.
+- **Evidence IDs:** `unsloth__llama-3.2-1b-instruct_p1quant_iter5, unsloth__llama-3.2-3b-instruct_p1quant_iter5, unsloth__qwen2.5-1.5b-instruct_p1quant_iter5`
 
-### [REGRESSION] Catastrophic KL Explosions (4.85-30.64) and Falsified super_weight_only Degrade Qwen2 Averages
-- **Insight:** Twelve SHAs (9654b79 at 30.64, 7d9a525 at 23.38, 172c2c6 and d354ecd at 15.17, 4ab6036 at 14.80, 615eb43 at 13.41, e61b806 at 10.40, cdfdcef and de4818f at 9.70, e2bea33 at 8.36, 55331bf at 5.16) plus an 11-SHA cluster at KL 4.85-4.99 (including super_weight_only at mean KL 4.92335) produced 0.0 canary pass rates, pulling qwen2 mean KL to 1.81705 across 132 runs versus 0.10653 for llama.
-- **Recommended Action:** Deprecate super_weight_only immediately, add an automated numerical sanity check on quantized weights/scales before 05b_fast_eval, and enforce single-step abort without retry whenever KL exceeds 2.0.
-- **Expected Impact:** Eliminate wasted evaluation cycles on broken quant configurations and prevent corrupted runs from skewing family-level metrics.
-- **Evidence IDs:** `tinyllama__tinyllama-1.1b-step-5_p1quant_iter2, tinyllama__tinyllama-1.1b-interm_p1quant_iter2`
+### [MERGE] High TIES Merge Abort Rate and Unexercised Subspace Projection Operators
+- **Insight:** Across 35 TIES merge runs, the abort rate is 62.9% despite achieving a best KL of 0.03217 on llama, indicating severe sign/subspace interference and ESD alpha degradation across heterogeneous checkpoints. DARE-TIES was tested only twice (best KL 0.15134), subspace_projected_ties has 0 runs, and sp_lora_merge remains unimplemented.
+- **Recommended Action:** Implement sp_lora_merge as a transformers merge_operator plugin, activate subspace_projected_ties experiments comparing ESD alpha preservation and orthogonality against ties, and run cross-family merge baselines beyond llama and qwen2.
+- **Expected Impact:** Reduce merge abort rate from 62.9% below 25% while preserving ESD heavy-tail exponents (alpha between 2.0 and 4.0) and task-vector orthogonality.
+- **Evidence IDs:** `ties_aggregate_35_runs, dare_ties_aggregate_2_runs`
 
-### [EFFICIENCY] Telemetry Blind Spots Under R2 Storage and Multi-Iteration Budget Waste
-- **Insight:** When storage=cloudflare_r2 in 05_surgical_quant, estimated_vram_gb logs as 0.0 across all iterations while actual peak_vram_gb remains ~2.93 GB. Eval throughput varies 13x (2.07 tok/s / 808s on local Llama-3.2-1B-Instruct vs 27.18 tok/s / 36s on R2 Qwen2.5-1.5B-Instruct), and the supervisor repeatedly burns all 5 iterations (~35-45 min per model) on unreachable KL <= 0.08 targets despite flat KL slopes.
-- **Recommended Action:** Fix VRAM estimation for cloudflare_r2 artifacts, enforce early-stop or transform-switch rules when dKL < 0.02 between iterations, and standardize fast_eval batching/KV-cache settings to eliminate 2 tok/s bottlenecks.
-- **Expected Impact:** Cut average experiment wall-clock time by ~40% and restore accurate VRAM tracking for knapsack budget constraints.
-- **Evidence IDs:** `unsloth__qwen2.5-1.5b-instruct_p1quant_iter1, unsloth__qwen2.5-1.5b-instruct_p1quant_iter4, unsloth__llama-3.2-1b-instruct_p1quant_iter1`
+### [REGRESSION] Catastrophic KL Divergence Spikes in Historical Qwen2 Quantization Revisions
+- **Insight:** Several factory revisions produced catastrophic KL divergence (8.36 to 30.64) with 0.0 canary pass rate, inflating qwen2 mean KL to 1.81705 across 132 experiments. Additionally, alpha_only underperformed (best KL 0.30526, 50% abort) and early TinyLlama quant runs aborted with 0.0 canary even when KL was 0.03217-0.06266 (KL-canary decoupling on small base checkpoints).
+- **Recommended Action:** Add an automated pre-eval sanity check (logit NaN/Inf and perplexity bound) and enforce pre-quant weight_transform (outlier_smooth or grasp_transform) in the supervisor policy; calibrate canary prompts separately for non-instruct base models so 0.0 FP16 canary baselines do not trigger false failures.
+- **Expected Impact:** Prevent wasted evaluation cycles on collapsed 0-canary checkpoints and stabilize qwen2 mean KL below 0.25.
+- **Evidence IDs:** `sha:9654b79, sha:7d9a525, sha:172c2c6, sha:d354ecd, sha:4ab6036, sha:615eb43`
+
+### [EFFICIENCY] Cloudflare R2 Storage Zeroes Out Estimated VRAM Telemetry During Quantization
+- **Insight:** In all recent runs using storage=cloudflare_r2 (shas d307967 through fdd32b3 and 18b03d5 through fe38962), step 05_surgical_quant logged estimated_vram_gb=0.0, whereas 05b_fast_eval measured peak_vram_gb=6.10GB (Llama-3.2-3B) and 2.93GB (Qwen2.5-1.5B). Also, unsloth/Llama-3.2-1B duplicates NousResearch/Llama-3.2-1B and unsloth/gemma-3-1b-it is tagged as family gemma2 in backlog metadata.
+- **Recommended Action:** Fix VRAM estimation in 05_surgical_quant to compute tensor footprint from model state_dict metadata rather than local disk file size when storage=cloudflare_r2, and fix Gemma-3 family classification in auto-discovery.
+- **Expected Impact:** Restore accurate pre-eval VRAM budget enforcement for remote R2 artifacts and clean family-level analytics for Gemma-3.
+- **Evidence IDs:** `unsloth__llama-3.2-3b-instruct_p1quant_iter1, unsloth__qwen2.5-1.5b-instruct_p1quant_iter1`
 
 ## Recommended Improvements to the Foundry
 ### Code & Algorithmic Plugins
-- Implement causal_circuit_knapsack (HYP-SKILL-2026-001) in layer_selector to weight 01c_causal_patching circuit recovery scores directly alongside HTSR alpha and outlier sensitivity.
-- Fix 01b_skill_localization super-weight threshold calibration per architecture (eliminating 148-193 false-positive super weights on Qwen2.5-0.5B, Qwen3-0.6B, and TinyLlama-1.1B-Chat-v1.0) and log localizer plugin names (wanda_forward, backward_atp) into technique_usage_matrix.
-- Implement mse_weight_clip (HYP-WEIGHT-2026-001), grasp_transform (HYP-LIT-2612_30560), and NVFP4 / Round-the-Sink (HYP-QUANT-2026-007, HYP-LIT-2612_21533) plugins to break the AWQ KL divergence floor.
-- Implement sp_lora_merge (HIGH-priority gap) and wire pre-merge orthogonality + ESD alpha checks into merge_operator while deprecating super_weight_only in layer_selector.
-- Fix estimated_vram_gb=0.0 telemetry bug in 05_surgical_quant when storage=cloudflare_r2, and add a pre-eval NaN/scale sanity check + KL > 2.0 circuit breaker.
+- Fix backward_atp in 01b_skill_localization to normalize per-layer gradient magnitudes and ensure all 8 skills are included in 01c_causal_patching (currently skills_patched=7.0 vs skills_count=8.0), and implement hybrid Fisher-Wanda-Causal scoring.
+- Normalize Super Weight detection thresholds per-layer (median + k*MAD) and run missing 01c_causal_patching for Qwen/Qwen2.5-0.5B, Qwen/Qwen3-0.6B, and TinyLlama/TinyLlama-1.1B-Chat-v1.0.
+- Implement high-priority literature plugins: grasp_transform (weight_transform via target-aware nullspace selection), mse_weight_clip (per-channel MSE clipping), fisher_diag_knapsack (layer_selector), and sp_lora_merge (merge_operator).
+- Fix estimated_vram_gb=0.0 bug in 05_surgical_quant when storage=cloudflare_r2 by computing parameter byte sizes directly from quantized tensor shapes/dtypes.
+- Fix model family mapping in auto-discovery so unsloth/gemma-3-1b-it is registered under gemma3 rather than gemma2.
 
 ### Policies & Declarative Config (`config/foundry.yaml`)
-- Update policy_quant.md: enforce a maximum keep_8bit_count cap of 50% of linear layers, add a minimum canary_pass_rate > 0.0 gate to block degenerate promotions like b2595c0, and introduce a dual-metric relaxation (KL <= 0.15 when canary_retention >= 0.95 and json_retention >= 0.95) for instruct models until mse_weight_clip/NVFP4 ship.
-- Update policy_quant.md: trigger automatic transform/method pivot (e.g., to mse_weight_clip or grasp_transform) or early abort if dKL improvement is < 0.02 between consecutive iterations instead of exhausting all 5 iterations.
-- Update policy_interp.md: mandate 8-skill 01c_causal_patching completion on every profiled model and require localization_causal_alignment >= 0.30 before permitting skill maps to dominate knapsack selection (falling back to HTSR alpha + direct causal patching when alignment < 0.20).
-- Update policy_merge.md: switch default merge_operator from raw ties to subspace_projected_ties or dare_ties, and require pre-merge canary/JSON fast-eval gating before launching 05_surgical_quant.
-- Update policy_backlog.md: prune superseded SmolLM2 models in favor of SmolLM3 and prioritize cross-family expansion into smollm, gemma2/gemma3, phi3/phi4, and qwen3.
+- Deprecate super_weight_only and alpha_only layer selectors in supervisor policy; require knapsack_skill_alpha or fisher_diag_knapsack with mandatory outlier_smooth or grasp_transform.
+- Update Quantization Retry Policy to trigger weight_transform switches (outlier_smooth + mse_weight_clip or grasp_transform) and explicit 8-bit protection of embed_tokens/lm_head after iteration 2 if KL stays >0.12, rather than blindly expanding keep_8bit_count up to 150 layers.
+- Enforce a supervisor fast-fail rule on Merge experiments: schedule subspace_projected_ties or sp_lora_merge whenever ties aborts or pre-merge ESD pct_alpha_lt_2 exceeds 30%.
+- Require relative canary retention >=0.90 vs FP16 baseline (rather than raw canary pass rate) on base pre-trained checkpoints where FP16 canary pass rate is near 0.0.
+- Temporarily halt new llama/qwen2 backlog additions and prioritize non-llama/qwen2 architectures (gemma3, smollm3, phi4/phi3) to satisfy cross-family coverage.
 
 ### Priority Model Families to Discover Next
-`smollm (HuggingFaceTB/SmolLM3-3B, HuggingFaceTB/SmolLM3-3B-Base to break the llama/qwen2 monoculture with a modern 3B architecture).`, `gemma2 / gemma3 (unsloth/gemma-3-1b-it to test RMSNorm and gated-MLP super-weight/KL behavior on a recent 1B instruct model).`, `phi3 / phi4 (microsoft/Phi-4-mini-instruct to evaluate fused QKV/gate-up projections under surgical quantization and causal patching).`, `qwen3 (Qwen/Qwen3-0.6B-Base, Qwen/Qwen3-1.7B, Qwen/Qwen3-1.7B-Base to complete Qwen3 base/instruct coverage and test super-weight calibration).`, `llama 3B scale (unsloth/Llama-3.2-3B-Instruct to pair with Qwen2.5-Coder-3B-Instruct and SmolLM3-3B for 3B-class VRAM/KL scaling laws).`
+`gemma3`, `smollm3`, `phi3`, `qwen3`
