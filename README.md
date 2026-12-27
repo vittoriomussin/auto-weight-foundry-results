@@ -39,15 +39,15 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-27T18:52:56.964691+00:00`
+*Last synchronized:* `2026-12-27T19:27:16.236390+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 4 |
+| Validated Experiments | 8 |
 | Profiled Models (Spectral / Skill Atlas) | 21 |
 | Promoted Recipes | 8 |
 | Official Benchmark Model Cards | 2 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 9 / 0 / 0 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 9 / 0 / 1 |
 | Inconclusive / Superseded Hypotheses | 13 |
 
 ### Top Pareto Runs
@@ -55,7 +55,9 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | Experiment | Model | Stage | Method | KL vs FP16 | Canary | JSON | Peak VRAM (GB) | Outcome |
 |---|---|---|---|---:|---:|---:|---:|---|
 | `unsloth__llama-3.2-3b-instruct_p1quant_iter1` | `unsloth/Llama-3.2-3B-Instruct` | `quant` | `AWQ_W4A16` | 0.2122 | 75.00% | 60.00% | 6.18 | `ABORTED` |
+| `hyp-quant-2026-007_qwen__qwen2.5-0.5b-i_control_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.4254 | 50.00% | 60.00% | 0.95 | `ABORTED` |
 | `qwen__qwen2.5-3b-instruct_p1quant_iter1` | `Qwen/Qwen2.5-3B-Instruct` | `quant` | `AWQ_W4A16` | 0.4936 | 87.50% | 100.00% | 6.04 | `ABORTED` |
+| `hyp-quant-2026-007_qwen__qwen2.5-0.5b-i_treatment_iter1` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `NVFP4` | 0.6120 | 37.50% | 60.00% | 1.05 | `ABORTED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
