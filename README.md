@@ -39,15 +39,15 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-26T19:25:01.567204+00:00`
+*Last synchronized:* `2026-12-27T06:55:30.754092+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 131 |
-| Profiled Models (Spectral / Skill Atlas) | 15 |
+| Validated Experiments | 143 |
+| Profiled Models (Spectral / Skill Atlas) | 17 |
 | Promoted Recipes | 5 |
 | Official Benchmark Model Cards | 0 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 4 / 0 / 3 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 7 / 0 / 3 |
 | Inconclusive / Superseded Hypotheses | 6 |
 
 ### Top Pareto Runs
@@ -78,12 +78,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `Qwen/Qwen2.5-Coder-0.5B-Instruct` | `qwen2` | 2.7052 | Yes | [`models/qwen__qwen2.5-coder-0.5b-instruct/`](models/qwen__qwen2.5-coder-0.5b-instruct/) |
 | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `qwen2` | 2.7587 | Yes | [`models/qwen__qwen2.5-coder-1.5b-instruct/`](models/qwen__qwen2.5-coder-1.5b-instruct/) |
 | `Qwen/Qwen2.5-Math-1.5B` | `qwen2` | 2.7626 | No | [`models/qwen__qwen2.5-math-1.5b/`](models/qwen__qwen2.5-math-1.5b/) |
+| `Qwen/Qwen2.5-Math-1.5B-Instruct` | `qwen2` | 2.7596 | No | [`models/qwen__qwen2.5-math-1.5b-instruct/`](models/qwen__qwen2.5-math-1.5b-instruct/) |
 | `Qwen/Qwen3-0.6B` | `qwen2` | 2.2469 | No | [`models/qwen__qwen3-0.6b/`](models/qwen__qwen3-0.6b/) |
 | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `llama` | 2.4943 | No | [`models/tinyllama__tinyllama-1.1b-chat-v1.0/`](models/tinyllama__tinyllama-1.1b-chat-v1.0/) |
 | `TinyLlama/TinyLlama-1.1B-intermediate-step-1195k-token-2.5T` | `llama` | 2.4952 | No | [`models/tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t/`](models/tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t/) |
 | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `llama` | 2.4936 | No | [`models/tinyllama__tinyllama-1.1b-intermediate-step-1431k-3t/`](models/tinyllama__tinyllama-1.1b-intermediate-step-1431k-3t/) |
 | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `llama` | 2.4084 | No | [`models/tinyllama__tinyllama-1.1b-step-50k-105b/`](models/tinyllama__tinyllama-1.1b-step-50k-105b/) |
-| `unsloth/Llama-3.2-1B-Instruct` | `llama` | 2.4240 | No | [`models/unsloth__llama-3.2-1b-instruct/`](models/unsloth__llama-3.2-1b-instruct/) |
 
 ### Popperian Hypotheses
 
