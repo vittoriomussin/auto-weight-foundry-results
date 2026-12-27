@@ -50,10 +50,16 @@ treatment_arm:
 required_families:
 - llama
 - qwen2
-tested_families: []
-status: RUNNING
+tested_families:
+- qwen2
+status: FALSIFIED
 experimental_plugin_name: null
-evidence_exp_ids: []
-verdict_summary: ''
+evidence_exp_ids:
+- hyp-quant-2026-013_qwen__qwen2.5-0.5b-i_control_iter2
+- hyp-quant-2026-013_qwen__qwen2.5-0.5b-i_treatment_iter2
+verdict_summary: 'Falsified on family=qwen2: kl_divergence_vs_fp16: control=0.17194,
+  treatment=0.18749, rule=treatment_better_by_at_least 0.02 -> FALSIFIED | canary_pass_rate:
+  control=0.62500, treatment=0.62500, rule=ge 0.625 -> PASS | json_schema_compliance:
+  control=0.80000, treatment=0.80000, rule=ge 0.6 -> PASS'
 created_at: '2026-12-27T19:40:00+00:00'
-updated_at: '2026-12-27T19:39:43.541159+00:00'
+updated_at: '2026-12-27T19:57:23.369989+00:00'

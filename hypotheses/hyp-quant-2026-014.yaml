@@ -1,0 +1,64 @@
+hypothesis_id: HYP-QUANT-2026-014
+title: GGUF_Q4_K_M Outperforms AWQ_W4A16 Under Identical Super-Weight-Only Protection
+  and Identity Transforms
+domain: quantization
+tier: config_only
+claim: Under super_weight_only 8-bit protection and identity weight transforms, replacing
+  AWQ_W4A16 with GGUF_Q4_K_M mixed-precision k-quants reduces kl_divergence_vs_fp16
+  by at least 0.03 and reduces peak_vram_gb by at least 0.50 GB while maintaining
+  canary_pass_rate >= 0.625 and json_schema_compliance >= 0.60 across llama and qwen2.
+null_hypothesis: GGUF_Q4_K_M does not improve kl_divergence_vs_fp16 by >= 0.03 or
+  peak_vram_gb by >= 0.50 GB relative to AWQ_W4A16 under super_weight_only and identity
+  transforms, or it violates the canary or JSON schema retention thresholds.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: treatment_better_by_at_least
+  threshold: 0.03
+  description: GGUF_Q4_K_M must reduce KL divergence vs FP16 by at least 0.03 compared
+    to AWQ_W4A16.
+- metric: peak_vram_gb
+  comparator: treatment_better_by_at_least
+  threshold: 0.5
+  description: GGUF_Q4_K_M must reduce peak VRAM by at least 0.50 GB compared to AWQ_W4A16.
+- metric: canary_pass_rate
+  comparator: ge
+  threshold: 0.625
+  description: Canary pass rate must remain at or above 0.625.
+- metric: json_schema_compliance
+  comparator: ge
+  threshold: 0.6
+  description: JSON schema compliance must remain at or above 0.60.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: super_weight_only
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.7
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Baseline AWQ_W4A16 quantization with super_weight_only 8-bit protection and
+    identity weight transform.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: super_weight_only
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.7
+  quant_method: GGUF_Q4_K_M
+  extra_keep_8bit_layers: []
+  notes: Isolates quant_method by switching to GGUF_Q4_K_M while holding selector
+    and transforms constant.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: RUNNING
+experimental_plugin_name: null
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-27T20:00:00+00:00'
+updated_at: '2026-12-27T19:57:50.424001+00:00'
