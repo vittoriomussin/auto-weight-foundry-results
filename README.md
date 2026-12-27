@@ -39,7 +39,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-27T10:49:33.021731+00:00`
+*Last synchronized:* `2026-12-27T10:54:43.989067+00:00`
 
 | Metric | Count |
 |---|---:|
