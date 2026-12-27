@@ -39,13 +39,13 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-27T08:33:06.366365+00:00`
+*Last synchronized:* `2026-12-27T10:38:31.917657+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 158 |
-| Profiled Models (Spectral / Skill Atlas) | 18 |
-| Promoted Recipes | 5 |
+| Validated Experiments | 167 |
+| Profiled Models (Spectral / Skill Atlas) | 19 |
+| Promoted Recipes | 6 |
 | Official Benchmark Model Cards | 0 |
 | Popperian Hypotheses (Open / Confirmed / Refuted) | 7 / 0 / 4 |
 | Inconclusive / Superseded Hypotheses | 6 |
@@ -56,6 +56,7 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 |---|---|---|---|---:|---:|---:|---:|---|
 | `qwen__qwen2.5-coder-1.5b-instruc_p1quant_iter2` | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0447 | 75.00% | 100.00% | 1.63 | `PROMOTED` |
 | `nousresearch__llama-3.2-1b_p1quant_iter4` | `NousResearch/Llama-3.2-1B` | `quant` | `AWQ_W4A16` | 0.0547 | 0.00% | 0.00% | 1.51 | `PROMOTED` |
+| `hyp-quant-2026-004_tinyllama__tinyllama_control_iter1` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.0579 | 25.00% | 40.00% | 2.09 | `PROMOTED` |
 | `qwen__qwen2.5-coder-0.5b-instruc_p1quant_iter2` | `Qwen/Qwen2.5-Coder-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0628 | 75.00% | 100.00% | 0.61 | `PROMOTED` |
 | `hyp-quant-2026-005_qwen__qwen2.5-0.5b-i_treatment_iter5` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.0640 | 62.50% | 80.00% | 0.53 | `PROMOTED` |
 | `hyp-quant-2026-001_qwen__qwen2.5-0.5b-i_control_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0862 | 62.50% | 100.00% | 0.70 | `PROMOTED` |
@@ -63,7 +64,6 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `tinyllama__tinyllama-1.1b-step-5_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0350 | 0.00% | 6.25% | 0.91 | `EVALUATED` |
 | `qwen__qwen2.5-coder-1.5b-instruc_p1quant_iter1` | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0579 | 75.00% | 100.00% | 1.57 | `EVALUATED` |
 | `tinyllama__tinyllama-1.1b-interm_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T` | `quant` | `AWQ_W4A16` | 0.0627 | 5.56% | 0.00% | 0.93 | `ABORTED` |
-| `nousresearch__llama-3.2-1b_p1quant_iter3` | `NousResearch/Llama-3.2-1B` | `quant` | `AWQ_W4A16` | 0.0627 | 0.00% | 0.00% | 1.46 | `EVALUATED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 

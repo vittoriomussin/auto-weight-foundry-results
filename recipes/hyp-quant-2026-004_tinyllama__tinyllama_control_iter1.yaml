@@ -1,0 +1,29 @@
+exp_id: hyp-quant-2026-004_tinyllama__tinyllama_control_iter1
+base_model: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+candidate_models:
+- TinyLlama/TinyLlama-1.1B-Chat-v1.0
+iteration: 1
+execution_mode: self_hosted
+experiment_kind: hypothesis_arm
+priority: 3
+stage: promote
+localizer_plugin: wanda_forward
+layer_selector_plugin: alpha_only
+weight_transform_plugins:
+- identity
+merge_operator_plugin: ties
+merge_method: ties
+default_density: 0.5
+model_weights: []
+merge_slices: []
+dtype: bfloat16
+quant_method: AWQ_W4A16
+keep_8bit_layers: []
+suspect_layers: []
+trigger_causal_patching: false
+target_vram_gb: 16.0
+hypothesis_id: HYP-QUANT-2026-004
+hypothesis_arm: control
+parent_exp_id: null
+notes: Model successfully meets all quantization quality and VRAM budgets on iteration
+  1 and is promoted.
