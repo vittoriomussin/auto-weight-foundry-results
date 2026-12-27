@@ -1,0 +1,62 @@
+hypothesis_id: HYP-WEIGHT-2026-002
+title: Spectral Trap Singular-Value Dampening (spectral_trap_dampening) Breaks the
+  AWQ W4A16 KL Floor
+domain: weight_manipulation
+tier: experimental_plugin
+claim: Applying SVD-based spectral dampening to rank-1 correlation-trap singular values
+  in layers with HTSR alpha < 2.0 prior to AWQ_W4A16 quantization compresses dynamic
+  range without rotating channels or shifting activation scales, reducing kl_divergence_vs_fp16
+  by at least 0.05 over identity while preserving canary_pass_rate >= 0.75.
+null_hypothesis: Dampening singular-value correlation traps prior to AWQ_W4A16 quantization
+  fails to reduce kl_divergence_vs_fp16 by at least 0.05 or degrades canary_pass_rate
+  below 0.75 relative to the identity transform.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: treatment_better_by_at_least
+  threshold: 0.05
+  description: spectral_trap_dampening must reduce kl_divergence_vs_fp16 by at least
+    0.05 relative to identity under AWQ_W4A16.
+- metric: kl_divergence_vs_fp16
+  comparator: le
+  threshold: 0.08
+  description: Treatment must achieve the strict quantization quality gate of kl_divergence_vs_fp16
+    <= 0.08.
+- metric: canary_pass_rate
+  comparator: ge
+  threshold: 0.75
+  description: Treatment must preserve canary_pass_rate >= 0.75 without outlier-smoothing
+    style collapse.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: AWQ_W4A16 with knapsack_skill_alpha and identity weight transform (no pre-quantization
+    spectral manipulation).
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - spectral_trap_dampening
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Identical AWQ_W4A16 and knapsack_skill_alpha setup with spectral_trap_dampening
+    applied exclusively to HTSR alpha < 2.0 layers.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: PROPOSED
+experimental_plugin_name: spectral_trap_dampening
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-27T13:43:43.786450+00:00'
+updated_at: '2026-12-27T13:43:43.786450+00:00'

@@ -39,15 +39,15 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-27T13:39:15.417970+00:00`
+*Last synchronized:* `2026-12-27T13:45:39.746945+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 182 |
+| Validated Experiments | 184 |
 | Profiled Models (Spectral / Skill Atlas) | 20 |
 | Promoted Recipes | 8 |
 | Official Benchmark Model Cards | 2 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 8 / 0 / 5 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 10 / 0 / 5 |
 | Inconclusive / Superseded Hypotheses | 6 |
 
 ### Top Pareto Runs

@@ -1,0 +1,65 @@
+hypothesis_id: HYP-QUANT-2026-010
+title: Explicit I/O and Early MLP Down-Proj 8-Bit Protection Eliminates Canary Loss
+  Under GGUF Q4_K_M
+domain: quantization
+tier: config_only
+claim: Augmenting alpha_only layer selection with explicit 8-bit protection of embedding,
+  lm_head, and early mlp.down_proj super-weight layers during GGUF_Q4_K_M quantization
+  improves canary_pass_rate by at least 0.10 while maintaining kl_divergence_vs_fp16
+  <= 0.08 across llama and qwen2.
+null_hypothesis: Explicitly protecting model.embed_tokens, lm_head, and early mlp.down_proj
+  layers in 8-bit under GGUF_Q4_K_M produces no significant improvement in canary_pass_rate
+  or kl_divergence_vs_fp16 over unaugmented alpha_only selection.
+falsification_criteria:
+- metric: canary_pass_rate
+  comparator: treatment_better_by_at_least
+  threshold: 0.1
+  description: Explicit 8-bit protection of I/O and early down_proj layers must improve
+    canary_pass_rate by at least 0.10 over alpha_only control.
+- metric: kl_divergence_vs_fp16
+  comparator: le
+  threshold: 0.08
+  description: Treatment must satisfy the strict kl_divergence_vs_fp16 <= 0.08 quality
+    gate.
+- metric: json_schema_compliance
+  comparator: ge
+  threshold: 0.8
+  description: Treatment must maintain structured JSON schema compliance >= 0.80.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: alpha_only
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: GGUF_Q4_K_M
+  extra_keep_8bit_layers: []
+  notes: Baseline GGUF_Q4_K_M with pure alpha_only layer selection and no extra 8-bit
+    protected layers.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: alpha_only
+  weight_transform_plugins:
+  - identity
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 0.5
+  quant_method: GGUF_Q4_K_M
+  extra_keep_8bit_layers:
+  - model.embed_tokens
+  - lm_head
+  - model.layers.0.mlp.down_proj
+  - model.layers.1.mlp.down_proj
+  notes: Identical GGUF_Q4_K_M and alpha_only config augmented solely via extra_keep_8bit_layers
+    for I/O and early down_proj super-weights.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: RUNNING
+experimental_plugin_name: null
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-27T13:43:43.786450+00:00'
+updated_at: '2026-12-27T13:44:15.688542+00:00'
