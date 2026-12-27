@@ -46,13 +46,16 @@ code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1
     <h1>Experiment Deep Dive: <code>qwen__qwen2.5-3b-instruct_p1quant_iter1</code></h1>
 
     <div class="card">
-      <h2>Intermediate Step Timeline (3 steps)</h2>
+      <h2>Intermediate Step Timeline (6 steps)</h2>
       <div class="scroll-x">
         <table>
           <thead><tr><th>Iter</th><th>Step</th><th>Status</th><th>Duration</th><th>SHA</th><th>Key Metrics</th><th>Summary</th></tr></thead>
           <tbody><tr><td>1</td><td><code>05_surgical_quant</code></td><td><span class="badge ok">ok</span></td><td>148.79s</td><td><code>4025339</code></td><td>keep_8bit_count=147.0, estimated_vram_gb=0.0</td><td>Quantized via AWQ_W4A16 (selector=knapsack_skill_alpha, protected=147, transforms=[&#x27;outlier_smooth&#x27;], storage=cloudflare_r2).</td></tr>
 <tr><td>1</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>47.33s</td><td><code>4025339</code></td><td>kl_divergence_vs_fp16=0.53324, canary_pass_rate=0.875, json_schema_compliance=1.0, peak_vram_gb=5.9576, tokens_per_second=20.87</td><td>Fast eval (quant): KL=0.53324, canary=0.875 (fp16=0.75, ret=1.0), JSON=1.0 (ret=1.0), VRAM=5.9576GB.</td></tr>
-<tr><td>1</td><td><code>06_supervisor_decision</code></td><td><span class="badge warn">warning</span></td><td>8.32s</td><td><code>c4b8ffe</code></td><td>confidence=0.95, violations_count=1.0</td><td>Action=RETRY_QUANT_WITH_PROTECTED_LAYERS (conf=0.95): Iteration 1 quant yielded KL divergence 0.5332, which exceeds the target threshold of &lt;= 0.08 while passing VRAM, JSON, and canary requirements. Following policy_quant.md and polic</td></tr></tbody>
+<tr><td>1</td><td><code>06_supervisor_decision</code></td><td><span class="badge warn">warning</span></td><td>8.32s</td><td><code>c4b8ffe</code></td><td>confidence=0.95, violations_count=1.0</td><td>Action=RETRY_QUANT_WITH_PROTECTED_LAYERS (conf=0.95): Iteration 1 quant yielded KL divergence 0.5332, which exceeds the target threshold of &lt;= 0.08 while passing VRAM, JSON, and canary requirements. Following policy_quant.md and polic</td></tr>
+<tr><td>1</td><td><code>05_surgical_quant</code></td><td><span class="badge ok">ok</span></td><td>196.27s</td><td><code>cb4149f</code></td><td>keep_8bit_count=147.0, estimated_vram_gb=0.0</td><td>Quantized via AWQ_W4A16 (selector=knapsack_skill_alpha, protected=147, transforms=[&#x27;outlier_smooth&#x27;], storage=cloudflare_r2).</td></tr>
+<tr><td>1</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>31.00s</td><td><code>cb4149f</code></td><td>kl_divergence_vs_fp16=0.49357, canary_pass_rate=0.875, json_schema_compliance=1.0, peak_vram_gb=6.0375, tokens_per_second=19.27</td><td>Fast eval (quant): KL=0.49357, canary=0.875 (fp16=0.75, ret=1.0), JSON=1.0 (ret=1.0), VRAM=6.0375GB.</td></tr>
+<tr><td>1</td><td><code>06_supervisor_decision</code></td><td><span class="badge warn">warning</span></td><td>7.76s</td><td><code>15d5ec7</code></td><td>confidence=0.95, violations_count=1.0</td><td>Action=ABORT_AND_ARCHIVE (conf=0.95): [GUARDRAIL OVERRIDE: est_bpw=7.50 &gt;= max_avg_bpw=5.00 (keep_8bit=147, kl=0.4936 &gt; 0.08) (HF lower=Q6_K, 7.24 bpw, 2.79 GB | upper=Q8_0, 8.52 bpw, 3.29 GB)] Refusing to expand 8-bit</td></tr></tbody>
         </table>
       </div>
     </div>

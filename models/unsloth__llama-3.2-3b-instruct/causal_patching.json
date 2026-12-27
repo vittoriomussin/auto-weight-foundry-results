@@ -1,9 +1,9 @@
 {
-  "exp_id": "unsloth__llama-3.2-3b-instru_20261227_094601_iter1",
+  "exp_id": "unsloth__llama-3.2-3b-instru_20261227_183720_iter1",
   "model_id": "unsloth/Llama-3.2-3B-Instruct",
   "execution_mode": "self_hosted",
   "device": "cuda",
-  "timestamp": "2026-12-27T09:53:26.811275+00:00",
+  "timestamp": "2026-12-27T18:44:49.244029+00:00",
   "num_prompt_pairs": 8,
   "critical_circuit_layers": [
     "model.layers.14",
@@ -82,7 +82,7 @@
       "max_kl_recovery": 4.2208
     }
   ],
-  "localization_causal_alignment": -0.1049,
+  "localization_causal_alignment": 0.3846,
   "layers": [
     {
       "layer_name": "model.layers.0",

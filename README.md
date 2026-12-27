@@ -39,31 +39,23 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-27T13:45:39.746945+00:00`
+*Last synchronized:* `2026-12-27T18:52:56.964691+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 184 |
-| Profiled Models (Spectral / Skill Atlas) | 20 |
+| Validated Experiments | 4 |
+| Profiled Models (Spectral / Skill Atlas) | 21 |
 | Promoted Recipes | 8 |
 | Official Benchmark Model Cards | 2 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 10 / 0 / 5 |
-| Inconclusive / Superseded Hypotheses | 6 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 9 / 0 / 0 |
+| Inconclusive / Superseded Hypotheses | 13 |
 
 ### Top Pareto Runs
 
 | Experiment | Model | Stage | Method | KL vs FP16 | Canary | JSON | Peak VRAM (GB) | Outcome |
 |---|---|---|---|---:|---:|---:|---:|---|
-| `qwen__qwen2.5-coder-1.5b-instruc_p1quant_iter2` | `Qwen/Qwen2.5-Coder-1.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0447 | 75.00% | 100.00% | 1.63 | `PROMOTED` |
-| `nousresearch__llama-3.2-1b_p1quant_iter4` | `NousResearch/Llama-3.2-1B` | `quant` | `AWQ_W4A16` | 0.0547 | 0.00% | 0.00% | 1.51 | `PROMOTED` |
-| `hyp-quant-2026-004_tinyllama__tinyllama_control_iter1` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.0579 | 25.00% | 40.00% | 2.09 | `PROMOTED` |
-| `hyp-quant-2026-004_tinyllama__tinyllama_treatment_iter3` | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `quant` | `AWQ_W4A16` | 0.0618 | 50.00% | 80.00% | 2.09 | `PROMOTED` |
-| `qwen__qwen2.5-coder-0.5b-instruc_p1quant_iter2` | `Qwen/Qwen2.5-Coder-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0628 | 75.00% | 100.00% | 0.61 | `PROMOTED` |
-| `hyp-quant-2026-005_qwen__qwen2.5-0.5b-i_treatment_iter5` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.0640 | 62.50% | 80.00% | 0.53 | `PROMOTED` |
-| `qwen__qwen2.5-coder-3b-instruct_p1quant_iter1` | `Qwen/Qwen2.5-Coder-3B-Instruct` | `quant` | `AWQ_W4A16` | 0.0777 | 62.50% | 80.00% | 5.96 | `PROMOTED` |
-| `hyp-quant-2026-001_qwen__qwen2.5-0.5b-i_control_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `AWQ_W4A16` | 0.0862 | 62.50% | 100.00% | 0.70 | `PROMOTED` |
-| `tinyllama__tinyllama-1.1b-step-5_p1quant_iter2` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0322 | 0.00% | 6.25% | 0.93 | `ABORTED` |
-| `tinyllama__tinyllama-1.1b-step-5_p1quant_iter1` | `TinyLlama/TinyLlama-1.1B-step-50K-105b` | `quant` | `AWQ_W4A16` | 0.0350 | 0.00% | 6.25% | 0.91 | `EVALUATED` |
+| `unsloth__llama-3.2-3b-instruct_p1quant_iter1` | `unsloth/Llama-3.2-3B-Instruct` | `quant` | `AWQ_W4A16` | 0.2122 | 75.00% | 60.00% | 6.18 | `ABORTED` |
+| `qwen__qwen2.5-3b-instruct_p1quant_iter1` | `Qwen/Qwen2.5-3B-Instruct` | `quant` | `AWQ_W4A16` | 0.4936 | 87.50% | 100.00% | 6.04 | `ABORTED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
@@ -82,8 +74,8 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `Qwen/Qwen2.5-Math-1.5B` | `qwen2` | 2.7626 | No | [`models/qwen__qwen2.5-math-1.5b/`](models/qwen__qwen2.5-math-1.5b/) |
 | `Qwen/Qwen2.5-Math-1.5B-Instruct` | `qwen2` | 2.7596 | No | [`models/qwen__qwen2.5-math-1.5b-instruct/`](models/qwen__qwen2.5-math-1.5b-instruct/) |
 | `Qwen/Qwen3-0.6B` | `qwen2` | 2.2469 | No | [`models/qwen__qwen3-0.6b/`](models/qwen__qwen3-0.6b/) |
+| `Qwen/Qwen3-1.7B` | `qwen2` | 2.2925 | No | [`models/qwen__qwen3-1.7b/`](models/qwen__qwen3-1.7b/) |
 | `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | `llama` | 2.4943 | No | [`models/tinyllama__tinyllama-1.1b-chat-v1.0/`](models/tinyllama__tinyllama-1.1b-chat-v1.0/) |
-| `TinyLlama/TinyLlama-1.1B-intermediate-step-1195k-token-2.5T` | `llama` | 2.4952 | No | [`models/tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t/`](models/tinyllama__tinyllama-1.1b-intermediate-step-1195k-token-2.5t/) |
 
 ### Popperian Hypotheses
 
@@ -97,10 +89,10 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `HYP-LIT-2612_37744` | `Inconclusive` | Replicating Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE (arxiv:2612.37744) as modular plugin `nested_m |
 | `HYP-MERGE-2026-004` | `Inconclusive` | Using subspace_projected_ties as the merge operator with density 0.7 yields a higher canary pass rate than standard ties when merging multip |
 | `HYP-MERGE-2026-005` | `Inconclusive` | At default_density=0.5 without post-merge quantization, dare_ties outperforms standard ties by at least 0.10 in canary pass rate while maint |
-| `HYP-QUANT-2026-001` | `Refuted` | Applying outlier_smooth weight transformation prior to AWQ_W4A16 quantization reduces KL divergence versus FP16 and improves canary pass rat |
+| `HYP-QUANT-2026-001` | `Inconclusive` | Applying outlier_smooth weight transformation prior to AWQ_W4A16 quantization reduces KL divergence versus FP16 and improves canary pass rat |
 | `HYP-QUANT-2026-002` | `Inconclusive` | Applying outlier smoothing prior to AWQ W4A16 quantization significantly increases canary pass rate and json schema compliance compared to b |
-| `HYP-QUANT-2026-003` | `Refuted` | Using the super_weight_only layer selector with outlier smoothing prevents catastrophic KL divergence spikes compared to knapsack_skill_alph |
-| `HYP-QUANT-2026-004` | `Refuted` | Selecting 8-bit protected layers with knapsack_skill_alpha achieves lower KL divergence and higher canary pass rate than alpha_only under AW |
+| `HYP-QUANT-2026-003` | `Inconclusive` | Using the super_weight_only layer selector with outlier smoothing prevents catastrophic KL divergence spikes compared to knapsack_skill_alph |
+| `HYP-QUANT-2026-004` | `Inconclusive` | Selecting 8-bit protected layers with knapsack_skill_alpha achieves lower KL divergence and higher canary pass rate than alpha_only under AW |
 <!-- LEADERBOARD_END -->
 
 ---

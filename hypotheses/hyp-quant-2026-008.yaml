@@ -55,12 +55,13 @@ required_families:
 - llama
 - qwen2
 tested_families: []
-status: NO_OP
+status: INCONCLUSIVE
 experimental_plugin_name: null
 evidence_exp_ids:
 - hyp-quant-2026-008_qwen__qwen2.5-0.5b-i_control_iter5
 - hyp-quant-2026-008_qwen__qwen2.5-0.5b-i_treatment_iter5
-verdict_summary: 'NO_OP: treatment_arm is identical to control_arm; refusing to grade
-  as FALSIFIED.'
+verdict_summary: '[Era 2 — In dubbio] Nell''Era 1 era marcata come NO_OP (prima di
+  W8A16 reale, model_file_size_gb su disco e tetto 25% di 01a). Da rivalutare su dati
+  Era 2. NO_OP: treatment_arm is identical to control_arm; refusing to grade as FALSIFIED.'
 created_at: '2026-12-27T10:47:39.758649+00:00'
 updated_at: '2026-12-27T13:43:40.690837+00:00'
