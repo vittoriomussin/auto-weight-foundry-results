@@ -39,15 +39,15 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-28T13:05:17.507454+00:00`
+*Last synchronized:* `2026-12-28T13:38:39.181230+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 44 |
+| Validated Experiments | 54 |
 | Profiled Models (Spectral / Skill Atlas) | 21 |
 | Promoted Recipes | 9 |
 | Official Benchmark Model Cards | 2 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 11 / 0 / 7 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 10 / 0 / 8 |
 | Inconclusive / Superseded Hypotheses | 13 |
 
 ### Top Pareto Runs
@@ -60,10 +60,10 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `hyp-quant-2026-016_qwen__qwen2.5-0.5b-i_treatment_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.0831 | 62.50% | 80.00% | 0.53 | `EVALUATED` |
 | `hyp-quant-2026-016_qwen__qwen2.5-0.5b-i_treatment_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.0831 | 62.50% | 80.00% | 0.53 | `ABORTED` |
 | `hyp-quant-2026-016_qwen__qwen2.5-0.5b-i_control_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1417 | 62.50% | 80.00% | 0.51 | `EVALUATED` |
+| `hyp-quant-2026-018_qwen__qwen2.5-0.5b-i_control_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1467 | 62.50% | 80.00% | 0.51 | `ABORTED` |
 | `hyp-quant-2026-016_qwen__qwen2.5-0.5b-i_control_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1547 | 62.50% | 80.00% | 0.50 | `EVALUATED` |
 | `hyp-quant-2026-012_qwen__qwen2.5-0.5b-i_treatment_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1599 | 62.50% | 80.00% | 0.47 | `ABORTED` |
-| `hyp-quant-2026-013_qwen__qwen2.5-0.5b-i_control_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1719 | 62.50% | 80.00% | 0.48 | `ABORTED` |
-| `hyp-quant-2026-016_qwen__qwen2.5-0.5b-i_control_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1719 | 62.50% | 80.00% | 0.48 | `EVALUATED` |
+| `hyp-quant-2026-018_qwen__qwen2.5-0.5b-i_treatment_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1612 | 62.50% | 80.00% | 0.48 | `EVALUATED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
