@@ -1,0 +1,61 @@
+hypothesis_id: HYP-WEIGHT-2026-005
+title: Outlier Channel Splitting Breaks the AWQ_W4A16 Outlier-Smoothing KL Plateau
+  Under Knapsack Protection
+domain: weight_manipulation
+tier: experimental_plugin
+claim: Replacing outlier_smooth with an exact output-preserving outlier_channel_splitting
+  transform that splits extreme-magnitude activation channels across paired sub-channels
+  prior to AWQ_W4A16 under knapsack_skill_alpha reduces kl_divergence_vs_fp16 by at
+  least 0.05 while maintaining canary_pass_rate >= 0.75 and json_schema_compliance
+  >= 0.60 across llama and qwen2.
+null_hypothesis: Applying outlier_channel_splitting instead of outlier_smooth prior
+  to AWQ_W4A16 under knapsack_skill_alpha fails to reduce kl_divergence_vs_fp16 by
+  at least 0.05 or degrades canary or JSON retention below threshold.
+falsification_criteria:
+- metric: kl_divergence_vs_fp16
+  comparator: treatment_better_by_at_least
+  threshold: 0.05
+  description: outlier_channel_splitting must reduce AWQ_W4A16 KL divergence by at
+    least 0.05 relative to outlier_smooth.
+- metric: canary_pass_rate
+  comparator: ge
+  threshold: 0.75
+  description: Canary pass rate must remain >= 0.75.
+- metric: json_schema_compliance
+  comparator: ge
+  threshold: 0.6
+  description: JSON schema compliance must remain >= 0.60.
+control_arm:
+  arm_name: control
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - outlier_smooth
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 1.0
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Standard AWQ_W4A16 with knapsack_skill_alpha and registered outlier_smooth
+    transform.
+treatment_arm:
+  arm_name: treatment
+  layer_selector_plugin: knapsack_skill_alpha
+  weight_transform_plugins:
+  - outlier_channel_splitting
+  merge_operator_plugin: ties
+  merge_method: ties
+  default_density: 1.0
+  quant_method: AWQ_W4A16
+  extra_keep_8bit_layers: []
+  notes: Isolates experimental outlier_channel_splitting transform under identical
+    AWQ_W4A16 and knapsack_skill_alpha.
+required_families:
+- llama
+- qwen2
+tested_families: []
+status: PROPOSED
+experimental_plugin_name: outlier_channel_splitting
+evidence_exp_ids: []
+verdict_summary: ''
+created_at: '2026-12-28T12:52:49.179883+00:00'
+updated_at: '2026-12-28T12:52:49.179883+00:00'
