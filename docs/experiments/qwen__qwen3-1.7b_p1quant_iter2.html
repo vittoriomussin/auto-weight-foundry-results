@@ -46,13 +46,16 @@ code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1
     <h1>Experiment Deep Dive: <code>qwen__qwen3-1.7b_p1quant_iter2</code></h1>
 
     <div class="card">
-      <h2>Intermediate Step Timeline (3 steps)</h2>
+      <h2>Intermediate Step Timeline (6 steps)</h2>
       <div class="scroll-x">
         <table>
           <thead><tr><th>Iter</th><th>Step</th><th>Status</th><th>Duration</th><th>SHA</th><th>Key Metrics</th><th>Summary</th></tr></thead>
           <tbody><tr><td>2</td><td><code>05_surgical_quant</code></td><td><span class="badge ok">ok</span></td><td>138.46s</td><td><code>89eba1f</code></td><td>keep_8bit_count=96.0, estimated_vram_gb=0.0</td><td>Quantized via AWQ_W4A16 (selector=knapsack_skill_alpha, protected=96, transforms=[&#x27;outlier_smooth&#x27;], storage=cloudflare_r2).</td></tr>
 <tr><td>2</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>29.24s</td><td><code>89eba1f</code></td><td>kl_divergence_vs_fp16=0.18545, canary_pass_rate=0.875, json_schema_compliance=1.0, peak_vram_gb=3.2617, tokens_per_second=21.66</td><td>Fast eval (quant): KL=0.18545, canary=0.875 (fp16=0.875, ret=1.0), JSON=1.0 (ret=1.0), VRAM=3.2617GB.</td></tr>
-<tr><td>2</td><td><code>06_supervisor_decision</code></td><td><span class="badge warn">warning</span></td><td>6.56s</td><td><code>2f21ddf</code></td><td>confidence=0.95, violations_count=1.0</td><td>Action=RETRY_QUANT_WITH_PROTECTED_LAYERS (conf=0.95): Iteration 2 successfully expanded keep_8bit_layers and reduced KL divergence from 0.1954 to 0.1855, but kl_divergence_vs_fp16 (0.1855) still exceeds the strict target threshold (&lt;=</td></tr></tbody>
+<tr><td>2</td><td><code>06_supervisor_decision</code></td><td><span class="badge warn">warning</span></td><td>6.56s</td><td><code>2f21ddf</code></td><td>confidence=0.95, violations_count=1.0</td><td>Action=RETRY_QUANT_WITH_PROTECTED_LAYERS (conf=0.95): Iteration 2 successfully expanded keep_8bit_layers and reduced KL divergence from 0.1954 to 0.1855, but kl_divergence_vs_fp16 (0.1855) still exceeds the strict target threshold (&lt;=</td></tr>
+<tr><td>2</td><td><code>05_surgical_quant</code></td><td><span class="badge ok">ok</span></td><td>147.78s</td><td><code>2e3cf58</code></td><td>keep_8bit_count=45.0, estimated_vram_gb=0.0</td><td>Quantized via AWQ_W4A16 (selector=knapsack_skill_alpha, protected=45, transforms=[&#x27;outlier_smooth&#x27;], storage=cloudflare_r2).</td></tr>
+<tr><td>2</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>38.48s</td><td><code>2e3cf58</code></td><td>kl_divergence_vs_fp16=0.18908, canary_pass_rate=0.875, json_schema_compliance=1.0, peak_vram_gb=3.2669, tokens_per_second=20.68</td><td>Fast eval (quant): KL=0.18908, canary=0.875 (fp16=0.875, ret=1.0), JSON=1.0 (ret=1.0), VRAM=3.2669GB.</td></tr>
+<tr><td>2</td><td><code>06_supervisor_decision</code></td><td><span class="badge ok">ok</span></td><td>5.31s</td><td><code>638eee0</code></td><td>confidence=0.95, violations_count=0.0</td><td>Action=RETRY_QUANT_WITH_PROTECTED_LAYERS (conf=0.95): Iteration 2 reduced KL divergence from 0.1977 to 0.1891 and maintained high canary retention, but kl_divergence_vs_fp16 (0.1891) still exceeds the strict 0.08 gate. We have remaini</td></tr></tbody>
         </table>
       </div>
     </div>

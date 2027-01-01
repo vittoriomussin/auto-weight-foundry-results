@@ -46,13 +46,16 @@ code { font-family: ui-monospace, monospace; font-size: 0.85em; background: #0b1
     <h1>Experiment Deep Dive: <code>qwen__qwen3-1.7b_p1quant_iter3</code></h1>
 
     <div class="card">
-      <h2>Intermediate Step Timeline (3 steps)</h2>
+      <h2>Intermediate Step Timeline (6 steps)</h2>
       <div class="scroll-x">
         <table>
           <thead><tr><th>Iter</th><th>Step</th><th>Status</th><th>Duration</th><th>SHA</th><th>Key Metrics</th><th>Summary</th></tr></thead>
           <tbody><tr><td>3</td><td><code>05_surgical_quant</code></td><td><span class="badge ok">ok</span></td><td>140.67s</td><td><code>971bb82</code></td><td>keep_8bit_count=97.0, estimated_vram_gb=0.0</td><td>Quantized via AWQ_W4A16 (selector=knapsack_skill_alpha, protected=97, transforms=[&#x27;outlier_smooth&#x27;], storage=cloudflare_r2).</td></tr>
 <tr><td>3</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>33.65s</td><td><code>971bb82</code></td><td>kl_divergence_vs_fp16=0.18854, canary_pass_rate=0.875, json_schema_compliance=1.0, peak_vram_gb=3.2613, tokens_per_second=21.5</td><td>Fast eval (quant): KL=0.18854, canary=0.875 (fp16=0.875, ret=1.0), JSON=1.0 (ret=1.0), VRAM=3.2613GB.</td></tr>
-<tr><td>3</td><td><code>06_supervisor_decision</code></td><td><span class="badge warn">warning</span></td><td>5.65s</td><td><code>5b1e313</code></td><td>confidence=0.95, violations_count=1.0</td><td>Action=ABORT_AND_ARCHIVE (conf=0.95): [GUARDRAIL OVERRIDE: est_bpw=6.48 &gt;= max_avg_bpw=5.00 (keep_8bit=97, kl=0.1885 &gt; 0.08) (HF lower=Q6_K, 5.58 bpw, 1.42 GB | upper=Q6_K, 6.59 bpw, 1.67 GB)] Refusing to expand 8-bit </td></tr></tbody>
+<tr><td>3</td><td><code>06_supervisor_decision</code></td><td><span class="badge warn">warning</span></td><td>5.65s</td><td><code>5b1e313</code></td><td>confidence=0.95, violations_count=1.0</td><td>Action=ABORT_AND_ARCHIVE (conf=0.95): [GUARDRAIL OVERRIDE: est_bpw=6.48 &gt;= max_avg_bpw=5.00 (keep_8bit=97, kl=0.1885 &gt; 0.08) (HF lower=Q6_K, 5.58 bpw, 1.42 GB | upper=Q6_K, 6.59 bpw, 1.67 GB)] Refusing to expand 8-bit </td></tr>
+<tr><td>3</td><td><code>05_surgical_quant</code></td><td><span class="badge ok">ok</span></td><td>132.52s</td><td><code>ef649de</code></td><td>keep_8bit_count=53.0, estimated_vram_gb=0.0</td><td>Quantized via AWQ_W4A16 (selector=knapsack_skill_alpha, protected=53, transforms=[&#x27;outlier_smooth&#x27;], storage=cloudflare_r2).</td></tr>
+<tr><td>3</td><td><code>05b_fast_eval</code></td><td><span class="badge ok">ok</span></td><td>36.63s</td><td><code>ef649de</code></td><td>kl_divergence_vs_fp16=0.20957, canary_pass_rate=0.875, json_schema_compliance=1.0, peak_vram_gb=3.2669, tokens_per_second=20.59</td><td>Fast eval (quant): KL=0.20957, canary=0.875 (fp16=0.875, ret=1.0), JSON=1.0 (ret=1.0), VRAM=3.2669GB.</td></tr>
+<tr><td>3</td><td><code>06_supervisor_decision</code></td><td><span class="badge ok">ok</span></td><td>2.47s</td><td><code>885f6f2</code></td><td>confidence=1.0, violations_count=0.0</td><td>Action=ABORT_AND_ARCHIVE (conf=1.00): Consecutive quantization iterations (iter 1, 2, and 3) show stagnant or worsening KL divergence (rising from 0.1977 to 0.2096), failing to meet the hard threshold of kl_divergence_</td></tr></tbody>
         </table>
       </div>
     </div>

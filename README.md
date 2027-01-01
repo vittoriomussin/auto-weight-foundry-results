@@ -39,15 +39,15 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2026-12-28T13:38:39.181230+00:00`
+*Last synchronized:* `2027-01-01T12:17:50.435077+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 54 |
+| Validated Experiments | 58 |
 | Profiled Models (Spectral / Skill Atlas) | 21 |
 | Promoted Recipes | 9 |
 | Official Benchmark Model Cards | 2 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 10 / 0 / 8 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 12 / 0 / 8 |
 | Inconclusive / Superseded Hypotheses | 13 |
 
 ### Top Pareto Runs
@@ -95,12 +95,12 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `HYP-LIT-2612_30560` | `Open` | Replicating GRASP: Target-Aware Nullspace Selection via Generalized Rayleigh Quotients For Concept Erasure (arxiv:2612.30560) as modular plu |
 | `HYP-LIT-2612_30663` | `Inconclusive` | Replicating Gated Task Arithmetic: Controlling Task-Specific Input Information Flow in Model Merging (arXiv:2612.30663) as modular plugin `g |
 | `HYP-LIT-2612_37744` | `Inconclusive` | Replicating Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE (arxiv:2612.37744) as modular plugin `nested_m |
+| `HYP-LIT-2612_51147` | `Open` | Replicating When Features Need Supervision: Optimal Community Recovery via Adaptive Data Fusion under Unknown Sub-Gaussian Noise (arxiv:2612 |
 | `HYP-MERGE-2026-004` | `Inconclusive` | Using subspace_projected_ties as the merge operator with density 0.7 yields a higher canary pass rate than standard ties when merging multip |
 | `HYP-MERGE-2026-005` | `Inconclusive` | At default_density=0.5 without post-merge quantization, dare_ties outperforms standard ties by at least 0.10 in canary pass rate while maint |
 | `HYP-QUANT-2026-001` | `Inconclusive` | Applying outlier_smooth weight transformation prior to AWQ_W4A16 quantization reduces KL divergence versus FP16 and improves canary pass rat |
 | `HYP-QUANT-2026-002` | `Inconclusive` | Applying outlier smoothing prior to AWQ W4A16 quantization significantly increases canary pass rate and json schema compliance compared to b |
 | `HYP-QUANT-2026-003` | `Inconclusive` | Using the super_weight_only layer selector with outlier smoothing prevents catastrophic KL divergence spikes compared to knapsack_skill_alph |
-| `HYP-QUANT-2026-004` | `Inconclusive` | Selecting 8-bit protected layers with knapsack_skill_alpha achieves lower KL divergence and higher canary pass rate than alpha_only under AW |
 <!-- LEADERBOARD_END -->
 
 ---

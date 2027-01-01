@@ -1,0 +1,28 @@
+arxiv_id: '2612.51147'
+title: 'When Features Need Supervision: Optimal Community Recovery via Adaptive Data
+  Fusion under Unknown Sub-Gaussian Noise'
+authors:
+- Hai-Xiao Wang
+published_date: '2026-12-31'
+url: http://arxiv.org/abs/2612.51147v1
+source: arxiv
+code_url: null
+citation_count: null
+domain: quantization
+target_plugin_type: quant_solver
+key_mechanism: Adaptive data fusion and noise-weight calibration without knowing noise
+  tails
+feasibility_24gb_vram: 0.85
+replication_priority: MEDIUM
+proposed_plugin_name: adaptive_fusion_quant
+replication_status: QUEUED
+linked_hypothesis_id: HYP-LIT-2612_51147
+viability_gate:
+  invariance_test_spec: W H^T @ H x == W x at FP16 before quant
+  target_runtime: transformers
+  compute_budget_minutes: 120.0
+  is_viable: true
+  notes: Adapted for calibrating activation-weight fusion under unknown outlier noise
+    variance.
+summary: Proposes an adaptive fusion algorithm that resolves feature ambiguity and
+  calibrates relative weights without knowing noise tails or model parameters.

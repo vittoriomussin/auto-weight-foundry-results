@@ -1,9 +1,9 @@
 {
-  "exp_id": "qwen__qwen2.5-coder-3b-instr_20261227_130653_iter1",
+  "exp_id": "qwen__qwen2.5-coder-3b-instr_20261228_133826_iter1",
   "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
   "execution_mode": "self_hosted",
   "device": "cuda",
-  "timestamp": "2026-12-27T13:13:56.929063+00:00",
+  "timestamp": "2026-12-28T13:43:02.852980+00:00",
   "num_prompt_pairs": 8,
   "critical_circuit_layers": [
     "model.layers.0",
@@ -82,7 +82,7 @@
       "max_kl_recovery": 3.0201
     }
   ],
-  "localization_causal_alignment": 0.718,
+  "localization_causal_alignment": 0.4553,
   "layers": [
     {
       "layer_name": "model.layers.0",
