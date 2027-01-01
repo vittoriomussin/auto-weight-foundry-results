@@ -7,7 +7,7 @@
   "param_count_b": 0.494,
   "execution_mode": "cloud_test",
   "selection_reason": "MANUAL",
-  "timestamp": "2026-12-28T13:35:43.947884+00:00",
+  "timestamp": "2027-01-01T12:45:08.061800+00:00",
   "spectral_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/spectral.json",
   "skill_map_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/skill_localization.json",
   "causal_patching_path": "knowledge_base/models/qwen__qwen2.5-0.5b-instruct/causal_patching.json",

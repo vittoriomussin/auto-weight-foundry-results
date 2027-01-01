@@ -39,15 +39,15 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2027-01-01T12:17:50.435077+00:00`
+*Last synchronized:* `2027-01-01T12:47:22.457644+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 58 |
+| Validated Experiments | 68 |
 | Profiled Models (Spectral / Skill Atlas) | 21 |
 | Promoted Recipes | 9 |
 | Official Benchmark Model Cards | 2 |
-| Popperian Hypotheses (Open / Confirmed / Refuted) | 12 / 0 / 8 |
+| Popperian Hypotheses (Open / Confirmed / Refuted) | 12 / 0 / 9 |
 | Inconclusive / Superseded Hypotheses | 13 |
 
 ### Top Pareto Runs
@@ -62,8 +62,8 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 | `hyp-quant-2026-016_qwen__qwen2.5-0.5b-i_control_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1417 | 62.50% | 80.00% | 0.51 | `EVALUATED` |
 | `hyp-quant-2026-018_qwen__qwen2.5-0.5b-i_control_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1467 | 62.50% | 80.00% | 0.51 | `ABORTED` |
 | `hyp-quant-2026-016_qwen__qwen2.5-0.5b-i_control_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1547 | 62.50% | 80.00% | 0.50 | `EVALUATED` |
+| `hyp-weight-2026-006_qwen__qwen2.5-0.5b-i_treatment_iter4` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1557 | 50.00% | 60.00% | 0.51 | `ABORTED` |
 | `hyp-quant-2026-012_qwen__qwen2.5-0.5b-i_treatment_iter2` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1599 | 62.50% | 80.00% | 0.47 | `ABORTED` |
-| `hyp-quant-2026-018_qwen__qwen2.5-0.5b-i_treatment_iter3` | `Qwen/Qwen2.5-0.5B-Instruct` | `quant` | `GGUF_Q4_K_M` | 0.1612 | 62.50% | 80.00% | 0.48 | `EVALUATED` |
 
 ### Profiled Models (Spectral & Skill Atlas)
 
