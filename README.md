@@ -39,11 +39,11 @@ Once GitHub Pages is enabled for `/docs` on `main`, the interactive scientific d
 ## Latest Results & Leaderboard
 
 <!-- LEADERBOARD_START -->
-*Last synchronized:* `2027-01-01T12:47:22.457644+00:00`
+*Last synchronized:* `2027-01-01T12:56:16.192486+00:00`
 
 | Metric | Count |
 |---|---:|
-| Validated Experiments | 68 |
+| Validated Experiments | 72 |
 | Profiled Models (Spectral / Skill Atlas) | 21 |
 | Promoted Recipes | 9 |
 | Official Benchmark Model Cards | 2 |
